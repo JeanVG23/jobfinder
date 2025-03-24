@@ -1,0 +1,185 @@
+/* style.css */
+
+/* --- Réinitialisation / Paramètres de base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* --- Zone de contenu globale (MAIN) --- */
+main {
+  width: 90%;
+  margin: 2rem auto;
+  max-width: 1200px;
+}
+
+/* --- BARRE DE RECHERCHE ET TRI (réutilisable) --- */
+.search-sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.search-sort-bar label {
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+.search-sort-bar input[type="text"] {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  flex: 1; /* prend l'espace disponible */
+}
+
+.search-sort-bar .sort-section {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-sort-bar select {
+  padding: 0.4rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+/* --- FORMULAIRE GÉNÉRIQUE --- */
+.form-container {
+  max-width: 400px;
+  margin: 0 auto;
+  background-color: #fff;
+  padding: 2rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.form-title {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Bouton générique */
+.btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  background-color: #007BFF;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: #0056b3;
+}
+
+/* --- PAGE HEADER (Grand titre encadré) --- */
+.page-header {
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.page-header h2 {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+/* --- LISTE D’ITEMS (utilisateurs, recruteurs, orga, etc.) --- */
+.items-container {
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+/* Chaque item de la liste */
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Infos de l’item */
+.item-details {
+  display: flex;
+  flex-direction: column;
+  /* ou inline-block; au choix */
+}
+
+.item-details span {
+  margin: 2px 0; 
+}
+
+/* Actions (boutons) */
+.item-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.item-actions button {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.item-actions .btn-edit {
+  background-color: #007BFF;
+  color: #fff;
+}
+
+.item-actions .btn-edit:hover {
+  background-color: #0056b3;
+}
+
+.item-actions .btn-delete {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.item-actions .btn-delete:hover {
+  background-color: #b52c37;
+}
