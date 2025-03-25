@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <title>Gestion des organisations</title>
   <link rel="stylesheet" href="../css/layout.css" />
   <link rel="stylesheet" href="../css/style.css" />
 </head>
+
 <body>
 
   <!-- HEADER ADMIN -->
@@ -32,25 +34,25 @@
       <h2>Gestion des organisations</h2>
     </div>
 
-<!-- Barre de recherche + tri + toggle -->
-<div class="search-sort-bar">
-  <label for="searchUser">Rechercher :</label>
-  <input type="text" id="searchUser" name="searchUser" placeholder="Rechercher une organisation...">
+    <!-- Barre de recherche + tri + toggle -->
+    <div class="search-sort-bar">
+      <label for="searchUser">Rechercher :</label>
+      <input type="text" id="searchUser" name="searchUser" placeholder="Rechercher une organisation...">
 
-  <div class="sort-section">
-    <label for="sortUsers">Trié par :</label>
-    <select id="sortUsers" name="sortUsers">
-      <option value="dateCreation">Date de création</option>
-      <option value="nomAsc">Nom (A-Z)</option>
-      <option value="nomDesc">Nom (Z-A)</option>
-    </select>
-  </div>
+      <div class="sort-section">
+        <label for="sortUsers">Trié par :</label>
+        <select id="sortUsers" name="sortUsers">
+          <option value="dateCreation">Date de création</option>
+          <option value="nomAsc">Nom (A-Z)</option>
+          <option value="nomDesc">Nom (Z-A)</option>
+        </select>
+      </div>
 
-  <div class="toggle-section">
-    <input type="checkbox" id="toggleValidated" name="toggleValidated">
-    <label for="toggleValidated">Afficher les demandes validées/refusées</label>
-  </div>
-</div>
+      <div class="toggle-section">
+        <input type="checkbox" id="toggleValidated" name="toggleValidated">
+        <label for="toggleValidated">Afficher les demandes validées/refusées</label>
+      </div>
+    </div>
 
 
     <!-- Liste d’items (utilisateurs) -->
@@ -62,8 +64,7 @@
           <span><strong>Statut :</strong> En attente de validation</span>
         </div>
         <div class="item-actions">
-          <button class="btn-details">Details</button>
-          
+          <button class="btn btn-details" onclick="window.location.href = 'descriptifOrga.html';">Détails</button>
         </div>
       </div>
 
@@ -73,7 +74,7 @@
           <span><strong>Statut :</strong> Validé</span>
         </div>
         <div class="item-actions">
-          <button class="btn-details">Details</button>
+          <button class="btn btn-details" onclick="window.location.href = 'descriptifOrga.html';">Détails</button>
         </div>
       </div>
     </div>
@@ -98,4 +99,5 @@
   </footer>
 
 </body>
+
 </html>
