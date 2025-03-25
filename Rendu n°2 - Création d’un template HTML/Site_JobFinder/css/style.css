@@ -42,7 +42,8 @@ main {
   padding: 0.5rem;
   border: 1px solid #ccc;
   border-radius: 4px;
-  flex: 1; /* prend l'espace disponible */
+  flex: 1;
+  /* prend l'espace disponible */
 }
 
 .search-sort-bar .sort-section {
@@ -149,7 +150,7 @@ main {
 }
 
 .item-details span {
-  margin: 2px 0; 
+  margin: 2px 0;
 }
 
 /* Actions (boutons) */
@@ -185,7 +186,8 @@ main {
 }
 
 .item-actions .btn-details {
-  padding: 0.4rem 4rem; /* ← Ajustez horizontalement selon vos besoins */
+  padding: 0.4rem 4rem;
+  /* ← Ajustez horizontalement selon vos besoins */
   background-color: #007BFF;
   color: #fff;
   border: none;
@@ -227,7 +229,8 @@ main {
 
 .description-container .info-line strong {
   display: inline-block;
-  width: 140px; /* Largeur uniforme pour labels */
+  width: 140px;
+  /* Largeur uniforme pour labels */
 }
 
 /* --- Conteneur boutons actions multiples --- */
@@ -373,5 +376,6 @@ main {
 
 .dual-info-section .info-line strong {
   display: inline-block;
-  width: 120px; /* largeur fixe pour aligner les labels */
+  width: 120px;
+  /* largeur fixe pour aligner les labels */
 }

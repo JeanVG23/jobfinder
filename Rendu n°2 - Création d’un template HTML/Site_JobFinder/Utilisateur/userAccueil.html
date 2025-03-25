@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Accueil Utilisateur</title>
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER USER -->
+  <header>
+    <!-- Logo ou texte à gauche -->
+    <div class="logo">
+      <h1>JobFinder User</h1>
+    </div>
+
+    <div class="header-buttons">
+      <a href="userAccueil.html">Chercher des offres</a>
+      <a href="gestionCandidature.html">Gestion de mes candidatures</a>
+      <a href="#">Devenir recruteur</a>
+    </div>
+
+    <!-- Bouton de déconnexion à droite -->
+    <button class="logout-btn" onclick="window.location.href = '../HomePage.html';">Déconnexion</button>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <!-- Grand titre encadré -->
+    <div class="page-header">
+      <h2>Rechercher une offre</h2>
+    </div>
+
+    <!-- Barre de recherche + tri -->
+    <div class="search-sort-bar">
+      <label for="search-offer">Rechercher :</label>
+      <input type="text" id="search-offer" name="search-offer" placeholder="Rechercher une offre...">
+
+      <div class="sort-section">
+        <label for="sort-offer">Trié par :</label>
+        <select id="sort-offer" name="sort-offer">
+          <option value="dateCreation">Date de création</option>
+          <option value="nomAsc">Nom (A-Z)</option>
+          <option value="nomDesc">Nom (Z-A)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Liste d’items (offres) -->
+    <div class="items-container">
+      <!-- Exemple d’item offre -->
+      <div class="item">
+        <div class="item-details">
+          <span><strong>Intitulé :</strong> Stage</span>
+          <span><strong>Organisation :</strong> Orga1</span>
+        </div>
+        <div class="item-actions">
+          <button class="btn-accept" onclick="window.location.href = '#';">Postuler</button>
+          <button class="btn-details" onclick="window.location.href = 'descriptifOffre.html';">Détails</button>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-details">
+          <span><strong>Intitulé :</strong> CDI</span>
+          <span><strong>Organisation :</strong> Orga2</span>
+        </div>
+        <div class="item-actions">
+          <button class="btn-accept" onclick="window.location.href = '#';">Postuler</button>
+          <button class="btn-details" onclick="window.location.href = 'descriptifOffre.html';">Détails</button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <!-- Logo ou texte -->
+      <h2>JobFinder</h2>
+    </div>
+    <div class="footer-center">
+      © 2024 Your Website. All rights reserved.
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-social">
+      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
+    </div>
+  </footer>
+
+</body>
+
+</html>
