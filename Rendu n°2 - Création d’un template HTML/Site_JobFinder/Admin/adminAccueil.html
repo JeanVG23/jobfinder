@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <title>Accueil Administrateur</title>
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
 
@@ -22,7 +22,7 @@
     </div>
 
     <!-- Bouton de déconnexion à droite -->
-    <button class="logout-btn" onclick="window.location.href = 'HomePage.html';">Déconnexion</button>
+    <button class="logout-btn" onclick="window.location.href = '../HomePage.html';">Déconnexion</button>
   </header>
 
   <!-- CONTENU PRINCIPAL -->
@@ -56,7 +56,7 @@
           <span><strong>Email :</strong> dupont@example.com</span>
         </div>
         <div class="item-actions">
-          <button class="btn-edit">Modifier</button>
+          <button class="btn-edit" onclick="window.location.href = 'modifUtilisateur.html';">Modifier</button>
           <button class="btn-delete">Supprimer</button>
         </div>
       </div>
@@ -67,12 +67,11 @@
           <span><strong>Email :</strong> martin@example.com</span>
         </div>
         <div class="item-actions">
-          <button class="btn-edit">Modifier</button>
+          <button class="btn-edit" onclick="window.location.href = 'modifUtilisateur.html';">Modifier</button>
           <button class="btn-delete">Supprimer</button>
         </div>
       </div>
 
-      <!-- Autres items... -->
     </div>
 
   </main>
@@ -89,8 +88,8 @@
       <a href="#">Terms of Service</a>
     </div>
     <div class="footer-social">
-      <a href="#"><img src="img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
-      <a href="#"><img src="img/imgFooter/xIcon.png" alt="Twitter" /></a>
+      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
     </div>
   </footer>
 
