@@ -205,6 +205,7 @@ main {
   background-color: #0056b3;
 }
 
+
 /* --- Conteneur générique pour les pages descriptives --- */
 .description-container {
   max-width: 600px;
@@ -268,6 +269,34 @@ main {
 .btn-cancel:hover {
   background-color: #5a6268;
 }
+
+
+
+/* Style spécifique bouton "Ajouter une offre" (Recruteur) */
+
+.full-width-btn {
+  width: 100%;
+  padding: 0.7rem;
+  background-color: #17a2b8;
+  color: #fff;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-bottom: 1.5rem;
+}
+
+.full-width-btn:hover {
+  background-color: #138496;
+}
+
+/* Ajout d'un container pour garantir la largeur identique à search-sort-bar */
+.full-width-container {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
 
 .action-buttons .btn {
   flex: 1;
@@ -378,4 +407,128 @@ main {
   display: inline-block;
   width: 120px;
   /* largeur fixe pour aligner les labels */
+}
+
+/* --- SECTION FILTRES ET RESULTATS --- */
+.content-section {
+  display: flex;
+  gap: 2rem; /* espace entre filtres et résultats */
+}
+
+/* Section des filtres */
+.filter-container {
+  width: 250px; /* largeur fixe des filtres */
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  height: fit-content; /* adapte la hauteur au contenu */
+}
+
+/* Titre des filtres */
+.filter-container h3 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 0.5rem;
+}
+
+/* Groupes de filtres */
+.filter-group {
+  margin-bottom: 1rem;
+}
+
+/* Labels des filtres */
+.filter-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+/* Inputs des filtres */
+.filter-group select,
+.filter-group input[type="number"],
+.filter-group input[type="range"] {
+  width: 100%;
+  padding: 0.4rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  margin-bottom: 0.5rem;
+}
+
+/* Bouton appliquer filtres */
+.btn-apply-filters {
+  width: 100%;
+  padding: 0.5rem;
+  background-color: #007BFF;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-apply-filters:hover {
+  background-color: #0056b3;
+}
+
+/* --- Double formulaire pour rejoindre ou créer organisation --- */
+
+.dual-choice-container {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.dual-choice-section {
+  flex: 1;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.dual-choice-section h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 0.5rem;
+}
+
+.dual-choice-section select,
+.dual-choice-section input[type="text"],
+.dual-choice-section input[type="number"],
+.dual-choice-section input[type="date"],
+.dual-choice-section textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-family: inherit; /* pour le textarea, cohérence typo */
+  resize: vertical; /* permet à l'utilisateur d'agrandir verticalement uniquement */
+}
+
+
+.dual-action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Message central « OU » */
+.choice-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.choice-separator span {
+  font-weight: bold;
+  background-color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 50%;
+  border: 2px solid #ddd;
 }
