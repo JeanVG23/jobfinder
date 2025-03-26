@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Détail du candidat</title>
+  <link rel="stylesheet" href="../../public/stylesheets/layout.css" />
+  <link rel="stylesheet" href="../../public/stylesheets/style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER RECRUTEUR -->
+  <header>
+    <div class="logo">
+      <h1>JobFinder Recruteur</h1>
+    </div>
+
+    <div class="header-buttons">
+      <a href="recrAccueil.ejs">Gestion des offres et candidats</a>
+      <a href="gestionFdP.ejs">Gestion des fiches de postes</a>
+      <a href="../Utilisateur/userAccueil.ejs">Compte Utilisateur</a>
+    </div>
+
+    <button class="logout-btn" onclick="window.location.href = '../HomePage.ejs';">Déconnexion</button>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <div class="page-header">
+      <h2>Détail du candidat</h2>
+    </div>
+
+    <!-- Informations du candidat -->
+    <div class="description-container">
+      <div class="info-line">
+        <strong>Nom :</strong> Alice Dupuis
+      </div>
+      <div class="info-line">
+        <strong>Email :</strong> alice.dupuis@example.com
+      </div>
+      <div class="info-line">
+        <strong>Téléphone :</strong> 06 12 34 56 78
+      </div>
+      <div class="info-line">
+        <strong>Fichiers téléchargés :</strong>
+        <ul class="file-list">
+          <li><a href="#">CV_Alice_Dupuis.pdf</a></li>
+          <li><a href="#">Lettre_motivation_Alice_Dupuis.pdf</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Boutons d'action -->
+    <div class="action-buttons">
+      <button class="btn btn-refuse">Rejeter</button>
+      <button class="btn btn-accept">Accepter</button>
+      <button class="btn btn-cancel" onclick="window.history.back();">Annuler</button>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <h2>JobFinder</h2>
+    </div>
+    <div class="footer-center">
+      © 2024 Your Website. All rights reserved.
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-social">
+      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
+    </div>
+  </footer>
+
+</body>
+
+</html>

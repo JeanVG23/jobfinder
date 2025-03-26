@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Accueil Utilisateur</title>
+  <link rel="stylesheet" href="../../public/stylesheets/layout.css" />
+  <link rel="stylesheet" href="../../public/stylesheets/style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER USER -->
+  <header>
+    <div class="logo">
+      <h1>JobFinder User</h1>
+    </div>
+
+    <div class="header-buttons">
+      <a href="userAccueil.ejs">Chercher des offres</a>
+      <a href="gestionCandidature.ejs">Gestion de mes candidatures</a>
+      <a href="devenirRecr.ejs">Devenir recruteur</a>
+    </div>
+
+    <button class="logout-btn" onclick="window.location.href = '../HomePage.ejs';">Déconnexion</button>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+
+    <div class="page-header">
+      <h2>Rechercher une offre</h2>
+    </div>
+
+    <!-- CONTENU AVEC FILTRES À GAUCHE ET RESULTATS À DROITE -->
+    <div class="content-section">
+
+      <!-- SECTION FILTRES (GAUCHE) -->
+      <aside class="filter-container">
+        <h3>Filtres</h3>
+
+        <!-- Filtre par métier -->
+        <div class="filter-group">
+          <label for="filter-jobtype">Type de métier</label>
+          <select id="filter-jobtype">
+            <option value="">Tous</option>
+            <option value="stage">Stage</option>
+            <option value="cdi">CDI</option>
+            <option value="cdd">CDD</option>
+            <option value="alternance">Alternance</option>
+          </select>
+        </div>
+
+        <!-- Filtre par salaire -->
+        <div class="filter-group">
+          <label for="filter-salary">Salaire minimum (€)</label>
+          <input type="number" id="filter-salary" placeholder="Ex : 2000">
+        </div>
+
+        <!-- Filtre par distance -->
+        <div class="filter-group">
+          <label for="filter-distance">Distance max (km)</label>
+          <input type="range" id="filter-distance" min="0" max="100" step="5">
+        </div>
+
+        <!-- Filtre par rythme -->
+        <div class="filter-group">
+          <label for="filter-hours">Rythme (heures/semaine)</label>
+          <input type="number" id="filter-hours" placeholder="Ex : 35">
+        </div>
+
+        <button class="btn-apply-filters">Appliquer les filtres</button>
+      </aside>
+
+      <!-- SECTION RESULTATS (DROITE) -->
+      <div class="results-container">
+
+        <!-- Barre de recherche + tri -->
+        <div class="search-sort-bar">
+          <label for="search-offer">Rechercher :</label>
+          <input type="text" id="search-offer" name="search-offer" placeholder="Rechercher une offre...">
+
+          <div class="sort-section">
+            <label for="sort-offer">Trié par :</label>
+            <select id="sort-offer" name="sort-offer">
+              <option value="dateCreation">Date de création</option>
+              <option value="nomAsc">Nom (A-Z)</option>
+              <option value="nomDesc">Nom (Z-A)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Liste d’items (offres) -->
+        <div class="items-container">
+
+          <!-- Exemple d’item offre -->
+          <div class="item">
+            <div class="item-details">
+              <span><strong>Intitulé :</strong> Stage</span>
+              <span><strong>Organisation :</strong> Orga1</span>
+            </div>
+            <div class="item-actions">
+              <button class="btn-accept" onclick="window.location.href = '#';">Postuler</button>
+              <button class="btn-details" onclick="window.location.href = 'descriptifOffre.ejs';">Détails</button>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="item-details">
+              <span><strong>Intitulé :</strong> CDI</span>
+              <span><strong>Organisation :</strong> Orga2</span>
+            </div>
+            <div class="item-actions">
+              <button class="btn-accept" onclick="window.location.href = '#';">Postuler</button>
+              <button class="btn-details" onclick="window.location.href = 'descriptifOffre.ejs';">Détails</button>
+            </div>
+          </div>
+
+          <!-- Ajoutez autant d'items que nécessaire -->
+        </div>
+
+      </div> <!-- FIN résultats -->
+
+    </div> <!-- FIN content-section -->
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <h2>JobFinder</h2>
+    </div>
+    <div class="footer-center">
+      © 2024 Your Website. All rights reserved.
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-social">
+      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
+    </div>
+  </footer>
+
+</body>
+
+</html>

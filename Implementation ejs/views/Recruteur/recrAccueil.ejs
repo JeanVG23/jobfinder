@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Accueil Recruteur</title>
+  <link rel="stylesheet" href="../../public/stylesheets/layout.css" />
+  <link rel="stylesheet" href="../../public/stylesheets/style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER RECRUTEUR -->
+  <header>
+    <!-- Logo ou texte à gauche -->
+    <div class="logo">
+      <h1>JobFinder Recruteur</h1>
+    </div>
+
+    <div class="header-buttons">
+      <a href="recrAccueil.ejs">Gestion des offres et candidats</a>
+      <a href="gestionFdP.ejs">Gestion des fiches de postes</a>
+      <a href="../Utilisateur/userAccueil.ejs">Compte Utilisateur</a>
+    </div>
+
+    <!-- Bouton de déconnexion à droite -->
+    <button class="logout-btn" onclick="window.location.href = '../HomePage.ejs';">Déconnexion</button>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <!-- Grand titre encadré -->
+    <div class="page-header">
+      <h2>Visualisation des offres et candidats</h2>
+    </div>
+
+    <div class="item-actions">
+      <button class="btn full-width-btn " onclick="window.location.href = 'ajoutOffre.ejs';">Ajouter une offre</button>
+    </div>
+
+    <!-- Barre de recherche + tri + toggle -->
+    <div class="search-sort-bar">
+      <label for="searchUser">Rechercher :</label>
+      <input type="text" id="searchUser" name="searchUser" placeholder="Rechercher une organisation...">
+
+      <div class="sort-section">
+        <label for="sortUsers">Trié par :</label>
+        <select id="sortUsers" name="sortUsers">
+          <option value="dateCreation">Date de création</option>
+          <option value="nomAsc">Nom (A-Z)</option>
+          <option value="nomDesc">Nom (Z-A)</option>
+        </select>
+      </div>
+
+      <div class="toggle-section">
+        <input type="checkbox" id="toggleValidated" name="toggleValidated">
+        <label for="toggleValidated">Afficher les offres expirées</label>
+      </div>
+    </div>
+
+
+    <!-- Liste d’items (utilisateurs) -->
+    <div class="items-container">
+      <!-- Exemple d’item utilisateur -->
+      <div class="item">
+        <div class="item-details">
+          <span><strong>Numero :</strong> 5721</span>
+          <span><strong>Initule :</strong> Data engineer</span>
+          <span><strong>Etat :</strong> publiée</span>
+          <span><strong>Date de validite :</strong> 06/10/2025</span>
+        </div>
+        <div class="item-actions">
+          <button class="btn btn-details" onclick="window.location.href = 'detailOffreExistant.ejs';">Détails</button>
+          <button class="btn btn-accept" onclick="window.location.href = 'visuCandidats.ejs';">Candidats</button>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-details">
+          <span><strong>Numero :</strong> 5722</span>
+          <span><strong>Initule :</strong> Data analyst</span>
+          <span><strong>Etat :</strong> expirée</span>
+          <span><strong>Date de validite :</strong>01/01/2025</span>
+        </div>
+        <div class="item-actions">
+          <button class="btn btn-details" onclick="window.location.href = 'detailOffreExistant.ejs';">Détails</button>
+          <button class="btn btn-accept" onclick="window.location.href = 'visuCandidats.ejs';">Candidats</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <!-- Logo ou texte -->
+      <h2>JobFinder</h2>
+    </div>
+    <div class="footer-center">
+      © 2024 Your Website. All rights reserved.
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-social">
+      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
+    </div>
+  </footer>
+
+</body>
+
+</html>

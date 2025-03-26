@@ -1,0 +1,102 @@
+/* --- SECTION : STRUCTURE GLOBALE --- */
+main {
+    width: 90%;
+    margin: 2rem auto;
+    max-width: 1200px;
+  }
+
+/* --- BLOC 1 (texte gauche, image droite) --- */
+.section-intro {
+    display: flex;
+    align-items: center;    /* Centre verticalement le contenu */
+    justify-content: space-between; /* Espace entre texte et image */
+    margin-bottom: 2rem;   /* Espace sous le bloc */
+  }
+  .section-intro .text-container {
+    flex: 1;
+    margin-right: 1rem;    /* Espace entre le texte et l'image */
+  }
+  
+  .section-intro h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  .section-intro p {
+    margin-bottom: 1rem;
+    line-height: 1.4;
+    text-align: justify;
+  }
+  .section-intro .btn-cta {
+    display: block;
+    margin: 0 auto;
+    padding: 0.7rem 1.2rem;
+    background-color: #007BFF;
+    color: #fff;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    text-align: center;
+    width: fit-content;
+  }
+  .section-intro .btn-cta:hover {
+    background-color: #0056b3;
+  }
+  .section-intro .image-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+  .section-intro .image-container img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  /* --- BLOC 2 (image gauche, texte droit) --- */
+  .section-recrut {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row-reverse; /* ← pour inverser l’ordre */
+    margin-bottom: 2rem;
+  }
+  .section-recrut .text-container {
+    flex: 1;
+    text-justify: auto;
+    margin-left: 1rem;
+    
+  }
+  .section-recrut h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  .section-recrut p {
+    margin-bottom: 1rem;
+    line-height: 1.4;
+    text-align: justify;
+  }
+  .section-recrut .btn-cta {
+    display: block;
+    margin: 0 auto;
+    padding: 0.7rem 1.2rem;
+    background-color: #28a745;
+    color: #fff;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    text-align: center;
+    width: fit-content; 
+  }
+  .section-recrut .btn-cta:hover {
+    background-color: #1e7e34;
+  }
+  .section-recrut .image-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+  .section-recrut .image-container img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }

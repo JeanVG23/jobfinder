@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Descriptif de l'offre</title>
+  <link rel="stylesheet" href="../../public/stylesheets/layout.css" />
+  <link rel="stylesheet" href="../../public/stylesheets/style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER USER -->
+  <header>
+    <!-- Logo ou texte à gauche -->
+    <div class="logo">
+      <h1>JobFinder User</h1>
+    </div>
+
+    <div class="header-buttons">
+      <a href="userAccueil.ejs">Chercher des offres</a>
+      <a href="gestionCandidature.ejs">Gestion de mes candidatures</a>
+      <a href="devenirRecr.ejs">Devenir recruteur</a>
+    </div>
+
+    <!-- Bouton de déconnexion à droite -->
+    <button class="logout-btn" onclick="window.location.href = '../HomePage.ejs';">Déconnexion</button>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+
+    <div class="description-container">
+      <h2>Descriptif de l'offre</h2>
+
+      <div class="info-line">
+        <strong>Intitulé :</strong> <span id="intitule">Stage</span>
+      </div>
+
+      <div class="info-line">
+        <strong>Organisation :</strong> <span id="organisation">Orga1</span>
+      </div>
+
+      <div class="info-line">
+        <strong>Responsable :</strong> <span id="responsable">DUPONT Jean</span>
+      </div>
+
+      <div class="info-line">
+        <strong>Durée :</strong> <span id="duree">6 mois</span>
+      </div>
+
+      <div class="info-line">
+        <strong>Type de métier :</strong> <span id="type-metier"></span>
+      </div>
+
+      <div class="info-line">
+        <strong>Lieu :</strong> <span id="lieu">Paris</span>
+      </div>
+
+      <div class="info-line">
+        <strong>Rythme :</strong> <span id="rythme">35h</span>
+      </div>
+
+      <div class="info-line">
+        <strong>Salaire :</strong> <span id="salaire">40 000 € </span>
+      </div>
+
+      <div class="info-line">
+        <strong>Description du poste :</strong> <span id="description">Super poste a pourvoir, dans une equipe super!</span>
+      </div>
+
+      <!-- Boutons d'action -->
+      <div class="action-buttons">
+        <button class="btn btn-accept" onclick="window.location.href = '#';">Postuler</button>
+        <button class="btn btn-cancel" onclick="window.location.href = 'userAccueil.ejs';">Annuler</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <h2>JobFinder</h2>
+    </div>
+    <div class="footer-center">
+      © 2024 Your Website. All rights reserved.
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-social">
+      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
+    </div>
+  </footer>
+
+</body>
+
+</html>

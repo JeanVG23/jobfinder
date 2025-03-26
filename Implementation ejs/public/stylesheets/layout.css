@@ -1,0 +1,74 @@
+/* layout.css */
+
+/* --- HEADER --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #f0f0f0;
+  }
+  
+  header .logo img {
+    max-height: 50px; /* Ajustez selon vos besoins */
+  }
+  
+  /* Liens au centre ou à droite, selon vos besoins */
+  header .header-buttons {
+    display: flex;
+    gap: 1rem;
+  }
+  
+  header .header-buttons a {
+    padding: 0.5rem 1rem;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+  }
+  
+  header .header-buttons a:hover {
+    background-color: #ccc;
+  }
+  
+  /* Bouton de déconnexion (utilisé en admin) */
+  .logout-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+  }
+  
+  .logout-btn:hover {
+    background-color: #ccc;
+  }
+  
+  /* --- FOOTER --- */
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f0f0f0;
+    padding: 1rem;
+  }
+  
+  footer .footer-logo img {
+    max-height: 40px;
+  }
+  
+  footer .footer-center {
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  
+  footer .footer-center a {
+    margin: 0 0.5rem;
+    color: #007BFF;
+  }
+  
+  footer .footer-social img {
+    max-height: 24px;
+    margin-left: 0.5rem;
+  }
+  
