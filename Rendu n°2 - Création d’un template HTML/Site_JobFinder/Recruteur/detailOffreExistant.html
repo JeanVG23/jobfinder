@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Modifier une offre</title>
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER RECRUTEUR -->
+  <header>
+    <div class="logo">
+      <h1>JobFinder Recruteur</h1>
+    </div>
+
+    <div class="header-buttons">
+      <a href="recrAccueil.html">Gestion des offres et candidats</a>
+      <a href="gestionFdP.html">Gestion des fiches de postes</a>
+      <a href="../Utilisateur/userAccueil.html">Compte Utilisateur</a>
+    </div>
+
+    <button class="logout-btn" onclick="window.location.href = '../HomePage.html';">Déconnexion</button>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <div class="page-header">
+      <h2>Modifier une offre</h2>
+    </div>
+
+    <!-- Double-section: gauche (infos offre), droite (fiche de poste) -->
+    <div class="dual-choice-container">
+
+      <!-- Section de gauche: Informations modifiables sur l'offre -->
+      <div class="dual-choice-section">
+        <h3>Informations de l'offre</h3>
+        <form>
+
+          <label for="date-validite"><strong>Date de validité :</strong></label>
+          <input type="date" id="date-validite" value="2025-10-06" required>
+
+          <label for="nb-pieces-jointes"><strong>Nombre de pièces jointes demandées :</strong></label>
+          <input type="number" id="nb-pieces-jointes" min="0" value="2" required>
+
+          <label for="etat-offre"><strong>État de l'offre :</strong></label>
+          <select id="etat-offre">
+            <option value="non-publié">Non-publié</option>
+            <option value="publié" selected>Publié</option>
+            <option value="expiré">Expiré</option>
+          </select>
+
+        </form>
+      </div>
+
+      <!-- Section de droite: Modification de la fiche de poste -->
+      <div class="dual-choice-section">
+        <h3>Modifier la fiche de poste associée</h3>
+        <form>
+          <label for="select-fdp"><strong>Changer de fiche existante :</strong></label>
+          <select id="select-fdp">
+            <option value="">-- Sélectionnez une autre fiche --</option>
+            <option value="fdp1" selected>Data engineer senior</option>
+            <option value="fdp2">Data analyst junior</option>
+          </select>
+
+          <!-- Informations modifiables de la fiche de poste -->
+          <label for="intitule"><strong>Intitulé :</strong></label>
+          <input type="text" id="intitule" value="Data engineer senior">
+
+          <label for="statut-poste"><strong>Statut du poste :</strong></label>
+          <input type="text" id="statut-poste" value="Cadre">
+
+          <label for="responsable"><strong>Responsable :</strong></label>
+          <input type="text" id="responsable" value="Martin Durand">
+
+          <label for="type-metier"><strong>Type de métier :</strong></label>
+          <input type="text" id="type-metier" value="Ingénierie des données">
+
+          <label for="lieu"><strong>Lieu :</strong></label>
+          <input type="text" id="lieu" value="Paris">
+
+          <label for="rythme"><strong>Rythme (heures/semaine) :</strong></label>
+          <input type="number" id="rythme" value="35">
+
+          <label for="salaire"><strong>Salaire (€) :</strong></label>
+          <input type="number" id="salaire" value="3500">
+
+          <label for="description"><strong>Description :</strong></label>
+          <textarea id="description" rows="5">Missions : Gestion complète des infrastructures data...</textarea>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Boutons d'action -->
+    <div class="dual-action-buttons">
+      <button class="btn btn-accept">Confirmer les modifications</button>
+      <button class="btn btn-cancel" onclick="window.history.back();">Annuler</button>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <h2>JobFinder</h2>
+    </div>
+    <div class="footer-center">
+      © 2024 Your Website. All rights reserved.
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-social">
+      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
+    </div>
+  </footer>
+
+</body>
+
+</html>
