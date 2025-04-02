@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Description d'une fiche de poste</title>
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER RECRUTEUR -->
+  <header>
+    <div class="logo">
+      <h1>JobFinder Recruteur</h1>
+    </div>
+
+    <div class="header-buttons">
+      <a href="recrAccueil.html">Gestion des offres et candidats</a>
+      <a href="gestionFdP.html">Gestion des fiches de postes</a>
+      <a href="../Utilisateur/userAccueil.html">Compte Utilisateur</a>
+    </div>
+
+    <button class="logout-btn" onclick="window.location.href = '../HomePage.html';">Déconnexion</button>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <div class="page-header">
+      <h2>Description de Fiche de Poste</h2>
+    </div>
+
+    
+
+    <div class="description-container">
+        <h2>Fiche de poste </h2>
+  
+        <form action="#" method="post">
+  
+          <div class="info-line">
+            <strong>Nom :</strong> <span id="recr-name">Dupont</span>
+          </div>
+
+          <div class="info-line">
+            <strong>Statut du poste :</strong> <span id="recr-name">Ingénieur</span>
+          </div>
+
+          <div class="info-line">
+            <strong>Responsable :</strong> <span id="">Dupont</span>
+          </div>
+          
+          <div class="info-line">
+            <strong>Type de métier :</strong> <span id="">Cadre</span>
+          </div>
+          
+          <div class="info-line">
+            <strong>Lieu :</strong> <span id="">Paris</span>
+          </div>
+
+          <div class="info-line">
+            <strong>Rythme :</strong> <span id="">35h</span>
+          </div>
+
+          <div class="info-line">
+            <strong>Salaire :</strong> <span id="">40-45k</span>
+          </div>
+
+          <div class="info-line">
+            <strong>Description :</strong> <span id="">C'est un poste de data engineer</span>
+          </div>
+
+          <div class="action-buttons">
+            <button type="button" class="btn btn-refuse"
+              onclick="window.location.href = 'gestionFdP.html';">Supprimer</button>
+            <button type="button" class="btn btn-cancel"
+              onclick="window.location.href = 'gestionFdP.html';">Annuler</button>
+          </div>
+  
+        </form>
+      </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <h2>JobFinder</h2>
+    </div>
+    <div class="footer-center">
+      © 2024 Your Website. All rights reserved.
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-social">
+      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
+    </div>
+  </footer>
+
+</body>
+
+</html>

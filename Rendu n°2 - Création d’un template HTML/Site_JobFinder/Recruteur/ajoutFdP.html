@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Ajouter une fiche de poste</title>
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER RECRUTEUR -->
+  <header>
+    <div class="logo">
+      <h1>JobFinder Recruteur</h1>
+    </div>
+
+    <div class="header-buttons">
+      <a href="recrAccueil.html">Gestion des offres et candidats</a>
+      <a href="gestionFdP.html">Gestion des fiches de postes</a>
+      <a href="../Utilisateur/userAccueil.html">Compte Utilisateur</a>
+    </div>
+
+    <button class="logout-btn" onclick="window.location.href = '../HomePage.html';">Déconnexion</button>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <div class="page-header">
+      <h2>Ajouter une Fiche de Poste</h2>
+    </div>
+
+    
+
+    <div class="edit-container">
+        <h2>Fiche de poste </h2>
+  
+        <form action="#" method="post">
+  
+          <div class="form-group">
+            <label for="intitule">Intitulé :</label>
+            <input type="text" id="intitule" name="intitule" value="Data engineer">
+          </div>
+  
+          <div class="form-group">
+            <label for="statut_poste">Statut du poste :</label>
+            <input type="statut_poste" id="statut_poste" name="statut_poste" value="Ingénieur">
+          </div>
+
+          <div class="form-group">
+            <label for="responsable">Responsable :</label>
+            <input type="responsable" id="responsable" name="responsable" value="Dupont">
+          </div>
+
+          <div class="form-group">
+            <label for="type_metier">Type de métier :</label>
+            <input type="type_metier" id="type_metier" name="type_metier" value="Cadre">
+          </div>
+
+          <div class="form-group">
+            <label for="lieu">Lieu :</label>
+            <input type="lieu" id="lieu" name="lieu" value="Paris">
+          </div>
+
+          <div class="form-group">
+            <label for="rythme">Rythme :</label>
+            <input type="rythme" id="rythme" name="rythme" value="35h">
+          </div>
+
+          <div class="form-group">
+            <label for="salaire">Salaire :</label>
+            <input type="salaire" id="salaire" name="salaire" value="40-45k">
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description :</label>
+            <input type="description" id="description" name="description" value="C'est un poste de data engineer">
+          </div>
+
+  
+          <div class="action-buttons">
+            <button type="button" class="btn btn-accept"
+              onclick="window.location.href = 'gestionFdP.html';">Valider</button>
+            <button type="button" class="btn btn-cancel"
+              onclick="window.location.href = 'gestionFdP.html';">Annuler</button>
+          </div>
+  
+        </form>
+      </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <h2>JobFinder</h2>
+    </div>
+    <div class="footer-center">
+      © 2024 Your Website. All rights reserved.
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-social">
+      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
+    </div>
+  </footer>
+
+</body>
+
+</html>
