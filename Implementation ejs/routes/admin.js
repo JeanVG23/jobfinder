@@ -1,0 +1,30 @@
+var express = require('express');
+var router = express.Router();
+const utilisateurModel = require('../model/utilisateur.js');
+const organisationModel = require('../model/organisation.js');
+const recruteurModel = require('../model/recruteur.js');
+
+/* GET users listing. */
+router.get('/', function (req, res, next) {
+  res.send('respond with a resource');
+});
+
+router.get('/adminAccueil', function (req, res, next) {
+  result = utilisateurModel.readall(function (result) {
+    res.render('admin/adminAccueil', { title: 'Liste des utilisateurs', utilisateurs: result });
+  });
+});
+
+router.get('/adminOrga', function (req, res, next) {
+  result = organisationModel.readall(function (result) {
+    res.render('admin/adminOrga', { title: 'Liste des organisations', organisations: result });
+  });
+});
+
+router.get('/adminRecruteurs', function (req, res, next) {
+  result = recruteurModel.readall(function (result) {
+    res.render('admin/adminRecruteurs', { title: 'Liste des recruteurs', recruteurs: result });
+  });
+});
+
+module.exports = router;

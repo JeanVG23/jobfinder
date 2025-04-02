@@ -3,9 +3,9 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>Gestion des organisations</title>
-  <link rel="stylesheet" href="../../public/stylesheets/layout.css" />
-  <link rel="stylesheet" href="../../public/stylesheets/style.css" />
+  <title>Gestion des Organisations</title>
+  <link rel="stylesheet" href="/stylesheets/layout.css" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
 </head>
 
 <body>
@@ -18,9 +18,9 @@
     </div>
 
     <div class="header-buttons">
-      <a href="adminAccueil.ejs">Gestion utilisateurs</a>
-      <a href="adminOrga.ejs">Gestion organisations</a>
-      <a href="adminRecruteurs.ejs">Gestion recruteurs</a>
+      <a href="/admin/adminAccueil">Gestion utilisateurs</a>
+      <a href="/admin/adminOrga">Gestion organisations</a>
+      <a href="/admin/adminRecruteurs">Gestion recruteurs</a>
     </div>
 
     <!-- Bouton de déconnexion à droite -->
@@ -58,25 +58,18 @@
     <!-- Liste d’items (utilisateurs) -->
     <div class="items-container">
       <!-- Exemple d’item utilisateur -->
+      <% organisations.forEach((organisation) => { %>
       <div class="item">
         <div class="item-details">
-          <span><strong>Nom :</strong> Orga1</span>
-          <span><strong>Statut :</strong> En attente de validation</span>
+          <span><strong>Nom :</strong> <%= organisation.nom %></span>
+          <span><strong>SIREN :</strong> <%= organisation.siren %></span>
+          <span><strong>Statut :</strong> <%= organisation.verification %></span>
         </div>
         <div class="item-actions">
           <button class="btn btn-details" onclick="window.location.href = 'descriptifOrga.ejs';">Détails</button>
         </div>
       </div>
-
-      <div class="item">
-        <div class="item-details">
-          <span><strong>Nom :</strong> Orga2</span>
-          <span><strong>Statut :</strong> Validé</span>
-        </div>
-        <div class="item-actions">
-          <button class="btn btn-details" onclick="window.location.href = 'descriptifOrga.ejs';">Détails</button>
-        </div>
-      </div>
+      <% }) %>
     </div>
 
   </main>
@@ -93,8 +86,8 @@
       <a href="#">Terms of Service</a>
     </div>
     <div class="footer-social">
-      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
-      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
+      <a href="#"><img src="/image/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="/image/imgFooter/xIcon.png" alt="Twitter" /></a>
     </div>
   </footer>
 
