@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <title>Descriptif du recruteur</title>
-  <link rel="stylesheet" href="../../public/stylesheets/layout.css" />
-  <link rel="stylesheet" href="../../public/stylesheets/style.css" />
+  <link rel="stylesheet" href="/stylesheets/layout.css" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
 </head>
 
 <body>
@@ -17,12 +17,12 @@
     </div>
 
     <div class="header-buttons">
-      <a href="adminAccueil.ejs">Gestion utilisateurs</a>
-      <a href="adminOrga.ejs">Gestion organisations</a>
-      <a href="adminRecruteurs.ejs">Gestion recruteurs</a>
+      <a href="/admin/adminAccueil">Gestion utilisateurs</a>
+      <a href="/admin/adminOrga">Gestion organisations</a>
+      <a href="/admin/adminRecruteurs">Gestion recruteurs</a>
     </div>
 
-    <button class="logout-btn" onclick="window.location.href = '../HomePage.ejs';">Déconnexion</button>
+    <button class="logout-btn" onclick="window.location.href = '/';">Déconnexion</button>
   </header>
 
   <!-- CONTENU PRINCIPAL -->
@@ -32,22 +32,18 @@
       <h2>Descriptif du recruteur</h2>
 
       <div class="info-line">
-        <strong>Nom :</strong> <span id="recr-name">Dupont</span>
+        <strong>Nom :</strong> <span id="recr-name"><%= recruteur.nom %></span>
       </div>
 
       <div class="info-line">
-        <strong>Prenom :</strong> <span id="recr-firstname">Jean</span>
-      </div>
-
-      <div class="info-line">
-        <strong>Organisation :</strong> <span id="recr-orga">Orga1</span>
+        <strong>Organisation :</strong> <span id="recr-orga"><%= recruteur.organisation %></span>
       </div>
 
       <!-- Boutons d'action -->
       <div class="action-buttons">
-        <button class="btn btn-refuse" onclick="window.location.href = 'adminRecruteurs.ejs';">Refuser</button>
-        <button class="btn btn-accept" onclick="window.location.href = 'adminRecruteurs.ejs';">Accepter</button>
-        <button class="btn btn-cancel" onclick="window.location.href = 'adminRecruteurs.ejs';">Annuler</button>
+        <button class="btn btn-refuse" onclick="window.location.href = '/admin/adminRecruteurs';">Refuser</button>
+        <button class="btn btn-accept" onclick="window.location.href = '/admin/adminRecruteurs';">Accepter</button>
+        <button class="btn btn-cancel" onclick="window.location.href = '/admin/adminRecruteurs';">Annuler</button>
       </div>
     </div>
 
@@ -64,8 +60,8 @@
       <a href="#">Terms of Service</a>
     </div>
     <div class="footer-social">
-      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
-      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
+      <a href="#"><img src="/images/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
     </div>
   </footer>
 

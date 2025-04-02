@@ -41,4 +41,11 @@ router.get('/adminRecruteurs', function (req, res, next) {
   });
 });
 
+router.get('/adminRecruteurs/descriptifRecr/:id', function (req, res, next) {
+  const id = req.params.id;
+  result = recruteurModel.readFromId(id, function (result) {
+    res.render('admin/descriptifRecr', { title: 'Descriptif d\'un recruteur', recruteur: result });
+  });
+});
+
 module.exports = router;
