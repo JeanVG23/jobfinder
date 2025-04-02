@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestion des fiches de postes</title>
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+  <!-- HEADER RECRUTEUR -->
+  <header>
+    <!-- Logo ou texte à gauche -->
+    <div class="logo">
+      <h1>JobFinder Recruteur</h1>
+    </div>
+
+    <div class="header-buttons">
+      <a href="recrAccueil.html">Gestion des offres et candidats</a>
+      <a href="gestionFdP.html">Gestion des fiches de postes</a>
+      <a href="../Utilisateur/userAccueil.html">Compte Utilisateur</a>
+    </div>
+
+    <!-- Bouton de déconnexion à droite -->
+    <button class="logout-btn" onclick="window.location.href = '../HomePage.html';">Déconnexion</button>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main>
+    <!-- Grand titre encadré -->
+    <div class="page-header">
+      <h2>Gestion des fiches de postes</h2>
+    </div>
+
+    <div class="item-actions">
+      <button class="btn full-width-btn " onclick="window.location.href = 'ajoutFdP.html';">Ajouter une fiche de poste</button>
+    </div>
+
+    <!-- Barre de recherche + tri + toggle -->
+    <div class="search-sort-bar">
+      <label for="searchUser">Rechercher :</label>
+      <input type="text" id="searchUser" name="searchUser" placeholder="Rechercher une organisation...">
+
+      <div class="sort-section">
+        <label for="sortUsers">Trié par :</label>
+        <select id="sortUsers" name="sortUsers">
+          <option value="dateCreation">Date de création</option>
+          <option value="nomAsc">Nom (A-Z)</option>
+          <option value="nomDesc">Nom (Z-A)</option>
+        </select>
+      </div>
+    </div>
+
+
+    <!-- Liste d’items (utilisateurs) -->
+    <div class="items-container">
+      <!-- Exemple d’item utilisateur -->
+      <div class="item">
+        <div class="item-details">
+          <span><strong>Initule :</strong> Data engineer</span>
+          <span><strong>Type de métier :</strong> ingénieur </span>
+          <span><strong>Rythme :</strong> 35h </span>
+        </div>
+        <div class="item-actions">
+          <button class="btn btn-details" onclick="window.location.href = 'detailFdP.html';">Détails</button>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-details">
+          <span><strong>Initule :</strong> Data engineer</span>
+          <span><strong>Type de métier :</strong> ingénieur </span>
+          <span><strong>Rythme :</strong> 35h </span>
+        </div>
+        <div class="item-actions">
+          <button class="btn btn-details" onclick="window.location.href = 'detailFdP.html';">Détails</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <!-- Logo ou texte -->
+      <h2>JobFinder</h2>
+    </div>
+    <div class="footer-center">
+      © 2024 Your Website. All rights reserved.
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-social">
+      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
+    </div>
+  </footer>
+
+</body>
+
+</html>
