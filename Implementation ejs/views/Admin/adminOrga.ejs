@@ -66,7 +66,7 @@
           <span><strong>Statut :</strong> <%= organisation.verification %></span>
         </div>
         <div class="item-actions">
-          <button class="btn btn-details" onclick="window.location.href = 'descriptifOrga.ejs';">Détails</button>
+          <button class="btn btn-details" onclick="window.location.href = '/admin/adminOrga/descriptifOrga/<%= organisation.siren %>';">Détails</button>
         </div>
       </div>
       <% }) %>

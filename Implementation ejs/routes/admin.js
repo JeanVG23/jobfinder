@@ -15,9 +15,23 @@ router.get('/adminAccueil', function (req, res, next) {
   });
 });
 
+router.get('/adminAccueil/modifUtilisateur/:id', function (req, res, next) {
+  const id = req.params.id;
+  result = utilisateurModel.readfromid(id, function (result) {
+    res.render('admin/modifUtilisateur', { title: 'Modification d\'un utilisateur', utilisateur: result });
+  });
+});
+
 router.get('/adminOrga', function (req, res, next) {
   result = organisationModel.readall(function (result) {
     res.render('admin/adminOrga', { title: 'Liste des organisations', organisations: result });
+  });
+});
+
+router.get('/adminOrga/descriptifOrga/:siren', function (req, res, next) {
+  const siren = req.params.siren;
+  result = organisationModel.readFromSiren(siren, function (result) {
+    res.render('admin/descriptifOrga', { title: 'Descriptif d\'une organisation', organisation: result });
   });
 });
 

@@ -3,26 +3,39 @@ var db = require('./connexion.js');
 
 module.exports = {
     readfromname: function (name, callback) {
-        db.query(`SELECT u.id as id 
-            u.nom as nom
-            u.mail as mail
-            u.mdp as mdp
-            u.telephone as telephone
-            u.date_creation as date_creation
+        db.query(`SELECT u.id as id,
+            u.nom as nom,
+            u.mail as mail,
+            u.mdp as mdp,
+            u.telephone as telephone,
+            u.date_creation as date_creation,
             u.statut as statut            
-            FROM utilisateur u WHERE nom = ?`, [name], function (err, result) {
+            FROM Utilisateur u WHERE nom = ?`, [name], function (err, result) {
             if (err) throw err;
             callback(result);
         });
     },
     readfromid: function (id, callback) {
-        db.query("SELECT * FROM Utilisateur WHERE id = ?", [id], function (err, result) {
+        db.query(`SELECT u.id as id,
+            u.nom as nom,
+            u.mail as mail,
+            u.mdp as mdp,
+            u.telephone as telephone,
+            u.date_creation as date_creation,
+            u.statut as statut FROM Utilisateur u WHERE id = ?`, [id], function (err, result) {
             if (err) throw err;
-            callback(result);
+            callback(result[0]);
         });
     },
     readall: function (callback) {
-        db.query("SELECT * FROM Utilisateur", function (err, result) {
+        db.query(`SELECT u.id as id,
+            u.nom as nom,
+            u.mail as mail,
+            u.mdp as mdp,
+            u.telephone as telephone,
+            u.date_creation as date_creation,
+            u.statut as statut
+            FROM Utilisateur u` , function (err, result) {
             if (err) throw err;
             callback(result);
         });

@@ -3,26 +3,27 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>Modification de l'utilisateur</title>
-  <link rel="stylesheet" href="../../public/stylesheets/layout.css" />
-  <link rel="stylesheet" href="../../public/stylesheets/style.css" />
+  <title>Modification d'un utilisateur</title>
+  <link rel="stylesheet" href="/stylesheets/layout.css" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
 </head>
 
 <body>
 
   <!-- HEADER ADMIN -->
   <header>
+    <!-- Logo ou texte à gauche -->
     <div class="logo">
       <h1>JobFinder Admin</h1>
     </div>
 
     <div class="header-buttons">
-      <a href="adminAccueil.ejs">Gestion utilisateurs</a>
-      <a href="adminOrga.ejs">Gestion organisations</a>
-      <a href="adminRecruteurs.ejs">Gestion recruteurs</a>
+      <a href="/admin/adminAccueil">Gestion utilisateurs</a>
+      <a href="/admin/adminOrga">Gestion organisations</a>
+      <a href="/admin/adminRecruteurs">Gestion recruteurs</a>
     </div>
 
-    <button class="logout-btn" onclick="window.location.href = '../HomePage.ejs';">Déconnexion</button>
+    <button class="logout-btn" onclick="window.location.href = '/';">Déconnexion</button>
   </header>
 
   <!-- CONTENU PRINCIPAL -->
@@ -35,22 +36,22 @@
 
         <div class="form-group">
           <label for="username">Nom :</label>
-          <input type="text" id="username" name="username" value="Jean Dupont">
+          <input type="text" id="username" name="username" value="<%= utilisateur.nom %>">
         </div>
 
         <div class="form-group">
           <label for="email">Mail :</label>
-          <input type="email" id="email" name="email" value="jean.dupont@example.com">
+          <input type="email" id="email" name="email" value="<%= utilisateur.mail %>">
         </div>
 
         <div class="form-group">
           <label for="phone">Téléphone :</label>
-          <input type="tel" id="phone" name="phone" value="06 12 34 56 78">
+          <input type="tel" id="phone" name="phone" value="<%= utilisateur.telephone %>">
         </div>
 
         <div class="form-group">
           <label for="organisation">Organisation :</label>
-          <input type="organisation" id="organisation" name="organisation" value="Orga1">
+          <input type="organisation" id="organisation" name="organisation" value="">
         </div>
 
         <div class="form-group">
@@ -81,8 +82,8 @@
       <a href="#">Terms of Service</a>
     </div>
     <div class="footer-social">
-      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
-      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
+      <a href="#"><img src="/images/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
     </div>
   </footer>
 

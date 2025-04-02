@@ -59,7 +59,7 @@
           <span><strong>Email :</strong> <%= utilisateur.mail %></span>
         </div>
         <div class="item-actions">
-          <button class="btn-edit" onclick="window.location.href = 'modifUtilisateur.ejs';">Modifier</button>
+          <button class="btn-edit" onclick="window.location.href = '/admin/adminAccueil/modifUtilisateur/<%= utilisateur.id %>';">Modifier</button>
           <button class="btn-delete">Supprimer</button>
         </div>
       </div>

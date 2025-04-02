@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <title>Descriptif de l'organisation</title>
-  <link rel="stylesheet" href="../../public/stylesheets/layout.css" />
-  <link rel="stylesheet" href="../../public/stylesheets/style.css" />
+  <link rel="stylesheet" href="/stylesheets/layout.css" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
 </head>
 
 <body>
@@ -17,12 +17,12 @@
     </div>
 
     <div class="header-buttons">
-      <a href="adminAccueil.ejs">Gestion utilisateurs</a>
-      <a href="adminOrga.ejs">Gestion organisations</a>
-      <a href="adminRecruteurs.ejs">Gestion recruteurs</a>
+      <a href="/admin/adminAccueil">Gestion utilisateurs</a>
+      <a href="/admin/adminOrga">Gestion organisations</a>
+      <a href="/admin/adminRecruteurs">Gestion recruteurs</a>
     </div>
 
-    <button class="logout-btn" onclick="window.location.href = '../HomePage.ejs';">Déconnexion</button>
+    <button class="logout-btn" onclick="window.location.href = '/';">Déconnexion</button>
   </header>
 
   <!-- CONTENU PRINCIPAL -->
@@ -32,15 +32,15 @@
       <h2>Descriptif de l'organisation</h2>
 
       <div class="info-line">
-        <strong>Nom :</strong> <span id="orga-name">Exemple Organisation</span>
+        <strong>Nom :</strong> <span id="orga-name"><%= organisation.nom %></span>
       </div>
 
       <div class="info-line">
-        <strong>SIREN :</strong> <span id="orga-siren">123 456 789</span>
+        <strong>SIREN :</strong> <span id="orga-siren"><%= organisation.siren %></span>
       </div>
 
       <div class="info-line">
-        <strong>Siège social :</strong> <span id="orga-siege">12 rue Exemple, 75000 Paris</span>
+        <strong>Siège social :</strong> <span id="orga-siege"><%= organisation.siege_social %></span>
       </div>
 
       <!-- Boutons d'action -->
@@ -64,8 +64,8 @@
       <a href="#">Terms of Service</a>
     </div>
     <div class="footer-social">
-      <a href="#"><img src="../img/imgFooter/facebookIcon.png" alt="Facebook" /></a>
-      <a href="#"><img src="../img/imgFooter/xIcon.png" alt="Twitter" /></a>
+      <a href="#"><img src="/images/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
     </div>
   </footer>
 
