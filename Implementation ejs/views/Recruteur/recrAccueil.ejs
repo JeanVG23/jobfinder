@@ -59,34 +59,27 @@
     </div>
 
 
-    <!-- Liste d’items (utilisateurs) -->
     <div class="items-container">
-      <!-- Exemple d’item utilisateur -->
-      <div class="item">
-        <div class="item-details">
-          <span><strong>Numero :</strong> 5721</span>
-          <span><strong>Initule :</strong> Data engineer</span>
-          <span><strong>Etat :</strong> publiée</span>
-          <span><strong>Date de validite :</strong> 06/10/2025</span>
+      <% offres.forEach(function(offre) { %>
+        <div class="item">
+          <div class="item-details">
+            <span><strong>Numéro :</strong> <%= offre.numero %></span>
+            <span><strong>Intitulé :</strong> <%= offre.intitule || '—' %></span>
+            <span><strong>État :</strong> <%= offre.etat %></span>
+            <span><strong>Date de validité :</strong> <%= offre.date_validite.toISOString().split('T')[0] %></span>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-details"
+              onclick="location.href='/recruteur/detailOffre/<%= offre.numero %>'">
+              Détails
+            </button>
+            <button class="btn btn-accept"
+              onclick="location.href='/recruteur/visuCandidats/<%= offre.numero %>'">
+              Candidats
+            </button>
+          </div>
         </div>
-        <div class="item-actions">
-          <button class="btn btn-details" onclick="window.location.href = 'detailOffreExistant.ejs';">Détails</button>
-          <button class="btn btn-accept" onclick="window.location.href = 'visuCandidats.ejs';">Candidats</button>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="item-details">
-          <span><strong>Numero :</strong> 5722</span>
-          <span><strong>Initule :</strong> Data analyst</span>
-          <span><strong>Etat :</strong> expirée</span>
-          <span><strong>Date de validite :</strong>01/01/2025</span>
-        </div>
-        <div class="item-actions">
-          <button class="btn btn-details" onclick="window.location.href = 'detailOffreExistant.ejs';">Détails</button>
-          <button class="btn btn-accept" onclick="window.location.href = 'visuCandidats.ejs';">Candidats</button>
-        </div>
-      </div>
+      <% }) %>
     </div>
 
   </main>

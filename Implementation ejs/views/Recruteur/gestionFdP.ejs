@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <title>Gestion des fiches de postes</title>
-  <link rel="stylesheet" href="../css/layout.css" />
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../../public/stylesheets/layout.css" />
+  <link rel="stylesheet" href="../../public/stylesheets/style.css" />
 </head>
 
 <body>
@@ -54,30 +54,21 @@
     </div>
 
 
-    <!-- Liste d’items (utilisateurs) -->
     <div class="items-container">
-      <!-- Exemple d’item utilisateur -->
-      <div class="item">
-        <div class="item-details">
-          <span><strong>Initule :</strong> Data engineer</span>
-          <span><strong>Type de métier :</strong> ingénieur </span>
-          <span><strong>Rythme :</strong> 35h </span>
+      <% fiches.forEach(function(fiche) { %>
+        <div class="item">
+          <div class="item-details">
+            <span><strong>Intitulé :</strong> <%= fiche.intitule %></span>
+            <span><strong>Type de métier :</strong> <%= fiche.type_metier %></span>
+            <span><strong>Rythme :</strong> <%= fiche.rythme %></span>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-details" onclick="location.href='/recruteur/modifOffre/<%= fiche.intitule %>'">
+              Détails
+            </button>
+          </div>
         </div>
-        <div class="item-actions">
-          <button class="btn btn-details" onclick="window.location.href = 'detailFdP.html';">Détails</button>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="item-details">
-          <span><strong>Initule :</strong> Data engineer</span>
-          <span><strong>Type de métier :</strong> ingénieur </span>
-          <span><strong>Rythme :</strong> 35h </span>
-        </div>
-        <div class="item-actions">
-          <button class="btn btn-details" onclick="window.location.href = 'detailFdP.html';">Détails</button>
-        </div>
-      </div>
+      <% }) %>
     </div>
 
   </main>

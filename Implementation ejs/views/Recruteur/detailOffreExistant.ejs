@@ -39,17 +39,19 @@
         <h3>Informations de l'offre</h3>
         <form>
 
-          <label for="date-validite"><strong>Date de validité :</strong></label>
-          <input type="date" id="date-validite" value="2025-10-06" required>
+          <label for="date-validite"><strong>Date de validité :</strong></label>
+          <input type="date" id="date-validite" name="date_validite" required
+            value="<%= offre.date_validite.toISOString().split('T')[0] %>">
 
-          <label for="nb-pieces-jointes"><strong>Nombre de pièces jointes demandées :</strong></label>
-          <input type="number" id="nb-pieces-jointes" min="0" value="2" required>
+          <label for="nb-pieces-jointes"><strong>Nombre de pièces jointes demandées :</strong></label>
+          <input type="number" id="nb-pieces-jointes" name="nombre_pieces_demandées" min="0" required
+            value="<%= offre.nombre_pieces %>">
 
-          <label for="etat-offre"><strong>État de l'offre :</strong></label>
-          <select id="etat-offre">
-            <option value="non-publié">Non-publié</option>
-            <option value="publié" selected>Publié</option>
-            <option value="expiré">Expiré</option>
+          <label for="etat-offre"><strong>État de l'offre :</strong></label>
+          <select id="etat-offre" name="etat">
+            <option value="non-publié" <%= offre.etat === 'non-publié' ? 'selected' : '' %>>Non-publié</option>
+            <option value="publié" <%= offre.etat === 'publié' ? 'selected' : '' %>>Publié</option>
+            <option value="expiré" <%= offre.etat === 'expiré' ? 'selected' : '' %>>Expiré</option>
           </select>
 
         </form>
@@ -59,37 +61,38 @@
       <div class="dual-choice-section">
         <h3>Modifier la fiche de poste associée</h3>
         <form>
-          <label for="select-fdp"><strong>Changer de fiche existante :</strong></label>
-          <select id="select-fdp">
-            <option value="">-- Sélectionnez une autre fiche --</option>
-            <option value="fdp1" selected>Data engineer senior</option>
-            <option value="fdp2">Data analyst junior</option>
+          <label for="select-fdp"><strong>Changer de fiche existante :</strong></label>
+          <select id="select-fdp" name="fiche_poste">
+            <option value=""><%= '-- Sélectionnez une autre fiche --' %></option>
+            <% fiches.forEach(function(f) { %>
+              <option value="<%= f.intitule %>" <%= f.intitule === offre.intitule ? 'selected' : '' %>><%= f.intitule %></option>
+            <% }); %>
           </select>
 
           <!-- Informations modifiables de la fiche de poste -->
-          <label for="intitule"><strong>Intitulé :</strong></label>
-          <input type="text" id="intitule" value="Data engineer senior">
+          <label for="intitule"><strong>Intitulé :</strong></label>
+          <input type="text" id="intitule" name="intitule" value="<%= offre.intitule %>">
 
-          <label for="statut-poste"><strong>Statut du poste :</strong></label>
-          <input type="text" id="statut-poste" value="Cadre">
+          <label for="statut-poste"><strong>Statut du poste :</strong></label>
+          <input type="text" id="statut-poste" name="statut_poste" value="<%= offre.statut_poste %>">
 
-          <label for="responsable"><strong>Responsable :</strong></label>
-          <input type="text" id="responsable" value="Martin Durand">
+          <label for="responsable"><strong>Responsable :</strong></label>
+          <input type="text" id="responsable" name="responsable" value="<%= offre.responsable %>">
 
-          <label for="type-metier"><strong>Type de métier :</strong></label>
-          <input type="text" id="type-metier" value="Ingénierie des données">
+          <label for="type-metier"><strong>Type de métier :</strong></label>
+          <input type="text" id="type-metier" name="type_metier" value="<%= offre.type_metier %>">
 
-          <label for="lieu"><strong>Lieu :</strong></label>
-          <input type="text" id="lieu" value="Paris">
+          <label for="lieu"><strong>Lieu :</strong></label>
+          <input type="text" id="lieu" name="lieu" value="<%= offre.lieu %>">
 
-          <label for="rythme"><strong>Rythme (heures/semaine) :</strong></label>
-          <input type="number" id="rythme" value="35">
+          <label for="rythme"><strong>Rythme (heures/semaine) :</strong></label>
+          <input type="number" id="rythme" name="rythme" value="<%= offre.rythme %>">
 
-          <label for="salaire"><strong>Salaire (€) :</strong></label>
-          <input type="number" id="salaire" value="3500">
+          <label for="salaire"><strong>Salaire (€) :</strong></label>
+          <input type="number" id="salaire" name="salaire" value="<%= offre.salaire %>">
 
-          <label for="description"><strong>Description :</strong></label>
-          <textarea id="description" rows="5">Missions : Gestion complète des infrastructures data...</textarea>
+          <label for="description"><strong>Description :</strong></label>
+          <textarea id="description" name="description" rows="5"><%= offre.description %></textarea>
         </form>
       </div>
 

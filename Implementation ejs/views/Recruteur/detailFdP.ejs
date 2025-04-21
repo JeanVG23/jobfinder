@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <title>Description d'une fiche de poste</title>
-  <link rel="stylesheet" href="../css/layout.css" />
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../../public/stylesheets/layout.css" />
+  <link rel="stylesheet" href="../../public/stylesheets/style.css" />
 </head>
 
 <body>
@@ -39,35 +39,35 @@
         <form action="#" method="post">
   
           <div class="info-line">
-            <strong>Nom :</strong> <span id="recr-name">Dupont</span>
+            <strong>Intitulé :</strong> <span id="recr-name"><%= fiche_poste.intitulé %></span>
           </div>
 
           <div class="info-line">
-            <strong>Statut du poste :</strong> <span id="recr-name">Ingénieur</span>
+            <strong>Statut du poste :</strong> <span id="recr-name"><%= fiche_poste.statut_poste %></span>
           </div>
 
           <div class="info-line">
-            <strong>Responsable :</strong> <span id="">Dupont</span>
+            <strong>Responsable :</strong> <span id=""><%= fiche_poste.responsable %></span>
           </div>
           
           <div class="info-line">
-            <strong>Type de métier :</strong> <span id="">Cadre</span>
+            <strong>Type de métier :</strong> <span id=""><%= fiche_poste.type_metier %></span>
           </div>
           
           <div class="info-line">
-            <strong>Lieu :</strong> <span id="">Paris</span>
+            <strong>Lieu :</strong> <span id=""><%= fiche_poste.lieu %></span>
           </div>
 
           <div class="info-line">
-            <strong>Rythme :</strong> <span id="">35h</span>
+            <strong>Rythme :</strong> <span id=""><%= fiche_poste.rythme %></span>
           </div>
 
           <div class="info-line">
-            <strong>Salaire :</strong> <span id="">40-45k</span>
+            <strong>Salaire :</strong> <span id=""><%= fiche_poste.salaire %></span>
           </div>
 
           <div class="info-line">
-            <strong>Description :</strong> <span id="">C'est un poste de data engineer</span>
+            <strong>Description :</strong> <span id=""><%= fiche_poste.description %></span>
           </div>
 
           <div class="action-buttons">
