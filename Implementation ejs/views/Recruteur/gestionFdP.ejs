@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <title>Gestion des fiches de postes</title>
-  <link rel="stylesheet" href="../../public/stylesheets/layout.css" />
-  <link rel="stylesheet" href="../../public/stylesheets/style.css" />
+  <link rel="stylesheet" href="/stylesheets/layout.css" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
 </head>
 
 <body>
@@ -18,13 +18,13 @@
     </div>
 
     <div class="header-buttons">
-      <a href="recrAccueil.html">Gestion des offres et candidats</a>
-      <a href="gestionFdP.html">Gestion des fiches de postes</a>
-      <a href="../Utilisateur/userAccueil.html">Compte Utilisateur</a>
+      <a href="/recruteur/recrAccueil">Gestion des offres et candidats</a>
+      <a href="/recruteur/gestionFdP">Gestion des fiches de postes</a>
+      <a href="/utilisateur/userAccueil">Compte Utilisateur</a>
     </div>
 
     <!-- Bouton de déconnexion à droite -->
-    <button class="logout-btn" onclick="window.location.href = '../HomePage.html';">Déconnexion</button>
+    <button class="logout-btn" onclick="window.location.href = '/';">Déconnexion</button>
   </header>
 
   <!-- CONTENU PRINCIPAL -->
@@ -63,7 +63,7 @@
             <span><strong>Rythme :</strong> <%= fiche.rythme %></span>
           </div>
           <div class="item-actions">
-            <button class="btn btn-details" onclick="location.href='/recruteur/modifOffre/<%= fiche.intitule %>'">
+            <button class="btn btn-details" onclick="location.href='/recruteur/detailFdP/<%= fiche.intitule %>'">
               Détails
             </button>
           </div>

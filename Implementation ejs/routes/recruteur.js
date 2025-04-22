@@ -8,11 +8,15 @@ router.get('/', function (req, res, next) {
   res.send('respond with a resource');
 });
 
-router.get('/modifOffre/:numero', (req, res, next) => {
+router.get('/ajoutFdP', function (req, res, next) {
+  res.render('recruteur/ajoutFdP', { title: 'Ajouter une fiche de poste' });
+});
+
+router.get('/detailOffre/:numero', (req, res, next) => {
     const numero = req.params.numero;
   
     // 1) Lire l'offre (avec ses données de fiche)
-    offreModel.readFromNumero(numero, (err, offre) => {
+    offreModel.readFromNumero_FdP(numero, (err, offre) => {
       if (err) return next(err);
       if (!offre) return res.status(404).send('Offre non trouvée');
   
@@ -21,7 +25,7 @@ router.get('/modifOffre/:numero', (req, res, next) => {
         if (err) return next(err);
   
         // 3) Rendre la vue avec l'offre ET la liste des fiches
-        res.render('recruteur/modifOffre', {
+        res.render('recruteur/detailOffre', {
           title: 'Modifier une offre',
           offre,   // contient date_validite, nombre_pieces, et champs de la fiche
           fiches   // tableau de toutes les fiches (intitule + reste)
@@ -31,12 +35,12 @@ router.get('/modifOffre/:numero', (req, res, next) => {
   });
 
 
-router.get('/modifFdP/:intitule', (req, res, next) => {
+router.get('/detailFdP/:intitule', (req, res, next) => {
     const intitul = req.params.intitule;
     fichePosteModel.readByIntitule(intitul, (err, fiche) => {
       if (err) return next(err);
       if (!fiche) return res.status(404).send('Fiche non trouvée');
-      res.render('recruteur/modifFdP', {
+      res.render('recruteur/detailFdP', {
         title: 'Modifier une fiche de poste',
         fiche
       });

@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <title>Modifier une offre</title>
-  <link rel="stylesheet" href="../../public/stylesheets/layout.css" />
-  <link rel="stylesheet" href="../../public/stylesheets/style.css" />
+  <link rel="stylesheet" href="/stylesheets/layout.css" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
 </head>
 
 <body>
@@ -17,12 +17,13 @@
     </div>
 
     <div class="header-buttons">
-      <a href="recrAccueil.ejs">Gestion des offres et candidats</a>
-      <a href="gestionFdP.ejs">Gestion des fiches de postes</a>
-      <a href="../Utilisateur/userAccueil.ejs">Compte Utilisateur</a>
+      <a href="/recruteur/recrAccueil">Gestion des offres et candidats</a>
+      <a href="/recruteur/gestionFdP">Gestion des fiches de postes</a>
+      <a href="/utilisateur/userAccueil">Compte Utilisateur</a>
     </div>
 
-    <button class="logout-btn" onclick="window.location.href = '../HomePage.ejs';">Déconnexion</button>
+    <!-- Bouton de déconnexion à droite -->
+    <button class="logout-btn" onclick="window.location.href = '/';">Déconnexion</button>
   </header>
 
   <!-- CONTENU PRINCIPAL -->

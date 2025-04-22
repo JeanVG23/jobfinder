@@ -7,9 +7,9 @@ module.exports = {
         SELECT
           o.numero,
           o.date_validite           AS date_validite,
-          o.nombre_pieces_demandées AS nombre_pieces,
+          o.pieces_demandees AS nombre_pieces,
           o.etat,
-          fp.intitulé                AS intitule,
+          fp.intitule                AS intitule,
           fp.statut_poste,
           fp.responsable,
           fp.type_metier,
@@ -18,8 +18,8 @@ module.exports = {
           fp.salaire,
           fp.description
         FROM Offre o
-        LEFT JOIN fiche_poste fp
-          ON o.fiche_poste = fp.intitulé
+        LEFT JOIN Fiche_poste fp
+          ON o.Fiche_poste = fp.intitule
         WHERE o.numero = ?
       `;
       db.query(sql, [numero], (err, results) => {
@@ -33,11 +33,11 @@ module.exports = {
             o.numero,
             o.etat,
             o.date_validite AS date_validite,
-            o.nombre_pieces_demandées AS nombre_pieces,
-            fp.intitulé       AS intitule
+            o.pieces_demandees AS nombre_pieces,
+            fp.intitule      AS intitule
           FROM Offre o
-          LEFT JOIN fiche_poste fp
-            ON o.fiche_poste = fp.intitulé
+          LEFT JOIN Fiche_poste fp
+            ON o.Fiche_poste = fp.intitule
         `;
         db.query(sql, [], (err, results) => {
           if (err) return callback(err);
