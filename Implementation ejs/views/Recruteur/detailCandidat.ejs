@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>Détail du candidat</title>
+  <title><%= title %></title>
   <link rel="stylesheet" href="/stylesheets/layout.css" />
   <link rel="stylesheet" href="/stylesheets/style.css" />
 </head>
@@ -29,26 +29,34 @@
   <!-- CONTENU PRINCIPAL -->
   <main>
     <div class="page-header">
-      <h2>Détail du candidat</h2>
+      <h2><%= title %></h2>
     </div>
 
     <!-- Informations du candidat -->
     <div class="description-container">
       <div class="info-line">
-        <strong>Nom :</strong> Alice Dupuis
+        <strong>Nom :</strong> <%= candidat.nom %>
       </div>
       <div class="info-line">
-        <strong>Email :</strong> alice.dupuis@example.com
+        <strong>Email :</strong> <%= candidat.mail %>
       </div>
       <div class="info-line">
-        <strong>Téléphone :</strong> 06 12 34 56 78
+        <strong>Téléphone :</strong> <%= candidat.telephone %>
+      </div>
+      <div class="info-line">
+        <strong>Date de candidature :</strong> <%= candidature.date_candidature ? new Date(candidature.date_candidature).toISOString().split('T')[0] : '—' %>
       </div>
       <div class="info-line">
         <strong>Fichiers téléchargés :</strong>
-        <ul class="file-list">
-          <li><a href="#">CV_Alice_Dupuis.pdf</a></li>
-          <li><a href="#">Lettre_motivation_Alice_Dupuis.pdf</a></li>
-        </ul>
+        <% if (fichiers && fichiers.length) { %>
+          <ul class="file-list">
+            <% fichiers.forEach(f => { %>
+              <li><a href="/uploads/<%= f.nom_fichier %>"><%= f.nom_fichier %></a></li>
+            <% }); %>
+          </ul>
+        <% } else { %>
+          <em>Aucun fichier ajouté</em>
+        <% } %>
       </div>
     </div>
 
@@ -56,7 +64,7 @@
     <div class="action-buttons">
       <button class="btn btn-refuse">Rejeter</button>
       <button class="btn btn-accept">Accepter</button>
-      <button class="btn btn-cancel" onclick="window.history.back();">Annuler</button>
+      <button class="btn btn-cancel" onclick="history.back();">Annuler</button>
     </div>
 
   </main>
@@ -80,3 +88,4 @@
 </body>
 
 </html>
+

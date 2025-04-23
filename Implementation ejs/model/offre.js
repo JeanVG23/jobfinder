@@ -7,7 +7,7 @@ module.exports = {
         SELECT
           o.numero,
           o.date_validite           AS date_validite,
-          o.pieces_demandees AS nombre_pieces,
+          o.nombre_pieces_demandees AS nombre_pieces,
           o.etat,
           fp.intitule                AS intitule,
           fp.statut_poste,
@@ -19,7 +19,7 @@ module.exports = {
           fp.description
         FROM Offre o
         LEFT JOIN Fiche_poste fp
-          ON o.Fiche_poste = fp.intitule
+          ON o.fiche_poste = fp.id
         WHERE o.numero = ?
       `;
       db.query(sql, [numero], (err, results) => {
@@ -27,7 +27,7 @@ module.exports = {
         callback(null, results[0] || null);
       });
     },
-    readAll: function(callback) {
+    readItems: function(callback) {
         const sql = `
           SELECT
             o.numero,
@@ -37,7 +37,7 @@ module.exports = {
             fp.intitule      AS intitule
           FROM Offre o
           LEFT JOIN Fiche_poste fp
-            ON o.Fiche_poste = fp.intitule
+            ON o.fiche_poste = fp.id
         `;
         db.query(sql, [], (err, results) => {
           if (err) return callback(err);

@@ -2,6 +2,9 @@ var express = require('express');
 var router = express.Router();
 const fichePosteModel = require('../model/fichePoste.js');
 const offreModel      = require('../model/offre.js');
+const candidatModel   = require('../model/candidat.js');
+const fichierModel    = require('../model/fichier.js');
+const utilisateurModel = require('../model/utilisateur.js');
 
 /* GET users listing. */
 router.get('/', function (req, res, next) {
@@ -12,7 +15,7 @@ router.get('/ajoutFdP', function (req, res, next) {
   res.render('recruteur/ajoutFdP', { title: 'Ajouter une fiche de poste' });
 });
 
-router.get('/detailOffre/:numero', (req, res, next) => {
+router.get('/detailOffreExistant/:numero', (req, res, next) => {
     const numero = req.params.numero;
   
     // 1) Lire l'offre (avec ses données de fiche)
@@ -25,7 +28,7 @@ router.get('/detailOffre/:numero', (req, res, next) => {
         if (err) return next(err);
   
         // 3) Rendre la vue avec l'offre ET la liste des fiches
-        res.render('recruteur/detailOffre', {
+        res.render('recruteur/detailOffreExistant', {
           title: 'Modifier une offre',
           offre,   // contient date_validite, nombre_pieces, et champs de la fiche
           fiches   // tableau de toutes les fiches (intitule + reste)
@@ -48,7 +51,7 @@ router.get('/detailFdP/:intitule', (req, res, next) => {
   });
 
 router.get('/recrAccueil', (req, res, next) => {
-    offreModel.readAll((err, offres) => {
+    offreModel.readItems((err, offres) => {
       if (err) return next(err);
       res.render('recruteur/recrAccueil', {
         title: 'Accueil Recruteur',
@@ -56,6 +59,60 @@ router.get('/recrAccueil', (req, res, next) => {
       });
     });
   });
+
+// GET liste des candidats pour une offre
+router.get('/visuCandidats/:numero', (req, res, next) => {
+  const numero = req.params.numero;
+
+  // 1) Charger les détails de l'offre (avec fiche de poste jointe)
+  offreModel.readFromNumero_FdP(numero, (err, fiche) => {
+    if (err) return next(err);
+    if (!fiche) return res.status(404).send('Offre non trouvée');
+
+    // 2) Charger les candidats liés
+    candidatModel.readByOffre(numero, (err, candidats) => {
+      if (err) return next(err);
+
+      // 3) Rendre la vue
+      res.render('recruteur/visuCandidats', {
+        title:   'Visualisation des candidats',
+        fiche,   // contient intitule, description, etc.
+        candidats
+      });
+    });
+  });
+});
+
+// GET /recruteur/detailCandidat/:numero/:utilisateurId
+router.get('/detailCandidat/:numero/:utilisateurId', (req, res, next) => {
+  const numero = req.params.numero;
+  const utilisateurId = req.params.utilisateurId;
+
+  // 1) Charger les infos du candidat
+  utilisateurModel.readfromid(utilisateurId, (err, candidat) => {
+    if (err) return next(err);
+    if (!candidat) return res.status(404).send('Candidat non trouvé');
+
+    // 2) Trouver la candidature correspondante
+    candidatModel.readByUserOffre(utilisateurId, numero, (err, candidature) => {
+      if (err) return next(err);
+      if (!candidature) return res.status(404).send('Candidature non trouvée');
+
+      // 3) Charger les fichiers liés
+      fichierModel.readByCandidature(candidat.id, (err, fichiers) => {
+        if (err) return next(err);
+
+        // 4) Rendre la vue
+        res.render('recruteur/detailCandidat', {
+          title:     'Détail du candidat',
+          candidat,                // nom, mail, telephone, ...
+          candidature,             // id, date_candidature
+          fichiers                 // liste de { id, nom_fichier }
+        });
+      });
+    });
+  });
+});
 
 
 /* Recherches */
@@ -68,12 +125,6 @@ router.get('/gestionFdP', (req, res, next) => {
       });
     });
   });
-
-router.get('/recrAccueil', function (req, res, next) {
-    result = offre.readallFdP(function (result) {
-        res.render('Recruteur/recrAccueil', { title: 'Liste des offres', fichesPoste: result });
-    });
-});
 
 
 module.exports = router;

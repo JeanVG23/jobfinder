@@ -64,13 +64,13 @@
         <div class="item">
           <div class="item-details">
             <span><strong>Numéro :</strong> <%= offre.numero %></span>
-            <span><strong>Intitulé :</strong> <%= offre.intitule || '—' %></span>
+            <span><strong>Intitulé :</strong> <%= offre.intitule %></span>
             <span><strong>État :</strong> <%= offre.etat %></span>
             <span><strong>Date de validité :</strong> <%= offre.date_validite.toISOString().split('T')[0] %></span>
           </div>
           <div class="item-actions">
             <button class="btn btn-details"
-              onclick="location.href='/recruteur/detailOffre/<%= offre.numero %>'">
+              onclick="location.href='/recruteur/detailOffreExistant/<%= offre.numero %>'">
               Détails
             </button>
             <button class="btn btn-accept"

@@ -15,6 +15,7 @@ module.exports = {
             callback(result);
         });
     },
+    
     readfromid: function (id, callback) {
         db.query(`SELECT u.id as id,
             u.nom as nom,
@@ -22,9 +23,9 @@ module.exports = {
             u.mdp as mdp,
             u.telephone as telephone,
             u.date_creation as date_creation,
-            u.statut as statut FROM Utilisateur u WHERE id = ?`, [id], function (err, result) {
-            if (err) throw err;
-            callback(result[0]);
+            u.statut as statut FROM Utilisateur u WHERE id = ?`, [id], function (err, results) {
+            if (err) return callback(err);
+            callback(null, results[0] || null);
         });
     },
     readall: function (callback) {

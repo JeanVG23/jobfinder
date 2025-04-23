@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>Visualisation des candidats</title>
+  <title><%= title %></title>
   <link rel="stylesheet" href="/stylesheets/layout.css" />
   <link rel="stylesheet" href="/stylesheets/style.css" />
 </head>
@@ -30,18 +30,17 @@
   <main>
     <!-- Titre de la page -->
     <div class="page-header">
-      <h2>Visualisation des candidats</h2>
+      <h2><%= title %></h2>
     </div>
 
     <!-- Détails du poste -->
     <div class="description-container">
       <h3>Détails du poste</h3>
       <div class="info-line">
-        <strong>Intitulé du poste :</strong> Data Engineer
+        <strong>Intitulé du poste :</strong> <%= fiche.intitule %>
       </div>
       <div class="info-line">
-        <strong>Description :</strong> Chargé(e) de la mise en place des pipelines de données,
-        gestion des infrastructures de stockage et traitement de données...
+        <strong>Description :</strong> <%= fiche.description %>
       </div>
     </div>
 
@@ -60,36 +59,23 @@
       </div>
     </div>
 
-    <!-- Liste des candidats -->
+<!-- Liste des candidats -->
     <div class="items-container">
-
-      <!-- Exemple de candidat -->
-      <div class="item">
-        <div class="item-details">
-          <span><strong>Nom :</strong> Alice Dupuis</span>
-          <span><strong>Email :</strong> alice.dupuis@example.com</span>
+      <% candidats.forEach(function(c) { %>
+        <div class="item">
+          <div class="item-details">
+            <span><strong>Nom :</strong> <%= c.nom %></span>
+            <span><strong>Email :</strong> <%= c.mail %></span>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-accept">Valider</button>
+            <button class="btn btn-refuse">Refuser</button>
+            <button class="btn btn-details" onclick="location.href='/recruteur/detailCandidat/<%= fiche.numero %>/<%= c.id %>'">
+              Détails
+            </button>
+          </div>
         </div>
-        <div class="item-actions">
-          <button class="btn btn-accept">Valider</button>
-          <button class="btn btn-refuse">Refuser</button>
-          <button class="btn btn-details" onclick="window.location.href='detailCandidat.ejs';">Détails</button>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="item-details">
-          <span><strong>Nom :</strong> Thomas Martin</span>
-          <span><strong>Email :</strong> thomas.martin@example.com</span>
-        </div>
-        <div class="item-actions">
-          <button class="btn btn-accept">Valider</button>
-          <button class="btn btn-refuse">Refuser</button>
-          <button class="btn btn-details" onclick="window.location.href='detailCandidat.ejs';">Détails</button>
-        </div>
-      </div>
-
-      <!-- Ajoute autant d'items candidat que nécessaire -->
-
+      <% }); %>
     </div>
 
   </main>
