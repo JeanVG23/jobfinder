@@ -1,13 +1,32 @@
 var express = require('express');
 var router = express.Router();
+const utilisateurModel = require('../model/utilisateur.js');
 
 router.get('/', function (req, res, next) {
     res.send('respond with a resource');
   });
 
 router.get('/userAccueil', function (req, res, next) {
-    res.render('utilisateur/userAccueil');
+  result = utilisateurModel.readoffer(function (result) {
+    res.render('utilisateur/userAccueil', { title: 'Liste des utilisateurs', offers: result });
   });
+});
   
+router.get('/userAccueil/descriptifOffre/:numero', function(req, res, next) { 
+  const numero = req.params.numero;
+  result = utilisateurModel.readofferfromnumero(numero, function (result) {
+    res.render('utilisateur/descriptifOffre', { title: 'Descriptif de l\'offre', offer: result });
+  }); 
+});
+
+router.get('/gestionCandidature', function (req, res, next) {
+  res.render('utilisateur/gestionCandidature', { title: 'Gestion des candidatures' });
+});
+
+router.get('/devenirRecr', function (req, res, next) {
+  res.render('utilisateur/devenirRecr', { title: 'Devenir Recruteur' });
+});
+
+router.get('')
 
 module.exports = router;

@@ -11,6 +11,16 @@ router.get('/', function (req, res, next) {
   res.send('respond with a resource');
 });
 
+router.get('/recrAccueil', (req, res, next) => {
+  offreModel.readItems((err, offres) => {
+    if (err) return next(err);
+    res.render('recruteur/recrAccueil', {
+      title: 'Accueil Recruteur',
+      offres
+    });
+  });
+});
+
 router.get('/ajoutFdP', function (req, res, next) {
   res.render('recruteur/ajoutFdP', { title: 'Ajouter une fiche de poste' });
 });
@@ -46,16 +56,6 @@ router.get('/detailFdP/:intitule', (req, res, next) => {
       res.render('recruteur/detailFdP', {
         title: 'Modifier une fiche de poste',
         fiche
-      });
-    });
-  });
-
-router.get('/recrAccueil', (req, res, next) => {
-    offreModel.readItems((err, offres) => {
-      if (err) return next(err);
-      res.render('recruteur/recrAccueil', {
-        title: 'Accueil Recruteur',
-        offres
       });
     });
   });

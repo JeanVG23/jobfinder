@@ -3,7 +3,8 @@ var db = require('./connexion.js');
 
 module.exports = {
     readall: function (callback) {
-        db.query(`SELECT r.id as id,
+        db.query(`
+            SELECT r.id as id,
             r.organisation as organisation,
             u.nom as nom,
             u.mail as mail
@@ -15,7 +16,8 @@ module.exports = {
         });
     },
     readFromId: function (id,callback) {
-        db.query(`SELECT r.id as id,
+        db.query(`
+            SELECT r.id as id,
             r.organisation as organisation,
             u.nom as nom,
             u.mail as mail

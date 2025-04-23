@@ -3,7 +3,8 @@ var db = require('./connexion.js');
 
 module.exports = {
     readall: function (callback) {
-        db.query(`SELECT o.siren as siren,
+        db.query(`
+            SELECT o.siren as siren,
             o.nom as nom,
             o.siege_social as siege_social,
             o.type as type,
@@ -14,7 +15,8 @@ module.exports = {
         });
     },
     readFromSiren: function (siren, callback) {
-        db.query(`SELECT o.siren as siren,
+        db.query(`
+            SELECT o.siren as siren,
             o.nom as nom,
             o.siege_social as siege_social,
             o.type as type,
