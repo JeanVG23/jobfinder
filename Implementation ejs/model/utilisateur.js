@@ -96,17 +96,20 @@ module.exports = {
         });
     },
     areValid: function (id, password, callback) {
-        sql = `
-        SELECT mdp FROM Utilisateur WHERE id = ?`;
-        rows = db.query(sql, id, function (err, result) {
-            if (err) throw err;
-            if (rows.length == 1 && rows[0].pwd === password) {
-                callback(true);
-            } else {
-                callback(false);
-            }
+        const sql = `
+          SELECT mdp
+            FROM Utilisateur
+           WHERE id = ?
+        `;
+        db.query(sql, id, function (err, results) {
+          if (err) throw err;
+          if (results.length === 1 && results[0].mdp === password) {
+            callback(true);
+          } else {
+            callback(false);
+          }
         });
-    },
+      },      
     insert: function (nom, mail, mdp, telephone, statut, callback) {
         db.query(`
             INSERT INTO Utilisateur (nom, mail, mdp, telephone, date_creation, statut) VALUES (?, ?, ?, ?, NOW(),?)`, 

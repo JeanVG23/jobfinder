@@ -42,7 +42,9 @@
 
           <label for="date-validite"><strong>Date de validité :</strong></label>
           <input type="date" id="date-validite" name="date_validite" required
-            value="<%= offre.date_validite.toISOString().split('T')[0] %>">
+            value="<%= offre.date_validite
+            ? new Date(offre.date_validite).toISOString().split('T')[0]
+            : '' %>">
 
           <label for="nb-pieces-jointes"><strong>Nombre de pièces jointes demandées :</strong></label>
           <input type="number" id="nb-pieces-jointes" name="nombre_pieces_demandées" min="0" required
