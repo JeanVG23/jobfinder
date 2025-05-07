@@ -6,6 +6,7 @@
   <title>Gestion des Organisations</title>
   <link rel="stylesheet" href="/stylesheets/layout.css" />
   <link rel="stylesheet" href="/stylesheets/style.css" />
+  <script src="/javascripts/filterSort.js" defer></script>
 </head>
 
 <body>
@@ -42,7 +43,6 @@
       <div class="sort-section">
         <label for="sortUsers">Trié par :</label>
         <select id="sortUsers" name="sortUsers">
-          <option value="dateCreation">Date de création</option>
           <option value="nomAsc">Nom (A-Z)</option>
           <option value="nomDesc">Nom (Z-A)</option>
         </select>
@@ -50,27 +50,31 @@
 
       <div class="toggle-section">
         <input type="checkbox" id="toggleValidated" name="toggleValidated">
-        <label for="toggleValidated">Afficher les demandes validées/refusées</label>
+        <label for="toggleValidated">Afficher les demandes refusées/validées</label>
       </div>
     </div>
 
 
-    <!-- Liste d’items (utilisateurs) -->
     <div class="items-container">
-      <!-- Exemple d’item utilisateur -->
-      <% organisations.forEach((organisation) => { %>
-      <div class="item">
-        <div class="item-details">
-          <span><strong>Nom :</strong> <%= organisation.nom %></span>
-          <span><strong>SIREN :</strong> <%= organisation.siren %></span>
-          <span><strong>Statut :</strong> <%= organisation.verification %></span>
+      <% organisations.forEach(org => { %>
+        <div class="item"
+             data-nom    ="<%= org.nom.toLowerCase() %>"
+             data-status ="<%= org.verification %>"><!-- en_attente | valide | refuse -->
+          <div class="item-details">
+            <span><strong>Nom :</strong> <%= org.nom %></span>
+            <span><strong>SIREN :</strong> <%= org.siren %></span>
+            <span><strong>Status :</strong> <%= org.verification %></span>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-details"
+                    onclick="location.href='/admin/adminOrga/descriptifOrga/<%= org.siren %>'">
+              Détails
+            </button>
+          </div>
         </div>
-        <div class="item-actions">
-          <button class="btn btn-details" onclick="window.location.href = '/admin/adminOrga/descriptifOrga/<%= organisation.siren %>';">Détails</button>
-        </div>
-      </div>
       <% }) %>
     </div>
+    
 
   </main>
 

@@ -17,17 +17,25 @@ describe('User Routes', () => {
   });
 
   test('GET /utilisateur/userAccueil should render offers list', async () => {
-    // On simule un retour d'offres
-    utilisateurModel.readoffer.mockImplementation(cb =>
-      cb([{ numero_offre: 1, intitulé: 'Job1' }])
-    );
+     /* Mock complet : toutes les clés référencées dans la vue */
+      const fakeOffers = [{
+        numero_offre      : 1,
+        intitule_poste    : 'Job1',
+        nom_organisation  : 'ACME Corp',
+        salaire           : 3000,
+        rythme            : 35,
+        type_metier       : 'cdi'
+      }];
+    
+      utilisateurModel.readoffer.mockImplementation(cb => cb(fakeOffers));
 
-    const res = await request(app).get('/utilisateur/userAccueil');
-    expect(res.status).toBe(200);
-    expect(res.text).toContain('Accueil Utilisateur');
-    // On retrouve bien notre numéro simulé
-    expect(res.text).toContain('1');
-  });
+      const res = await request(app).get('/utilisateur/userAccueil');
+      expect(res.status).toBe(200);
+      expect(res.text).toContain('Accueil Utilisateur');
+      /* Le numéro et l’intitulé apparaissent bien dans le HTML rendu */
+      expect(res.text).toContain('1');
+      expect(res.text).toContain('Job1');
+    });
 
   test('GET /utilisateur/userAccueil/descriptifOffre/:numero should render offer details', async () => {
     // On simule un retour d'une offre unique
@@ -44,7 +52,7 @@ describe('User Routes', () => {
   test('GET /utilisateur/gestionCandidature should render gestionCandidature', async () => {
     const res = await request(app).get('/utilisateur/gestionCandidature');
     expect(res.status).toBe(200);
-    expect(res.text).toContain('Gestion des candidatures');
+    expect(res.text).toContain('Gestion de mes candidatures');
   });
 
   test('GET /utilisateur/devenirRecr should render devenirRecr', async () => {

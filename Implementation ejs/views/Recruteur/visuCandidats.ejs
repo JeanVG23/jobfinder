@@ -6,6 +6,7 @@
   <title><%= title %></title>
   <link rel="stylesheet" href="/stylesheets/layout.css" />
   <link rel="stylesheet" href="/stylesheets/style.css" />
+  <script src="/javascripts/filterSort.js"></script>
 </head>
 
 <body>
@@ -52,7 +53,6 @@
       <div class="sort-section">
         <label for="sortCandidats">Trié par :</label>
         <select id="sortCandidats" name="sortCandidats">
-          <option value="dateCandidature">Date de candidature</option>
           <option value="nomAsc">Nom (A-Z)</option>
           <option value="nomDesc">Nom (Z-A)</option>
         </select>
@@ -62,7 +62,9 @@
 <!-- Liste des candidats -->
     <div class="items-container">
       <% candidats.forEach(function(c) { %>
-        <div class="item">
+        <div class="item"
+          data-nom = "<%= c.nom.toLowerCase() %>"
+          data-mail = "<%= c.mail.toLowerCase() %>">
           <div class="item-details">
             <span><strong>Nom :</strong> <%= c.nom %></span>
             <span><strong>Email :</strong> <%= c.mail %></span>

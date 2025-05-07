@@ -28,7 +28,10 @@ describe('Recruteur Routes', () => {
 
   describe('GET /recruteur/recrAccueil', () => {
     it('should render offres list', async () => {
-      const fakeOffres = [{ numero: 1 }, { numero: 2 }];
+      const fakeOffres = [
+        { numero: 1, intitule: 'Offre 1', etat: 'publié',  date_validite: new Date() },
+        { numero: 2, intitule: 'Offre 2', etat: 'publié',  date_validite: new Date() }
+      ];
       offreModel.readItems.mockImplementation(cb => cb(null, fakeOffres));
 
       const res = await request(app).get('/recruteur/recrAccueil');
@@ -115,38 +118,61 @@ describe('Recruteur Routes', () => {
 
   describe('GET /recruteur/visuCandidats/:numero', () => {
     it('should render candidates list', async () => {
-      const fakeFiche     = { numero: 4 };
-      const fakeCandidats = [{ id: 20, nom: 'Paul' }];
-      offreModel.readFromNumero_FdP.mockImplementation((n, cb) => cb(null, fakeFiche));
-      candidatModel.readByOffre.mockImplementation((n, cb) => cb(null, fakeCandidats));
-
+      /* --------- mocks complets --------- */
+      const fakeFiche = {
+        numero: 4,
+        intitule: 'Développeur Back‑End',
+        description: 'Node / Express',
+        /* les autres champs éventuels ne gênent pas */
+      };
+      const fakeCandidats = [
+        { id: 20, nom: 'Paul',  mail: 'paul@test.com' }
+      ];
+  
+      offreModel.readFromNumero_FdP.mockImplementation((n, cb) =>
+        cb(null, fakeFiche));
+      candidatModel.readByOffre.mockImplementation((n, cb) =>
+        cb(null, fakeCandidats));
+  
       const res = await request(app).get('/recruteur/visuCandidats/4');
       expect(res.status).toBe(200);
       expect(res.text).toContain('Visualisation des candidats');
       expect(res.text).toContain('Paul');
     });
-
+  
     it('should 404 if offer not found', async () => {
-      offreModel.readFromNumero_FdP.mockImplementation((n, cb) => cb(null, null));
+      offreModel.readFromNumero_FdP.mockImplementation((n, cb) =>
+        cb(null, null));
+  
       const res = await request(app).get('/recruteur/visuCandidats/999');
       expect(res.status).toBe(404);
       expect(res.text).toBe('Offre non trouvée');
     });
-
+  
     it('should 500 if readFromNumero_FdP errors', async () => {
-      offreModel.readFromNumero_FdP.mockImplementation((n, cb) => cb(new Error('fail')));
+      offreModel.readFromNumero_FdP.mockImplementation((n, cb) =>
+        cb(new Error('fail')));
+  
       const res = await request(app).get('/recruteur/visuCandidats/4');
       expect(res.status).toBe(500);
     });
-
+  
     it('should 500 if candidatModel.readByOffre errors', async () => {
-      const fakeFiche = { numero: 4 };
-      offreModel.readFromNumero_FdP.mockImplementation((n, cb) => cb(null, fakeFiche));
-      candidatModel.readByOffre.mockImplementation((n, cb) => cb(new Error('fail')));
+      const fakeFiche = {
+        numero: 4,
+        intitule: 'DevOps',
+        description: 'CI/CD'
+      };
+      offreModel.readFromNumero_FdP.mockImplementation((n, cb) =>
+        cb(null, fakeFiche));
+      candidatModel.readByOffre.mockImplementation((n, cb) =>
+        cb(new Error('fail')));
+  
       const res = await request(app).get('/recruteur/visuCandidats/4');
       expect(res.status).toBe(500);
     });
   });
+  
 
   describe('GET /recruteur/detailCandidat/:numero/:utilisateurId', () => {
     it('should render candidate detail', async () => {

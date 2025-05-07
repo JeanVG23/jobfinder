@@ -6,6 +6,7 @@
   <title>Gestion des fiches de postes</title>
   <link rel="stylesheet" href="/stylesheets/layout.css" />
   <link rel="stylesheet" href="/stylesheets/style.css" />
+  <script src="/javascripts/filterSort.js"></script>
 </head>
 
 <body>
@@ -35,7 +36,7 @@
     </div>
 
     <div class="item-actions">
-      <button class="btn full-width-btn " onclick="window.location.href = 'ajoutFdP.html';">Ajouter une fiche de poste</button>
+      <button class="btn full-width-btn " onclick="location.href = '/recruteur/ajoutFdP'">Ajouter une fiche de poste</button>
     </div>
 
     <!-- Barre de recherche + tri + toggle -->
@@ -46,9 +47,8 @@
       <div class="sort-section">
         <label for="sortUsers">Trié par :</label>
         <select id="sortUsers" name="sortUsers">
-          <option value="dateCreation">Date de création</option>
-          <option value="nomAsc">Nom (A-Z)</option>
-          <option value="nomDesc">Nom (Z-A)</option>
+          <option value="nomAsc">Intitule (A-Z)</option>
+          <option value="nomDesc">Intitule (Z-A)</option>
         </select>
       </div>
     </div>
@@ -56,7 +56,8 @@
 
     <div class="items-container">
       <% fiches.forEach(function(fiche) { %>
-        <div class="item">
+        <div class="item"
+          data-nom ="<%= fiche.intitule.toLowerCase() %>">
           <div class="item-details">
             <span><strong>Intitulé :</strong> <%= fiche.intitule %></span>
             <span><strong>Type de métier :</strong> <%= fiche.type_metier %></span>

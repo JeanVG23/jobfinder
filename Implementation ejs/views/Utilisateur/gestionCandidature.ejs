@@ -1,99 +1,78 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-  <meta charset="UTF-8" />
-  <title>Gestion des candidatures</title>
-  <link rel="stylesheet" href="/stylesheets/layout.css" />
-  <link rel="stylesheet" href="/stylesheets/style.css" />
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/stylesheets/layout.css">
+  <link rel="stylesheet" href="/stylesheets/style.css">
+  <script src="/javascripts/filterSort.js" defer></script>
 </head>
-
 <body>
 
-  <!-- HEADER USER -->
-  <header>
-    <!-- Logo ou texte à gauche -->
-    <div class="logo">
-      <h1>JobFinder User</h1>
+<header>
+  <div class="logo"><h1>JobFinder User</h1></div>
+  <div class="header-buttons">
+    <a href="/utilisateur/userAccueil">Chercher des offres</a>
+    <a href="/utilisateur/gestionCandidature">Gestion de mes candidatures</a>
+    <a href="/utilisateur/devenirRecr">Devenir recruteur</a>
+  </div>
+  <button class="logout-btn" onclick="location.href='/'">Déconnexion</button>
+</header>
+
+<main>
+  <div class="page-header"><h2>Gestion de mes candidatures</h2></div>
+
+  <!-- barre recherche/tri -->
+  <div class="search-sort-bar">
+    <label for="searchUser">Rechercher :</label>
+    <input  type="text" id="searchUser" placeholder="Rechercher une candidature…">
+
+    <div class="sort-section">
+      <label for="sortUsers">Trié par :</label>
+      <select id="sortUsers">
+        <option value="nomAsc">Intitulé (A‑Z)</option>
+        <option value="nomDesc">Intitulé (Z‑A)</option>
+      </select>
     </div>
-    
-    <div class="header-buttons">
-      <a href="/utilisateur/userAccueil">Chercher des offres</a>
-      <a href="/utilisateur/gestionCandidature">Gestion de mes candidatures</a>
-      <a href="/utilisateur/devenirRecr">Devenir recruteur</a>
-    </div>
+  </div>
 
-    <button class="logout-btn" onclick="window.location.href = '/';">Déconnexion</button>
-  </header>
-
-  <!-- CONTENU PRINCIPAL -->
-  <main>
-    <!-- Grand titre encadré -->
-    <div class="page-header">
-      <h2>Gestion des mes candidatures</h2>
-    </div>
-
-    <!-- Barre de recherche + tri -->
-    <div class="search-sort-bar">
-      <label for="search-application">Rechercher :</label>
-      <input type="text" id="search-application" name="search-application" placeholder="Rechercher une candidature...">
-
-      <div class="sort-section">
-        <label for="sort-application">Trié par :</label>
-        <select id="sort-application" name="sort-application">
-          <option value="dateCreation">Date de création</option>
-          <option value="nomAsc">Nom (A-Z)</option>
-          <option value="nomDesc">Nom (Z-A)</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Liste d’items (candidatures) -->
-    <div class="items-container">
-      <!-- Exemple d’item candidature -->
-      <div class="item">
+  <!-- liste -->
+  <div class="items-container">
+    <% cands.forEach(c => { %>
+      <div class="item"
+           data-nom ="<%= c.intitule.toLowerCase() %>">
         <div class="item-details">
-          <span><strong>Intitulé de l'offre :</strong> Stage</span>
-          <span><strong>Responsable :</strong> DUPONT Jean</span>
+          <span><strong>Intitulé de l’offre :</strong> <%= c.intitule %></span>
+          <span><strong>Responsable :</strong> <%= c.responsable %></span>
         </div>
+
         <div class="item-actions">
-          <button class="btn-accept" onclick="window.location.href = 'modifCandidature.ejs';">Completer</button>
-          <button class="btn-delete">Abandonner</button>
+          <!-- Completer : renvoie vers une page à créer si besoin -->
+          <button class="btn-accept"
+                  onclick="location.href='/utilisateur/modifCandidature/<%= c.id %>'">
+            Compléter
+          </button>
+
+          <!-- Abandonner : POST -->
+          <form action="/utilisateur/gestionCandidature/<%= c.id %>/delete"
+                method="post" style="display:inline">
+            <button class="btn-delete" type="submit"
+                    onclick="return confirm('Abandonner cette candidature ?')">
+              Abandonner
+            </button>
+          </form>
         </div>
       </div>
+    <% }) %>
+  </div>
+</main>
 
-      <div class="item">
-        <div class="item-details">
-          <span><strong>Intitulé de l'offre :</strong> CDI</span>
-          <span><strong>Responsable :</strong> DUPONT Marc</span>
-        </div>
-        <div class="item-actions">
-          <button class="btn-accept" onclick="window.location.href = 'modifCandidature.ejs';">Completer</button>
-          <button class="btn-delete">Abandonner</button>
-        </div>
-      </div>
-
-    </div>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">
-      <!-- Logo ou texte -->
-      <h2>JobFinder</h2>
-    </div>
-    <div class="footer-center">
-      © 2024 Your Website. All rights reserved.
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-    </div>
-    <div class="footer-social">
-      <a href="#"><img src="/images/imgFooter/facebookIcon.png" alt="Facebook" /></a>
-      <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
-    </div>
-  </footer>
+<footer>
+  <div class="footer-logo"><h2>JobFinder</h2></div>
+  <div class="footer-center">
+    © 2024. All rights reserved.
+  </div>
+</footer>
 
 </body>
-
 </html>

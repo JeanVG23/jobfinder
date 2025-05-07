@@ -28,14 +28,16 @@ describe('Admin Routes', () => {
   });
 
   test('GET /admin/adminAccueil should render utilisateurs list', async () => {
-    utilisateurModel.readall.mockImplementation(cb => cb([{ id: 1, nom: 'Alice' }]));
+    fakeRows = [{ id: 1, nom: 'Alice' }]
+    utilisateurModel.readall.mockImplementation(cb => cb(null, fakeRows));
 
     const res = await request(app).get('/admin/adminAccueil');
     expect(res.status).toBe(200);
-    // Doit inclure le titre et le nom d'utilisateur implémenté avec le mock
     expect(res.text).toContain('Accueil Administrateur');
     expect(res.text).toContain('Alice');
   });
+
+
 
   test('GET /admin/adminAccueil/modifUtilisateur/:id should render modification form', async () => {
     utilisateurModel.readfromid.mockImplementation((id, cb) => cb({ id: 2, nom: 'Bob' }));
@@ -65,7 +67,8 @@ describe('Admin Routes', () => {
   });
 
   test('GET /admin/adminRecruteurs should render recruteurs list', async () => {
-    recruteurModel.readall.mockImplementation(cb => cb([{ id: 7, nom: 'Charlie' }]));
+
+    recruteurModel.readall.mockImplementation(cb =>cb(null, [{ id: 7, nom: 'Charlie', organisation: 'ACME' }]));
 
     const res = await request(app).get('/admin/adminRecruteurs');
     expect(res.status).toBe(200);

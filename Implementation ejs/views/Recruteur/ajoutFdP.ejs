@@ -41,50 +41,50 @@
   
           <div class="form-group">
             <label for="intitule">Intitulé :</label>
-            <input type="text" id="intitule" name="intitule" value="Data engineer">
+            <input type="text" id="intitule" name="intitule" required>
           </div>
   
           <div class="form-group">
             <label for="statut_poste">Statut du poste :</label>
-            <input type="statut_poste" id="statut_poste" name="statut_poste" value="Ingénieur">
+            <input type="statut_poste" id="statut_poste" name="statut_poste" required>
           </div>
 
           <div class="form-group">
             <label for="responsable">Responsable :</label>
-            <input type="responsable" id="responsable" name="responsable" value="Dupont">
+            <input type="responsable" id="responsable" name="responsable" required>
           </div>
 
           <div class="form-group">
             <label for="type_metier">Type de métier :</label>
-            <input type="type_metier" id="type_metier" name="type_metier" value="Cadre">
+            <input type="type_metier" id="type_metier" name="type_metier" required>
           </div>
 
           <div class="form-group">
             <label for="lieu">Lieu :</label>
-            <input type="lieu" id="lieu" name="lieu" value="Paris">
+            <input type="lieu" id="lieu" name="lieu" required>
           </div>
 
           <div class="form-group">
             <label for="rythme">Rythme :</label>
-            <input type="rythme" id="rythme" name="rythme" value="35h">
+            <input type="rythme" id="rythme" name="rythme"required>
           </div>
 
           <div class="form-group">
             <label for="salaire">Salaire :</label>
-            <input type="salaire" id="salaire" name="salaire" value="40-45k">
+            <input type="salaire" id="salaire" name="salaire" required>
           </div>
 
           <div class="form-group">
             <label for="description">Description :</label>
-            <input type="description" id="description" name="description" value="C'est un poste de data engineer">
+            <input type="description" id="description" name="description" required>
           </div>
 
   
           <div class="action-buttons">
             <button type="button" class="btn btn-accept"
-              onclick="window.location.href = 'gestionFdP.html';">Valider</button>
+              onclick="location.href = '/recruteur/gestionFdP'">Valider</button>
             <button type="button" class="btn btn-cancel"
-              onclick="window.location.href = 'gestionFdP.html';">Annuler</button>
+              onclick="window.location.href = '/recruteur/gestionFdP'">Annuler</button>
           </div>
   
         </form>

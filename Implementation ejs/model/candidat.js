@@ -31,5 +31,22 @@ module.exports = {
           if (err) return callback(err);
           callback(null, results[0] || null);
         });
+      },
+
+      readByUser: function (userId, cb) {
+        const sql = `
+          SELECT  c.id,
+                  f.intitule         AS intitule,
+                  f.responsable            AS responsable,
+                  c.date            AS date_candidature
+            FROM  Candidature  c
+            JOIN  Offre        o ON o.numero = c.offre
+            JOIN  Fiche_poste   f ON f.id = o.fiche_poste
+           WHERE  c.utilisateur = ?
+           ORDER  BY f.intitule`;
+        db.query(sql, [userId], (err, rows) => {
+          if (err) return cb(err);
+          cb(null, rows);
+        });
       }
 }

@@ -68,19 +68,30 @@ module.exports = {
             });
     },
     
-    readfromid: function (id, callback) {
-        db.query(`
-            SELECT u.id as id,  
-            u.nom as nom,
-            u.mail as mail,
-            u.mdp as mdp,
-            u.telephone as telephone,
-            u.date_creation as date_creation,
-            u.statut as statut FROM Utilisateur u WHERE id = ?`, [id], function (err, results) {
-            if (err) throw err;
-            callback(results[0] || null);
-        });
-    },
+readfromid: function (id, callback) {
+
+    const sql = `
+      SELECT u.id, u.nom, u.mail, u.telephone
+        FROM Utilisateur u
+       WHERE u.id = ?
+    `;
+  
+    db.query(sql, [id], function (a, b) {          // <= on accepte 1 ou 2 args
+      let err, rows;
+  
+      if (b === undefined) {       // appelé avec un seul argument : success
+        err  = null;
+        rows = a;                  // a contient les lignes
+      } else {                     // appelé avec deux arguments : pattern Node
+        err  = a;                  // a est l’erreur éventuelle
+        rows = b;                  // b les lignes
+      }
+  
+      if (err) throw err;          // propage l’erreur selon le test
+      callback(rows[0] || null);   // renvoie la 1ʳᵉ ligne ou null
+    });
+  },
+  
     readall: function (callback) {
         db.query(`
             SELECT u.id as id,
@@ -101,13 +112,10 @@ module.exports = {
             FROM Utilisateur
            WHERE id = ?
         `;
-        db.query(sql, id, function (err, results) {
-          if (err) throw err;
-          if (results.length === 1 && results[0].mdp === password) {
-            callback(true);
-          } else {
-            callback(false);
-          }
+        db.query(sql, id, function (err, rows) {
+        if (err) throw err;
+          const ok = rows.length === 1 && rows[0].mdp === password;
+          callback(ok)
         });
       },      
     insert: function (nom, mail, mdp, telephone, statut, callback) {

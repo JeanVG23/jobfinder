@@ -6,6 +6,7 @@
   <title>Accueil Recruteur</title>
   <link rel="stylesheet" href="/stylesheets/layout.css" />
   <link rel="stylesheet" href="/stylesheets/style.css" />
+  <script src="/javascripts/filterSort.js"></script>
 </head>
 
 <body>
@@ -35,9 +36,8 @@
     </div>
 
     <div class="item-actions">
-      <button class="btn full-width-btn " onclick="window.location.href = 'ajoutOffre.ejs';">Ajouter une offre</button>
+      <button class="btn full-width-btn " onclick="location.href = '/recruteur/ajoutOffre'">Ajouter une offre</button>
     </div>
-
     <!-- Barre de recherche + tri + toggle -->
     <div class="search-sort-bar">
       <label for="searchUser">Rechercher :</label>
@@ -47,8 +47,8 @@
         <label for="sortUsers">Trié par :</label>
         <select id="sortUsers" name="sortUsers">
           <option value="dateCreation">Date de création</option>
-          <option value="nomAsc">Nom (A-Z)</option>
-          <option value="nomDesc">Nom (Z-A)</option>
+          <option value="nomAsc">Intitule (A-Z)</option>
+          <option value="nomDesc">Intitule (Z-A)</option>
         </select>
       </div>
 
@@ -59,39 +59,45 @@
     </div>
 
 
-    <div class="items-container">
-      <% offres.forEach(function(offre) { %>
-        <div class="item">
-          <div class="item-details">
-            <span><strong>Numéro :</strong> <%= offre.numero %></span>
-            <span><strong>Intitulé :</strong> <%= offre.intitule %></span>
-            <span><strong>État :</strong> <%= offre.etat %></span>
-            <span><strong>Date de validité :</strong>
-              <%= offre.date_validite
-                  ? (new Date(offre.date_validite)).toISOString().split('T')[0]
-                  : '' %>
-            </span>
-          </div>
-          <div class="item-actions">
-            <button class="btn btn-details"
-              onclick="location.href='/recruteur/detailOffreExistant/<%= offre.numero %>'">
-              Détails
-            </button>
-            <button class="btn btn-accept"
-              onclick="location.href='/recruteur/visuCandidats/<%= offre.numero %>'">
-              Candidats
-            </button>
-          </div>
-        </div>
-      <% }) %>
-    </div>
+ <!-- … en‑tête inchangé … -->
 
+<div class="items-container">
+  <% offres.forEach(offre => { 
+       // détermine si l’offre est expirée
+       const isoDate   = offre.date_validite ? new Date(offre.date_validite).toISOString() : '';
+       const isExpired = isoDate && new Date(isoDate) < new Date();
+  %>
+    <div class="item"
+         data-nom   ="<%= offre.intitule.toLowerCase() %>"
+         data-date  ="<%= isoDate %>"
+         data-expire="<%= isExpired %>">
+      <div class="item-details">
+        <span><strong>Numéro :</strong> <%= offre.numero %></span>
+        <span><strong>Intitulé :</strong> <%= offre.intitule %></span>
+        <span><strong>État :</strong> <%= offre.etat %></span>
+        <span><strong>Date de validité :</strong>
+          <%= isoDate ? isoDate.split('T')[0] : '' %>
+        </span>
+      </div>
+
+      <div class="item-actions">
+        <button class="btn btn-details"
+                onclick="location.href='/recruteur/detailOffreExistant/<%= offre.numero %>'">
+          Détails
+        </button>
+        <button class="btn btn-accept"
+                onclick="location.href='/recruteur/visuCandidats/<%= offre.numero %>'">
+          Candidats
+        </button>
+      </div>
+    </div>
+  <% }) %>
+</div>
   </main>
 
   <!-- FOOTER -->
   <footer>
     <div class="footer-logo">
-      <!-- Logo ou texte -->
       <h2>JobFinder</h2>
     </div>
     <div class="footer-center">

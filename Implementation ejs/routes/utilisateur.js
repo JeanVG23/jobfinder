@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 const utilisateurModel = require('../model/utilisateur.js');
+const candidatureModel = require('../model/candidat.js');
 
 router.get('/', function (req, res, next) {
     res.send('respond with a resource');
@@ -19,8 +20,16 @@ router.get('/userAccueil/descriptifOffre/:numero', function(req, res, next) {
   }); 
 });
 
-router.get('/gestionCandidature', function (req, res, next) {
-  res.render('utilisateur/gestionCandidature', { title: 'Gestion des candidatures' });
+router.get('/gestionCandidature', (req, res, next) => {
+  /* Dans votre appli vous avez sûrement req.session.userId */
+  const userId = req.session?.userId || 3;            // ← à adapter
+  candidatureModel.readByUser(userId, (err, liste) => {
+    if (err) return next(err);
+    res.render('utilisateur/gestionCandidature', {
+      title : 'Gestion de mes candidatures',
+      cands : liste
+    });
+  });
 });
 
 router.get('/devenirRecr', function (req, res, next) {

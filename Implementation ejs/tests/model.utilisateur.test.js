@@ -80,7 +80,7 @@ describe('Model Utilisateur', () => {
       const fake = [ { id: 7 } ]
       db.query.mockImplementation((sql, params, cb) => {
         expect(params).toEqual([7])
-        cb(null, fake)
+        cb(fake)
       })
 
       userModel.readfromid(7, row => {

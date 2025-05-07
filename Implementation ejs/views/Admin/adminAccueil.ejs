@@ -6,6 +6,7 @@
   <title>Accueil Administrateur</title>
   <link rel="stylesheet" href="/stylesheets/layout.css" />
   <link rel="stylesheet" href="/stylesheets/style.css" />
+  <script src="/javascripts/filterSort.js" defer></script>
 </head>
 
 <body>
@@ -42,7 +43,6 @@
       <div class="sort-section">
         <label for="sortUsers">Trié par :</label>
         <select id="sortUsers" name="sortUsers">
-          <option value="dateCreation">Date de création</option>
           <option value="nomAsc">Nom (A-Z)</option>
           <option value="nomDesc">Nom (Z-A)</option>
         </select>
@@ -53,7 +53,9 @@
     <div class="items-container">
       <% utilisateurs.forEach((utilisateur) => { %>
       <!-- Exemple d’item utilisateur -->
-      <div class="item">
+      <div class="item"
+        data-nom = "<%= utilisateur.nom.toLowerCase() %>"
+        data-email = "<%= utilisateur.mail.toLowerCase() %>">
         <div class="item-details">
           <span><strong>Nom :</strong> <%= utilisateur.nom %></span>
           <span><strong>Email :</strong> <%= utilisateur.mail %></span>

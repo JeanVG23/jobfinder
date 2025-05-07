@@ -25,7 +25,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>33/33</span>
+                <span class='fraction'>38/38</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>26/26</span>
+                <span class='fraction'>31/31</span>
             </div>
         
             
@@ -183,7 +183,15 @@
 <a name='L118'></a><a href='#L118'>118</a>
 <a name='L119'></a><a href='#L119'>119</a>
 <a name='L120'></a><a href='#L120'>120</a>
-<a name='L121'></a><a href='#L121'>121</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">6x</span>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">6x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">6x</span>
@@ -254,16 +262,27 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -289,10 +308,7 @@
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -373,19 +389,30 @@ module.exports = {
             });
     },
     
-    readfromid: function (id, callback) {
-        db.query(`
-            SELECT u.id as id,  
-            u.nom as nom,
-            u.mail as mail,
-            u.mdp as mdp,
-            u.telephone as telephone,
-            u.date_creation as date_creation,
-            u.statut as statut FROM Utilisateur u WHERE id = ?`, [id], function (err, results) {
-            if (err) throw err;
-            callback(results[0] || null);
-        });
-    },
+readfromid: function (id, callback) {
+&nbsp;
+    const sql = `
+      SELECT u.id, u.nom, u.mail, u.telephone
+        FROM Utilisateur u
+       WHERE u.id = ?
+    `;
+  
+    db.query(sql, [id], function (a, b) {          // &lt;= on accepte 1 ou 2 args
+      let err, rows;
+  
+      if (b === undefined) {       // appelé avec un seul argument : success
+        err  = null;
+        rows = a;                  // a contient les lignes
+      } else {                     // appelé avec deux arguments : pattern Node
+        err  = a;                  // a est l’erreur éventuelle
+        rows = b;                  // b les lignes
+      }
+  
+      if (err) throw err;          // propage l’erreur selon le test
+      callback(rows[0] || null);   // renvoie la 1ʳᵉ ligne ou null
+    });
+  },
+  
     readall: function (callback) {
         db.query(`
             SELECT u.id as id,
@@ -406,13 +433,10 @@ module.exports = {
             FROM Utilisateur
            WHERE id = ?
         `;
-        db.query(sql, id, function (err, results) {
-          if (err) throw err;
-          if (results.length === 1 &amp;&amp; results[0].mdp === password) {
-            callback(true);
-          } else {
-            callback(false);
-          }
+        db.query(sql, id, function (err, rows) {
+        if (err) throw err;
+          const ok = rows.length === 1 &amp;&amp; rows[0].mdp === password;
+          callback(ok)
         });
       },      
     insert: function (nom, mail, mdp, telephone, statut, callback) {
@@ -430,7 +454,7 @@ module.exports = {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-05-04T17:09:42.746Z
+                at 2025-05-07T12:56:21.933Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

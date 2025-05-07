@@ -99,7 +99,7 @@ router.get('/detailCandidat/:numero/:utilisateurId', (req, res, next) => {
       if (!candidature) return res.status(404).send('Candidature non trouvée');
 
       // 3) Charger les fichiers liés
-      fichierModel.readByCandidature(candidat.id, (err, fichiers) => {
+      fichierModel.readByCandidature(candidature.id, (err, fichiers) => {
         if (err) return next(err);
 
         // 4) Rendre la vue
@@ -125,6 +125,19 @@ router.get('/gestionFdP', (req, res, next) => {
       });
     });
   });
+
+
+router.get('/ajoutOffre', (req, res, next) => {
+  // Ex : charger les fiches pour un <select>
+  fichePosteModel.readAll((err, fiches) => {
+    if (err) return next(err);
+    res.render('recruteur/ajoutOffre', {
+      title : 'Ajouter une offre',
+      fiches
+    });
+  });
+});
+
 
 
 module.exports = router;

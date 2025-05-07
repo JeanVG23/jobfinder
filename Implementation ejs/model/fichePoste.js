@@ -25,10 +25,7 @@ module.exports = {
         const sql = `
           SELECT * FROM Fiche_poste WHERE intitule = ?`;
         db.query(sql, [intitule], (err, results) => {
-          if (err) {
-            console.error('Erreur SQL :', err);
-            return callback(err);
-          }
+          if (err) return callback(err);
           callback(null, results[0] || null);
         });
       },
