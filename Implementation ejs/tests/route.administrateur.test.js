@@ -27,16 +27,34 @@ describe('Admin Routes', () => {
     expect(res.text).toMatch(/respond with a resource/);
   });
 
-  test('GET /admin/adminAccueil should render utilisateurs list', async () => {
-    fakeRows = [{ id: 1, nom: 'Alice' }]
-    utilisateurModel.readall.mockImplementation(cb => cb(null, fakeRows));
+    // ----- Route /admin/adminAccueil -----
+  test('GET /admin/adminAccueil should render users list', async () => {
+    utilisateurModel.readall.mockImplementation((cb) =>
+      cb([
+        { id: 2, nom: 'Bob', mail: 'bob@test.com', statut: 'actif' },
+      ]),
+    );
 
     const res = await request(app).get('/admin/adminAccueil');
     expect(res.status).toBe(200);
     expect(res.text).toContain('Accueil Administrateur');
-    expect(res.text).toContain('Alice');
+    expect(res.text).toContain('Bob');
   });
 
+  // ----- Route /admin/adminRecruteurs -----
+test('GET /admin/adminRecruteurs should render recruiters list', async () => {
+  recruteurModel.readall.mockImplementation((cb) =>
+    cb([
+      { id: 7, nom: 'Charlie', organisation: 'ACME Corp', mail: 'charlie@acme.com' },
+    ]),
+  );
+
+  const res = await request(app).get('/admin/adminRecruteurs');
+
+  expect(res.status).toBe(200);
+  expect(res.text).toContain('Liste des recruteurs');  // titre de la vue
+  expect(res.text).toContain('Charlie');               // contenu simulé
+});
 
 
   test('GET /admin/adminAccueil/modifUtilisateur/:id should render modification form', async () => {
@@ -64,16 +82,6 @@ describe('Admin Routes', () => {
     expect(res.status).toBe(200);
     expect(res.text).toContain("Descriptif de l'organisation");
     expect(res.text).toContain('OrgY');
-  });
-
-  test('GET /admin/adminRecruteurs should render recruteurs list', async () => {
-
-    recruteurModel.readall.mockImplementation(cb =>cb(null, [{ id: 7, nom: 'Charlie', organisation: 'ACME' }]));
-
-    const res = await request(app).get('/admin/adminRecruteurs');
-    expect(res.status).toBe(200);
-    expect(res.text).toContain('Gestion des recruteurs');
-    expect(res.text).toContain('Charlie');
   });
 
   test('GET /admin/adminRecruteurs/descriptifRecr/:id should render recruteur details', async () => {

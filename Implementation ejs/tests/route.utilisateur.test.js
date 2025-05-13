@@ -2,13 +2,12 @@ const request = require('supertest');
 const app = require('../app');
 
 jest.mock('../model/utilisateur');
+jest.mock('../model/candidat');
 const utilisateurModel = require('../model/utilisateur');
+const candidatureModel = require('../model/candidat');
 
 describe('User Routes', () => {
-  beforeEach(() => {
-    utilisateurModel.readoffer.mockReset();
-    utilisateurModel.readofferfromnumero.mockReset();
-  });
+  beforeEach(() => jest.resetAllMocks());
 
   test('GET /utilisateur/ should return default message', async () => {
     const res = await request(app).get('/utilisateur/');
@@ -49,10 +48,38 @@ describe('User Routes', () => {
     expect(res.text).toContain('2');
   });
 
-  test('GET /utilisateur/gestionCandidature should render gestionCandidature', async () => {
+  test('rend la vue avec la liste des candidatures', async () => {
+    // -- Arrange ---------------------------------------
+    candidatureModel.readByUser.mockImplementation((userId, cb) => {
+      expect(userId).toBe(3);                // 3 = valeur par défaut dans la route
+      cb(null, [
+        {
+          id: 5,
+          intitule: 'Développeur Front‑end',
+          responsable: 'Alice',
+          date_candidature: '2025-05-01',
+        },
+      ]);
+    });
+
+    // -- Act -------------------------------------------
     const res = await request(app).get('/utilisateur/gestionCandidature');
+
+    // -- Assert ----------------------------------------
     expect(res.status).toBe(200);
     expect(res.text).toContain('Gestion de mes candidatures');
+    expect(res.text).toContain('Développeur Front‑end');
+  });
+
+  test('renvoie une erreur serveur quand readByUser échoue', async () => {
+    candidatureModel.readByUser.mockImplementation((id, cb) =>
+      cb(new Error('DB fail')),
+    );
+
+    const res = await request(app).get('/utilisateur/gestionCandidature');
+
+    // Selon ton middleware d’erreurs, le code peut être 500 (par défaut) ou autre.
+    expect(res.status).toBe(500);
   });
 
   test('GET /utilisateur/devenirRecr should render devenirRecr', async () => {

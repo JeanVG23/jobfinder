@@ -92,7 +92,7 @@ readfromid: function (id, callback) {
     });
   },
   
-    readall: function (callback) {
+  readall: function (callback) {
         db.query(`
             SELECT u.id as id,
             u.nom as nom,
@@ -105,8 +105,8 @@ readfromid: function (id, callback) {
             if (err) throw err;
             callback(result);
         });
-    },
-    areValid: function (id, password, callback) {
+  },
+  areValid: function (id, password, callback) {
         const sql = `
           SELECT mdp
             FROM Utilisateur

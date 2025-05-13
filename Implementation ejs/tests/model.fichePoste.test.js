@@ -67,4 +67,53 @@ describe('fichePoste.readByIntitule', () => {
       });
     });
   });
+
+// ------------------------------------------------------------------
+// Tests pour fichePoste.insererFdP   (nouvelle signature data, cb)
+// ------------------------------------------------------------------
+describe('fichePoste.insererFdP', () => {
+  const newFdP = {
+    intitule:     'DevOps',
+    statut_poste: 'Ouvert',
+    responsable:  'Bob',
+    type_metier:  'CDI',
+    lieu:         'Paris',
+    rythme:       35,
+    salaire:      4500,
+    description:  'Ops & CI/CD',
+  };
+
+  afterEach(() => jest.resetAllMocks());
+
+  it('insère la fiche avec les bonnes valeurs et renvoie le résultat', (done) => {
+    const fakeResult = { insertId: 12, affectedRows: 1 };
+
+    db.query.mockImplementation((sql, params, cb) => {
+      expect(sql).toMatch(/^INSERT INTO Fiche_poste/i);
+      expect(params).toEqual(Object.values(newFdP));
+      cb(null, fakeResult);
+    });
+
+    fichePoste.insererFdP(newFdP, (err, res) => {
+      expect(err).toBeNull();
+      expect(res).toBe(fakeResult);
+      done();
+    });
+  });
+
+  it('propage l’erreur via le callback', (done) => {
+    const boom = new Error('insert fail');
+    db.query.mockImplementation((s, p, cb) => cb(boom));
+
+    fichePoste.insererFdP(newFdP, (err, res) => {
+      expect(err).toBe(boom);
+      expect(res).toBeUndefined();
+      done();
+    });
+  });
+});
+
+
+
+
   

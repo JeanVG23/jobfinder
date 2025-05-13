@@ -76,3 +76,53 @@ describe('candidat.readByUserOffre', () => {
     });
   });
 });
+
+// ------------------------------------------------------------------
+// Tests pour candidat.readByUser
+// ------------------------------------------------------------------
+describe('candidat.readByUser', () => {
+  const fakeRows = [
+    {
+      id: 5,
+      intitule: 'Développeur Front‑end',
+      responsable: 'Alice',
+      date_candidature: '2025-05-01',
+    },
+  ];
+
+  afterEach(() => jest.resetAllMocks());
+
+  it('appelle db.query avec la bonne requête et renvoie les lignes', (done) => {
+    db.query.mockImplementation((sql, params, cb) => {
+      // 💡 On normalise le SQL (majuscule, espaces uniques) pour faciliter les tests
+      const norm = sql.replace(/\s+/g, ' ').toUpperCase();
+
+      expect(norm).toContain('FROM CANDIDATURE');
+      expect(norm).toContain('JOIN OFFRE');
+      expect(norm).toContain('JOIN FICHE_POSTE');
+      expect(norm).toContain('WHERE C.UTILISATEUR = ?');
+
+      expect(params).toEqual([3]);
+      cb(null, fakeRows);
+    });
+
+    candidat.readByUser(3, (err, rows) => {
+      expect(err).toBeNull();
+      expect(rows).toEqual(fakeRows);
+      done();
+    });
+  });
+
+  it('propage l’erreur si db.query échoue', (done) => {
+    const fakeError = new Error('read error');
+    db.query.mockImplementation((sql, p, cb) => cb(fakeError));
+
+    candidat.readByUser(4, (err, rows) => {
+      expect(err).toBe(fakeError);
+      expect(rows).toBeUndefined();
+      done();
+    });
+  });
+});
+
+

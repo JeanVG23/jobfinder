@@ -30,10 +30,17 @@ module.exports = {
         });
       },
       
-    insererFdP: function(callback){
-        db.query('INSERT INTO Fiche_poste(intitule, statut_poste, responsable, type_metier, lieu, rythme, salaire, description) VALUES(?, ?, ?, ?, ?, ?, ?, ?)', [intitule, statut_poste, responsable, type_metier, lieu, rythme, salaire, description], 
-            function (err, result){
-            if (err) throw err;
-            callback(result);});
-    }
+insererFdP: function (data, cb) {
+  const { intitule, statut_poste, responsable, type_metier,
+          lieu, rythme, salaire, description } = data;
+  db.query(
+    'INSERT INTO Fiche_poste(intitule, statut_poste, responsable, type_metier, lieu, rythme, salaire, description) VALUES(?, ?, ?, ?, ?, ?, ?, ?)',
+    [intitule, statut_poste, responsable, type_metier, lieu, rythme, salaire, description],
+    (err, result) => {
+      if (err) return cb(err);
+      cb(null, result);
+    },
+  );
+}
+
 }
