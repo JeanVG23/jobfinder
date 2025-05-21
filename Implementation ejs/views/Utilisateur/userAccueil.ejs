@@ -1,151 +1,171 @@
 <!DOCTYPE html>
 <html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Accueil Utilisateur</title>
+    <link rel="stylesheet" href="/stylesheets/layout.css" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <script src="/javascripts/filterSort.js" defer></script>
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <title>Accueil Utilisateur</title>
-  <link rel="stylesheet" href="/stylesheets/layout.css" />
-  <link rel="stylesheet" href="/stylesheets/style.css" />
-  <script src="/javascripts/filterSort.js" defer></script>
-</head>
+  <body>
+    <!-- HEADER USER -->
+    <header>
+      <div class="logo">
+        <h1>JobFinder User</h1>
+      </div>
 
-<body>
+      <div class="header-buttons">
+        <a href="/utilisateur/userAccueil">Chercher des offres</a>
+        <a href="/utilisateur/gestionCandidature"
+          >Gestion de mes candidatures</a
+        >
+        <a href="/utilisateur/devenirRecr">Devenir recruteur</a>
+      </div>
 
-  <!-- HEADER USER -->
-  <header>
-    <div class="logo">
-      <h1>JobFinder User</h1>
-    </div>
+      <button
+        class="logout-btn"
+        onclick="window.location.href = '/deconnexion';"
+      >
+        Déconnexion
+      </button>
+    </header>
 
-    <div class="header-buttons">
-      <a href="/utilisateur/userAccueil">Chercher des offres</a>
-      <a href="/utilisateur/gestionCandidature">Gestion de mes candidatures</a>
-      <a href="/utilisateur/devenirRecr">Devenir recruteur</a>
-    </div>
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+      <div class="page-header">
+        <h2>Rechercher une offre</h2>
+      </div>
 
-    <button class="logout-btn" onclick="window.location.href = '/';">Déconnexion</button>
-  </header>
+      <!-- CONTENU AVEC FILTRES À GAUCHE ET RESULTATS À DROITE -->
+      <div class="content-section">
+        <!-- SECTION FILTRES (GAUCHE) -->
+        <aside class="filter-container">
+          <h3>Filtres</h3>
 
-  <!-- CONTENU PRINCIPAL -->
-  <main>
-
-    <div class="page-header">
-      <h2>Rechercher une offre</h2>
-    </div>
-
-    <!-- CONTENU AVEC FILTRES À GAUCHE ET RESULTATS À DROITE -->
-    <div class="content-section">
-
-      <!-- SECTION FILTRES (GAUCHE) -->
-      <aside class="filter-container">
-        <h3>Filtres</h3>
-
-        <!-- Filtre par métier -->
-        <div class="filter-group">
-          <label for="filter-jobtype">Type de métier</label>
-          <select id="filter-jobtype">
-            <option value="">Tous</option>
-            <option value="stage">Stage</option>
-            <option value="cdi">CDI</option>
-            <option value="cdd">CDD</option>
-            <option value="alternance">Alternance</option>
-            <option value="boulanger">Boulanger</option>
-          </select>
-        </div>
-
-        <!-- Filtre par salaire -->
-        <div class="filter-group">
-          <label for="filter-salary">Salaire minimum (€)</label>
-          <input type="number" id="filter-salary" placeholder="Ex : 2000">
-        </div>
-
-        <!-- Filtre par distance -->
-        <div class="filter-group">
-          <label for="filter-distance">Distance max (km)</label>
-          <input type="range" id="filter-distance" min="0" max="100" step="5">
-        </div>
-
-        <!-- Filtre par rythme -->
-        <div class="filter-group">
-          <label for="filter-hours">Rythme (heures/semaine)</label>
-          <input type="number" id="filter-hours" placeholder="Ex : 35">
-        </div>
-
-        <button class="btn-apply-filters">Appliquer les filtres</button>
-      </aside>
-
-      <!-- SECTION RESULTATS (DROITE) -->
-      <div class="results-container">
-
-        <!-- Barre de recherche + tri -->
-        <div class="search-sort-bar">
-          <label for="searchUser">Rechercher :</label>
-          <input type="text" id="searchUser" name="searchUser" placeholder="Rechercher une offre...">
-
-          <div class="sort-section">
-            <label for="sortUser">Trié par :</label>
-            <select id="sortUsers" name="sortUsers">
-              <option value="nomAsc">Nom (A-Z)</option>
-              <option value="nomDesc">Nom (Z-A)</option>
-              <option value="OrgaAsc">Organisation (A-Z)</option>
-              <option value="OrgaDesc">Organisation (Z-A)</option>
+          <!-- Filtre par métier -->
+          <div class="filter-group">
+            <label for="filter-jobtype">Type de métier</label>
+            <select id="filter-jobtype">
+              <option value="">Tous</option>
+              <option value="stage">Stage</option>
+              <option value="cdi">CDI</option>
+              <option value="cdd">CDD</option>
+              <option value="alternance">Alternance</option>
+              <option value="boulanger">Boulanger</option>
             </select>
           </div>
-        </div>
 
-        <div class="items-container">
-          <% offers.forEach(offer => { %>
-            <% /* conversions/valeurs par défaut */ %>
-            <% const salaire   = offer.salaire        || 0  %>
-            <% const rythme    = offer.rythme         || 0  %>
-            <% const jobType   = (offer.type_metier || '').toLowerCase() %>
-        
-            <div class="item"
-                 data-nom       ="<%= offer.intitule_poste.toLowerCase() %>"
-                 data-orga      ="<%= offer.nom_organisation.toLowerCase() %>"
-                 data-jobtype   ="<%= jobType %>"
-                 data-salaire   ="<%= salaire %>"
-                 data-rythme    ="<%= rythme %>">
+          <!-- Filtre par salaire -->
+          <div class="filter-group">
+            <label for="filter-salary">Salaire minimum (€)</label>
+            <input type="number" id="filter-salary" placeholder="Ex : 2000" />
+          </div>
+
+          <!-- Filtre par distance -->
+          <div class="filter-group">
+            <label for="filter-distance">Distance max (km)</label>
+            <input
+              type="range"
+              id="filter-distance"
+              min="0"
+              max="100"
+              step="5"
+            />
+          </div>
+
+          <!-- Filtre par rythme -->
+          <div class="filter-group">
+            <label for="filter-hours">Rythme (heures/semaine)</label>
+            <input type="number" id="filter-hours" placeholder="Ex : 35" />
+          </div>
+
+          <button class="btn-apply-filters">Appliquer les filtres</button>
+        </aside>
+
+        <!-- SECTION RESULTATS (DROITE) -->
+        <div class="results-container">
+          <!-- Barre de recherche + tri -->
+          <div class="search-sort-bar">
+            <label for="searchUser">Rechercher :</label>
+            <input
+              type="text"
+              id="searchUser"
+              name="searchUser"
+              placeholder="Rechercher une offre..."
+            />
+
+            <div class="sort-section">
+              <label for="sortUser">Trié par :</label>
+              <select id="sortUsers" name="sortUsers">
+                <option value="nomAsc">Nom (A-Z)</option>
+                <option value="nomDesc">Nom (Z-A)</option>
+                <option value="OrgaAsc">Organisation (A-Z)</option>
+                <option value="OrgaDesc">Organisation (Z-A)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="items-container">
+            <% offers.forEach(offer => { %> <% /* conversions/valeurs par défaut
+            */ %> <% const salaire = offer.salaire || 0 %> <% const rythme =
+            offer.rythme || 0 %> <% const jobType = (offer.type_metier ||
+            '').toLowerCase() %>
+
+            <div
+              class="item"
+              data-nom="<%= offer.intitule_poste.toLowerCase() %>"
+              data-orga="<%= offer.nom_organisation.toLowerCase() %>"
+              data-jobtype="<%= jobType %>"
+              data-salaire="<%= salaire %>"
+              data-rythme="<%= rythme %>"
+            >
               <div class="item-details">
-                <span><strong>Intitulé :</strong> <%= offer.intitule_poste %></span>
-                <span><strong>Organisation :</strong> <%= offer.nom_organisation %></span>
+                <span
+                  ><strong>Intitulé :</strong> <%= offer.intitule_poste %></span
+                >
+                <span
+                  ><strong>Organisation :</strong> <%= offer.nom_organisation
+                  %></span
+                >
               </div>
               <div class="item-actions">
-                <button class="btn-accept"
-                        onclick="location.href='#';">Postuler</button>
-                <button class="btn-details"
-                        onclick="location.href='/utilisateur/userAccueil/descriptifOffre/<%= offer.numero_offre %>'">
+                <button class="btn-accept" onclick="location.href='#';">
+                  Postuler
+                </button>
+                <button
+                  class="btn-details"
+                  onclick="location.href='/utilisateur/userAccueil/descriptifOffre/<%= offer.numero_offre %>'"
+                >
                   Détails
                 </button>
               </div>
             </div>
-          <% }) %>
+            <% }) %>
+          </div>
         </div>
-        
+        <!-- FIN résultats -->
+      </div>
+      <!-- FIN content-section -->
+    </main>
 
-      </div> <!-- FIN résultats -->
-
-    </div> <!-- FIN content-section -->
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">
-      <!-- Logo ou texte -->
-      <h2>JobFinder</h2>
-    </div>
-    <div class="footer-center">
-      © 2024 Your Website. All rights reserved.
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-    </div>
-    <div class="footer-social">
-      <a href="#"><img src="/images/imgFooter/facebookIcon.png" alt="Facebook" /></a>
-      <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
-    </div>
-  </footer>
-
-</body>
-
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">
+        <!-- Logo ou texte -->
+        <h2>JobFinder</h2>
+      </div>
+      <div class="footer-center">
+        © 2024 Your Website. All rights reserved.
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div class="footer-social">
+        <a href="#"
+          ><img src="/images/imgFooter/facebookIcon.png" alt="Facebook"
+        /></a>
+        <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
+      </div>
+    </footer>
+  </body>
 </html>

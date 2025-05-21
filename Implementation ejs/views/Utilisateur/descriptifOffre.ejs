@@ -1,95 +1,108 @@
 <!DOCTYPE html>
 <html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Descriptif de l'offre</title>
+    <link rel="stylesheet" href="/stylesheets/layout.css" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <title>Descriptif de l'offre</title>
-  <link rel="stylesheet" href="/stylesheets/layout.css" />
-  <link rel="stylesheet" href="/stylesheets/style.css" />
-</head>
-
-<body>
-
-  <!-- HEADER USER -->
-  <header>
-    <!-- Logo ou texte à gauche -->
-    <div class="logo">
-      <h1>JobFinder User</h1>
-    </div>
-
-    <div class="header-buttons">
-      <a href="/utilisateur/userAccueil">Chercher des offres</a>
-      <a href="/utilisateur/gestionCandidature">Gestion de mes candidatures</a>
-      <a href="/utilisateur/devenirRecr">Devenir recruteur</a>
-    </div>
-
-    <button class="logout-btn" onclick="window.location.href = '/';">Déconnexion</button>
-  </header>
-
-  <!-- CONTENU PRINCIPAL -->
-  <main>
-
-    <div class="description-container">
-      <h2>Descriptif de l'offre</h2>
-
-      <div class="info-line">
-        <strong>Intitulé :</strong> <span id="intitule"><%= offer.intitule_poste  %></span>
+  <body>
+    <!-- HEADER USER -->
+    <header>
+      <!-- Logo ou texte à gauche -->
+      <div class="logo">
+        <h1>JobFinder User</h1>
       </div>
 
-      <div class="info-line">
-        <strong>Organisation :</strong> <span id="organisation"><%= offer.nom_organisation %></span>
+      <div class="header-buttons">
+        <a href="/utilisateur/userAccueil">Chercher des offres</a>
+        <a href="/utilisateur/gestionCandidature"
+          >Gestion de mes candidatures</a
+        >
+        <a href="/utilisateur/devenirRecr">Devenir recruteur</a>
       </div>
 
-      <div class="info-line">
-        <strong>Responsable :</strong> <span id="responsable"> <%= offer.responsable %> </span>
+      <button
+        class="logout-btn"
+        onclick="window.location.href = '/deconnexion';"
+      >
+        Déconnexion
+      </button>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+      <div class="description-container">
+        <h2>Descriptif de l'offre</h2>
+
+        <div class="info-line">
+          <strong>Intitulé :</strong>
+          <span id="intitule"><%= offer.intitule_poste %></span>
+        </div>
+
+        <div class="info-line">
+          <strong>Organisation :</strong>
+          <span id="organisation"><%= offer.nom_organisation %></span>
+        </div>
+
+        <div class="info-line">
+          <strong>Responsable :</strong>
+          <span id="responsable"> <%= offer.responsable %> </span>
+        </div>
+
+        <div class="info-line">
+          <strong>Type de métier :</strong>
+          <span id="type-metier"> <%= offer.type_metier %></span>
+        </div>
+
+        <div class="info-line">
+          <strong>Lieu :</strong> <span id="lieu"><%= offer.lieu %></span>
+        </div>
+
+        <div class="info-line">
+          <strong>Rythme :</strong> <span id="rythme"><%= offer.rythme %></span>
+        </div>
+
+        <div class="info-line">
+          <strong>Salaire :</strong>
+          <span id="salaire"><%= offer.salaire %></span>
+        </div>
+
+        <div class="info-line">
+          <strong>Description du poste :</strong>
+          <span id="description"> <%= offer.description %></span>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="action-buttons">
+          <button class="btn btn-accept" onclick="window.location.href = '#';">
+            Postuler
+          </button>
+          <button class="btn btn-cancel" onclick="window.location.href = '..';">
+            Annuler
+          </button>
+        </div>
       </div>
+    </main>
 
-      <div class="info-line">
-        <strong>Type de métier :</strong> <span id="type-metier"> <%= offer.type_metier %></span>
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">
+        <!-- Logo ou texte -->
+        <h2>JobFinder</h2>
       </div>
-
-      <div class="info-line">
-        <strong>Lieu :</strong> <span id="lieu"><%= offer.lieu %></span>
+      <div class="footer-center">
+        © 2024 Your Website. All rights reserved.
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
       </div>
-
-      <div class="info-line">
-        <strong>Rythme :</strong> <span id="rythme"><%= offer.rythme %></span>
+      <div class="footer-social">
+        <a href="#"
+          ><img src="/images/imgFooter/facebookIcon.png" alt="Facebook"
+        /></a>
+        <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
       </div>
-
-      <div class="info-line">
-        <strong>Salaire :</strong> <span id="salaire"><%= offer.salaire %></span>
-      </div>
-
-      <div class="info-line">
-        <strong>Description du poste :</strong> <span id="description"> <%= offer.description %></span>
-      </div>
-
-      <!-- Boutons d'action -->
-      <div class="action-buttons">
-        <button class="btn btn-accept" onclick="window.location.href = '#';">Postuler</button>
-        <button class="btn btn-cancel" onclick="window.location.href = '..';">Annuler</button>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">
-      <!-- Logo ou texte -->
-      <h2>JobFinder</h2>
-    </div>
-    <div class="footer-center">
-      © 2024 Your Website. All rights reserved.
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-    </div>
-    <div class="footer-social">
-      <a href="#"><img src="/images/imgFooter/facebookIcon.png" alt="Facebook" /></a>
-      <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
-    </div>
-  </footer>
-
-</body>
-
+    </footer>
+  </body>
 </html>

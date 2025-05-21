@@ -98,7 +98,7 @@ main {
   display: inline-block;
   margin-top: 1rem;
   padding: 0.6rem 1.2rem;
-  background-color: #007BFF;
+  background-color: #007bff;
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -168,7 +168,7 @@ main {
 }
 
 .item-actions .btn-edit {
-  background-color: #007BFF;
+  background-color: #007bff;
   color: #fff;
 }
 
@@ -188,7 +188,7 @@ main {
 .item-actions .btn-details {
   padding: 0.4rem 4rem;
   /* ← Ajustez horizontalement selon vos besoins */
-  background-color: #007BFF;
+  background-color: #007bff;
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -200,11 +200,9 @@ main {
   background-color: #0056b3;
 }
 
-
 .item-actions .btn-details:hover {
   background-color: #0056b3;
 }
-
 
 /* --- Conteneur générique pour les pages descriptives --- */
 .description-container {
@@ -270,8 +268,6 @@ main {
   background-color: #5a6268;
 }
 
-
-
 /* Style spécifique bouton "Ajouter une offre" (Recruteur) */
 
 .full-width-btn {
@@ -297,7 +293,6 @@ main {
   margin-bottom: 1.5rem;
 }
 
-
 .action-buttons .btn {
   flex: 1;
   padding: 0.7rem;
@@ -306,7 +301,6 @@ main {
   cursor: pointer;
   transition: background-color 0.2s;
 }
-
 
 /* --- Formulaire d'édition générique --- */
 .edit-container {
@@ -372,7 +366,6 @@ main {
   color: #fff;
   transition: background-color 0.2s;
 }
-
 
 .dual-info-container {
   display: flex;
@@ -460,7 +453,7 @@ main {
 .btn-apply-filters {
   width: 100%;
   padding: 0.5rem;
-  background-color: #007BFF;
+  background-color: #007bff;
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -510,7 +503,6 @@ main {
   resize: vertical; /* permet à l'utilisateur d'agrandir verticalement uniquement */
 }
 
-
 .dual-action-buttons {
   display: flex;
   justify-content: center;
@@ -557,7 +549,7 @@ main {
 
 .description-container .info-line strong {
   display: inline-block;
-  width: 150px; 
+  width: 150px;
 }
 
 /* Liste de fichiers du candidat */
@@ -571,7 +563,7 @@ main {
 }
 
 .file-list li a {
-  color: #007BFF;
+  color: #007bff;
   text-decoration: underline;
   transition: color 0.2s;
 }
@@ -579,4 +571,3 @@ main {
 .file-list li a:hover {
   color: #0056b3;
 }
-

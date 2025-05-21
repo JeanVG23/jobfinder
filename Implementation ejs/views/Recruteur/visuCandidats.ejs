@@ -1,70 +1,80 @@
 <!DOCTYPE html>
 <html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/layout.css" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <script src="/javascripts/filterSort.js"></script>
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <title><%= title %></title>
-  <link rel="stylesheet" href="/stylesheets/layout.css" />
-  <link rel="stylesheet" href="/stylesheets/style.css" />
-  <script src="/javascripts/filterSort.js"></script>
-</head>
-
-<body>
-
-  <!-- HEADER RECRUTEUR -->
-  <header>
-    <div class="logo">
-      <h1>JobFinder Recruteur</h1>
-    </div>
-
-    <div class="header-buttons">
-      <a href="/recruteur/recrAccueil">Gestion des offres et candidats</a>
-      <a href="/recruteur/gestionFdP">Gestion des fiches de postes</a>
-      <a href="/utilisateur/userAccueil">Compte Utilisateur</a>
-    </div>
-
-    <!-- Bouton de déconnexion à droite -->
-    <button class="logout-btn" onclick="window.location.href = '/';">Déconnexion</button>
-  </header>
-
-  <!-- CONTENU PRINCIPAL -->
-  <main>
-    <!-- Titre de la page -->
-    <div class="page-header">
-      <h2><%= title %></h2>
-    </div>
-
-    <!-- Détails du poste -->
-    <div class="description-container">
-      <h3>Détails du poste</h3>
-      <div class="info-line">
-        <strong>Intitulé du poste :</strong> <%= fiche.intitule %>
+  <body>
+    <!-- HEADER RECRUTEUR -->
+    <header>
+      <div class="logo">
+        <h1>JobFinder Recruteur</h1>
       </div>
-      <div class="info-line">
-        <strong>Description :</strong> <%= fiche.description %>
+
+      <div class="header-buttons">
+        <a href="/recruteur/recrAccueil">Gestion des offres et candidats</a>
+        <a href="/recruteur/gestionFdP">Gestion des fiches de postes</a>
+        <a href="/utilisateur/userAccueil">Compte Utilisateur</a>
       </div>
-    </div>
 
-    <!-- Barre de recherche + tri -->
-    <div class="search-sort-bar">
-      <label for="searchCandidat">Rechercher :</label>
-      <input type="text" id="searchCandidat" name="searchCandidat" placeholder="Rechercher un candidat...">
+      <!-- Bouton de déconnexion à droite -->
+      <button
+        class="logout-btn"
+        onclick="window.location.href = '/deconnexion';"
+      >
+        Déconnexion
+      </button>
+    </header>
 
-      <div class="sort-section">
-        <label for="sortCandidats">Trié par :</label>
-        <select id="sortCandidats" name="sortCandidats">
-          <option value="nomAsc">Nom (A-Z)</option>
-          <option value="nomDesc">Nom (Z-A)</option>
-        </select>
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+      <!-- Titre de la page -->
+      <div class="page-header">
+        <h2><%= title %></h2>
       </div>
-    </div>
 
-<!-- Liste des candidats -->
-    <div class="items-container">
-      <% candidats.forEach(function(c) { %>
-        <div class="item"
-          data-nom = "<%= c.nom.toLowerCase() %>"
-          data-mail = "<%= c.mail.toLowerCase() %>">
+      <!-- Détails du poste -->
+      <div class="description-container">
+        <h3>Détails du poste</h3>
+        <div class="info-line">
+          <strong>Intitulé du poste :</strong> <%= fiche.intitule %>
+        </div>
+        <div class="info-line">
+          <strong>Description :</strong> <%= fiche.description %>
+        </div>
+      </div>
+
+      <!-- Barre de recherche + tri -->
+      <div class="search-sort-bar">
+        <label for="searchCandidat">Rechercher :</label>
+        <input
+          type="text"
+          id="searchCandidat"
+          name="searchCandidat"
+          placeholder="Rechercher un candidat..."
+        />
+
+        <div class="sort-section">
+          <label for="sortCandidats">Trié par :</label>
+          <select id="sortCandidats" name="sortCandidats">
+            <option value="nomAsc">Nom (A-Z)</option>
+            <option value="nomDesc">Nom (Z-A)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Liste des candidats -->
+      <div class="items-container">
+        <% candidats.forEach(function(c) { %>
+        <div
+          class="item"
+          data-nom="<%= c.nom.toLowerCase() %>"
+          data-mail="<%= c.mail.toLowerCase() %>"
+        >
           <div class="item-details">
             <span><strong>Nom :</strong> <%= c.nom %></span>
             <span><strong>Email :</strong> <%= c.mail %></span>
@@ -72,33 +82,35 @@
           <div class="item-actions">
             <button class="btn btn-accept">Valider</button>
             <button class="btn btn-refuse">Refuser</button>
-            <button class="btn btn-details" onclick="location.href='/recruteur/detailCandidat/<%= fiche.numero %>/<%= c.id %>'">
+            <button
+              class="btn btn-details"
+              onclick="location.href='/recruteur/detailCandidat/<%= fiche.numero %>/<%= c.id %>'"
+            >
               Détails
             </button>
           </div>
         </div>
-      <% }); %>
-    </div>
+        <% }); %>
+      </div>
+    </main>
 
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">
-      <!-- Logo ou texte -->
-      <h2>JobFinder</h2>
-    </div>
-    <div class="footer-center">
-      © 2024 Your Website. All rights reserved.
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-    </div>
-    <div class="footer-social">
-      <a href="#"><img src="/images/imgFooter/facebookIcon.png" alt="Facebook" /></a>
-      <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
-    </div>
-  </footer>
-
-</body>
-
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">
+        <!-- Logo ou texte -->
+        <h2>JobFinder</h2>
+      </div>
+      <div class="footer-center">
+        © 2024 Your Website. All rights reserved.
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div class="footer-social">
+        <a href="#"
+          ><img src="/images/imgFooter/facebookIcon.png" alt="Facebook"
+        /></a>
+        <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
+      </div>
+    </footer>
+  </body>
 </html>

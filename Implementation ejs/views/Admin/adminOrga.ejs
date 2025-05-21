@@ -1,100 +1,112 @@
 <!DOCTYPE html>
 <html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gestion des Organisations</title>
+    <link rel="stylesheet" href="/stylesheets/layout.css" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <script src="/javascripts/filterSort.js" defer></script>
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <title>Gestion des Organisations</title>
-  <link rel="stylesheet" href="/stylesheets/layout.css" />
-  <link rel="stylesheet" href="/stylesheets/style.css" />
-  <script src="/javascripts/filterSort.js" defer></script>
-</head>
-
-<body>
-
-  <!-- HEADER ADMIN -->
-  <header>
-    <!-- Logo ou texte à gauche -->
-    <div class="logo">
-      <h1>JobFinder Admin</h1>
-    </div>
-
-    <div class="header-buttons">
-      <a href="/admin/adminAccueil">Gestion utilisateurs</a>
-      <a href="/admin/adminOrga">Gestion organisations</a>
-      <a href="/admin/adminRecruteurs">Gestion recruteurs</a>
-    </div>
-
-    <!-- Bouton de déconnexion à droite -->
-    <button class="logout-btn" onclick="window.location.href = '/';">Déconnexion</button>
-  </header>
-
-  <!-- CONTENU PRINCIPAL -->
-  <main>
-    <!-- Grand titre encadré -->
-    <div class="page-header">
-      <h2>Gestion des organisations</h2>
-    </div>
-
-    <!-- Barre de recherche + tri + toggle -->
-    <div class="search-sort-bar">
-      <label for="searchUser">Rechercher :</label>
-      <input type="text" id="searchUser" name="searchUser" placeholder="Rechercher une organisation...">
-
-      <div class="sort-section">
-        <label for="sortUsers">Trié par :</label>
-        <select id="sortUsers" name="sortUsers">
-          <option value="nomAsc">Nom (A-Z)</option>
-          <option value="nomDesc">Nom (Z-A)</option>
-        </select>
+  <body>
+    <!-- HEADER ADMIN -->
+    <header>
+      <!-- Logo ou texte à gauche -->
+      <div class="logo">
+        <h1>JobFinder Admin</h1>
       </div>
 
-      <div class="toggle-section">
-        <input type="checkbox" id="toggleValidated" name="toggleValidated">
-        <label for="toggleValidated">Afficher les demandes refusées/validées</label>
+      <div class="header-buttons">
+        <a href="/admin/adminAccueil">Gestion utilisateurs</a>
+        <a href="/admin/adminOrga">Gestion organisations</a>
+        <a href="/admin/adminRecruteurs">Gestion recruteurs</a>
       </div>
-    </div>
 
+      <!-- Bouton de déconnexion à droite -->
+      <button
+        class="logout-btn"
+        onclick="window.location.href = '/deconnexion';"
+      >
+        Déconnexion
+      </button>
+    </header>
 
-    <div class="items-container">
-      <% organisations.forEach(org => { %>
-        <div class="item"
-             data-nom    ="<%= org.nom.toLowerCase() %>"
-             data-status ="<%= org.verification %>"><!-- en_attente | valide | refuse -->
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+      <!-- Grand titre encadré -->
+      <div class="page-header">
+        <h2>Gestion des organisations</h2>
+      </div>
+
+      <!-- Barre de recherche + tri + toggle -->
+      <div class="search-sort-bar">
+        <label for="searchUser">Rechercher :</label>
+        <input
+          type="text"
+          id="searchUser"
+          name="searchUser"
+          placeholder="Rechercher une organisation..."
+        />
+
+        <div class="sort-section">
+          <label for="sortUsers">Trié par :</label>
+          <select id="sortUsers" name="sortUsers">
+            <option value="nomAsc">Nom (A-Z)</option>
+            <option value="nomDesc">Nom (Z-A)</option>
+          </select>
+        </div>
+
+        <div class="toggle-section">
+          <input type="checkbox" id="toggleValidated" name="toggleValidated" />
+          <label for="toggleValidated"
+            >Afficher les demandes refusées/validées</label
+          >
+        </div>
+      </div>
+
+      <div class="items-container">
+        <% organisations.forEach(org => { %>
+        <div
+          class="item"
+          data-nom="<%= org.nom.toLowerCase() %>"
+          data-status="<%= org.verification %>"
+        >
+          <!-- en_attente | valide | refuse -->
           <div class="item-details">
             <span><strong>Nom :</strong> <%= org.nom %></span>
             <span><strong>SIREN :</strong> <%= org.siren %></span>
             <span><strong>Status :</strong> <%= org.verification %></span>
           </div>
           <div class="item-actions">
-            <button class="btn btn-details"
-                    onclick="location.href='/admin/adminOrga/descriptifOrga/<%= org.siren %>'">
+            <button
+              class="btn btn-details"
+              onclick="location.href='/admin/adminOrga/descriptifOrga/<%= org.siren %>'"
+            >
               Détails
             </button>
           </div>
         </div>
-      <% }) %>
-    </div>
-    
+        <% }) %>
+      </div>
+    </main>
 
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">
-      <!-- Logo ou texte -->
-      <h2>JobFinder</h2>
-    </div>
-    <div class="footer-center">
-      © 2024 Your Website. All rights reserved.
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-    </div>
-    <div class="footer-social">
-      <a href="#"><img src="/images/imgFooter/facebookIcon.png" alt="Facebook" /></a>
-      <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
-    </div>
-  </footer>
-
-</body>
-
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">
+        <!-- Logo ou texte -->
+        <h2>JobFinder</h2>
+      </div>
+      <div class="footer-center">
+        © 2024 Your Website. All rights reserved.
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div class="footer-social">
+        <a href="#"
+          ><img src="/images/imgFooter/facebookIcon.png" alt="Facebook"
+        /></a>
+        <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
+      </div>
+    </footer>
+  </body>
 </html>
