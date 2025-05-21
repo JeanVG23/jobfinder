@@ -2,6 +2,7 @@ var express = require("express");
 var router = express.Router();
 const utilisateurModel = require("../model/utilisateur.js");
 const candidatureModel = require("../model/candidat.js");
+const organisationModel = require('../model/organisation.js');
 
 router.get("/", function (req, res, next) {
   res.send("respond with a resource");
@@ -43,6 +44,27 @@ router.get("/gestionCandidature", (req, res, next) => {
 
 router.get("/devenirRecr", function (req, res, next) {
   res.render("utilisateur/devenirRecr", { title: "Devenir Recruteur" });
+});
+
+router.post('/creerOrga', (req, res, next) => {
+  const { nom, siren, siege_social, type } = req.body;
+
+  if (!nom || !siren || !siege_social || !type) {
+    return res.status(400).render('utilisateur/devenirRecr', {
+      title : 'Devenir recruteur',
+      error : 'Tous les champs sont obligatoires.'
+    });
+  }
+
+  organisationModel.insererOrga({ nom, siren, siege_social, type }, (err) => {
+    if (err) {
+      /* siren déjà pris ou autre erreur */
+      return next(err);
+    }
+    /* succès → on peut rediriger vers la page de choix d’orga
+       ou afficher un message de succès */
+    res.redirect('/utilisateur/devenirRecr?ok=1');
+  });
 });
 
 module.exports = router;

@@ -38,19 +38,16 @@
 
       <!-- Double choix pour rejoindre ou créer une organisation -->
       <div class="dual-choice-container">
-        <!-- REJOINDRE UNE ORGA EXISTANTE -->
-        <div class="dual-choice-section">
-          <h3>Rejoindre une organisation existante</h3>
-          <form>
-            <label for="existing-orga"
-              ><strong>Sélectionnez une organisation :</strong></label
-            >
-            <select id="existing-orga" name="existing-orga">
+          <!-- REJOINDRE une orga -->
+          <form action="/utilisateur/rejoindreOrga" method="post">
+            <label for="existing-orga"><strong>Organisation :</strong></label>
+            <select id="existing-orga" name="organisation_id" required>
               <option value="">--Choisissez une organisation--</option>
-              <option value="orga1">Entreprise XYZ</option>
-              <option value="orga2">Entreprise ABC</option>
-              <!-- Remplissez dynamiquement depuis votre base de données -->
+              <% orgs.forEach(o => { %>
+                <option value="<%= o.id %>"><%= o.nom %> (<%= o.siren %>)</option>
+              <% }) %>
             </select>
+            <button class="btn btn-accept" type="submit">Rejoindre</button>
           </form>
         </div>
 
@@ -62,30 +59,27 @@
         <!-- CRÉER UNE NOUVELLE ORGA -->
         <div class="dual-choice-section">
           <h3>Enregistrer une nouvelle organisation</h3>
-          <form>
-            <label for="orga-name"><strong>Nom :</strong></label>
-            <input
-              type="text"
-              id="orga-name"
-              placeholder="Nom de l'organisation"
-            />
+            <form action="/utilisateur/creerOrga" method="post">
+              <label><strong>Nom :</strong></label>
+              <input  type="text"   name="nom"          required>
 
-            <label for="orga-siren"><strong>SIREN :</strong></label>
-            <input type="text" id="orga-siren" placeholder="Numéro SIREN" />
+              <label><strong>SIREN :</strong></label>
+              <input  type="text"   name="siren"        required>
 
-            <label for="orga-address"><strong>Siège social :</strong></label>
-            <input
-              type="text"
-              id="orga-address"
-              placeholder="Adresse du siège social"
-            />
-          </form>
+              <label><strong>Siège social :</strong></label>
+              <input  type="text"   name="siege_social" required>
+
+              <label><strong>Type :</strong></label>
+              <input  type="text"   name="type"         required>
+
+              <button class="btn btn-accept" type="submit">Créer</button>
+            </form>
         </div>
       </div>
 
       <!-- Boutons d'action -->
       <div class="dual-action-buttons">
-        <button class="btn btn-accept">Confirmer</button>
+        <button class="btn btn-accept" type="submit">Confirmer</button>
         <button class="btn btn-cancel" onclick="window.history.back();">
           Annuler
         </button>

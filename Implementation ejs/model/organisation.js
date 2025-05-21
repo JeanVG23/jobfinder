@@ -28,13 +28,25 @@ module.exports = {
     },
     insererOrga: function (data, cb) {
         const {siren, nom, siege_social, type} = data;
-        db.query(
-            'INSERT INTO Organisation(siren, nom, siege_social, type, verification) VALUES(?, ?, ?, ?, "en_attente_de_validation")',
+        db.query(`
+            INSERT IGNORE INTO Type_organisation (type) VALUES (?);
+
+            INSERT INTO Organisation
+                (siren, nom, siege_social, type, verification)
+            VALUES
+                (?, ?, ?, ?, 'en_attente_de_validation');
+            `,
             [siren, nom, siege_social, type],
-            (err, result) => {
-            if (err) return cb(err);
-            cb(null, result);
-            },
+            (err, results) => {
+                if (err) {
+                /* SIREN doublon ? */
+                if (err.code === 'ER_DUP_ENTRY') {
+                    return cb(new Error('Ce numéro SIREN est déjà enregistré.'));
+                }
+                return cb(err);
+                }
+                cb(null, results[1]);  // résultat du 2ᵉ INSERT
+            }
         );
         }
 
