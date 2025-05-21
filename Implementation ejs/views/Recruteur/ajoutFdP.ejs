@@ -38,7 +38,7 @@
       <div class="edit-container">
         <h2>Fiche de poste</h2>
 
-        <form action="#" method="post">
+        <form action="/recruteur/ajoutFdP" method="post">
           <div class="form-group">
             <label for="intitule">Intitulé :</label>
             <input type="text" id="intitule" name="intitule" required />
@@ -47,7 +47,7 @@
           <div class="form-group">
             <label for="statut_poste">Statut du poste :</label>
             <input
-              type="statut_poste"
+              type="text"
               id="statut_poste"
               name="statut_poste"
               required
@@ -57,7 +57,7 @@
           <div class="form-group">
             <label for="responsable">Responsable :</label>
             <input
-              type="responsable"
+              type="text"
               id="responsable"
               name="responsable"
               required
@@ -67,7 +67,7 @@
           <div class="form-group">
             <label for="type_metier">Type de métier :</label>
             <input
-              type="type_metier"
+              type="text"
               id="type_metier"
               name="type_metier"
               required
@@ -76,7 +76,7 @@
 
           <div class="form-group">
             <label for="lieu">Lieu :</label>
-            <input type="lieu" id="lieu" name="lieu" required />
+            <input type="text" id="lieu" name="lieu" required />
           </div>
 
           <div class="form-group">
@@ -86,13 +86,13 @@
 
           <div class="form-group">
             <label for="salaire">Salaire :</label>
-            <input type="salaire" id="salaire" name="salaire" required />
+            <input type="text" id="salaire" name="salaire" required />
           </div>
 
           <div class="form-group">
             <label for="description">Description :</label>
             <input
-              type="description"
+              type="text"
               id="description"
               name="description"
               required
@@ -101,10 +101,8 @@
 
           <div class="action-buttons">
             <button
-              type="button"
-              class="btn btn-accept"
-              onclick="location.href = '/recruteur/gestionFdP'"
-            >
+              type="submit"
+              class="btn btn-accept">
               Valider
             </button>
             <button

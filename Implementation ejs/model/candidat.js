@@ -48,5 +48,35 @@ module.exports = {
           if (err) return cb(err);
           cb(null, rows);
         });
+      },
+
+insererCandidature: function (data, cb) {
+    const { username, numeroOffre, date } = data;
+
+    const sql = `
+      INSERT INTO Candidature (utilisateur, offre, date)
+      SELECT u.id, o.numero, COALESCE(?, CURDATE())
+      FROM   Utilisateur u, Offre o
+      WHERE  u.username = ?       -- transforme username → id
+      AND    o.numero    = ?      -- confirme que l’offre existe
+      LIMIT  1                    -- au cas où, assure max 1 ligne
+    `;
+
+    const params = [date || null, username, numeroOffre];
+
+    db.query(sql, params, (err, result) => {
+      if (err) {
+        if (err.code === 'ER_DUP_ENTRY') {
+          return cb(new Error('Vous avez déjà candidaté à cette offre.'));
+        }
+        return cb(err);                    
       }
+      if (result.affectedRows === 0) {    
+        return cb(
+          new Error('Utilisateur ou offre inexistant ; candidature non créée.')
+        );
+      }
+      cb(null, result);                    
+    });
+  }
 }

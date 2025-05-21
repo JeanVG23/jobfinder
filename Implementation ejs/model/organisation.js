@@ -25,5 +25,17 @@ module.exports = {
             if (err) throw err;
             callback(result[0]);
         });
-    }
+    },
+    insererOrga: function (data, cb) {
+        const {siren, nom, siege_social, type} = data;
+        db.query(
+            'INSERT INTO Organisation(siren, nom, siege_social, type, verification) VALUES(?, ?, ?, ?, "en_attente_de_validation")',
+            [siren, nom, siege_social, type],
+            (err, result) => {
+            if (err) return cb(err);
+            cb(null, result);
+            },
+        );
+        }
+
 }

@@ -25,6 +25,21 @@ router.get('/ajoutFdP', function (req, res, next) {
   res.render('recruteur/ajoutFdP', { title: 'Ajouter une fiche de poste' });
 });
 
+router.post('/ajoutFdP', (req, res, next) => {
+  fichePosteModel.insererFdP(req.body, (err, result) => {
+    if (err){
+      if (err.code === 'ER_DUP_ENTRY') {
+        return res.status(400).render("recruteur/ajoutFdP", {
+          title: "Ajouter une fiche de poste",
+          error: "Cette fiche de poste existe déjà."
+        });
+      }
+    return next(err);
+  }
+  res.redirect('/recruteur/gestionFdP');
+  });
+});
+
 router.get('/detailOffreExistant/:numero', (req, res, next) => {
     const numero = req.params.numero;
   
