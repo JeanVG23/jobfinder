@@ -3,6 +3,7 @@ var router = express.Router();
 const utilisateurModel = require("../model/utilisateur.js");
 const organisationModel = require("../model/organisation.js");
 const recruteurModel = require("../model/recruteur.js");
+const administrateurModel = require("../model/administrateur.js");
 
 /* GET users listing. */
 router.get("/", function (req, res, next) {
@@ -10,10 +11,23 @@ router.get("/", function (req, res, next) {
 });
 
 router.get("/adminAccueil", function (req, res, next) {
-  result = utilisateurModel.readall(function (result) {
-    res.render("admin/adminAccueil", {
-      title: "Liste des utilisateurs",
-      utilisateurs: result,
+  administrateurModel.readall(function (liste_administrateur) {
+    var verif = false;
+    for (let i = 0; i < liste_administrateur.length; i++) {
+      if (req.session.user == liste_administrateur[i].id) {
+        verif = true;
+        break;
+      }
+    }
+    if (!verif) {
+      console.log("Vous n'êtes pas administrateur");
+      return res.redirect("/connexion");
+    }
+    utilisateurModel.readall(function (result) {
+      res.render("admin/adminAccueil", {
+        title: "Liste des utilisateurs",
+        utilisateurs: result,
+      });
     });
   });
 });

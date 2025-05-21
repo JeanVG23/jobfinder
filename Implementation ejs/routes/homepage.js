@@ -32,18 +32,14 @@ router.get("/connexion", function (req, res, next) {
   res.render("connexion", { title: "Connexion" });
 });
 
-router.post("/deconnexion", function (req, res, next) {
+router.get("/deconnexion", function (req, res, next) {
   req.session.destroy((err) => {
     if (err) {
       console.log(err);
     } else {
-      res.redirect("/deconnexion");
+      res.redirect("/");
     }
   });
-});
-
-router.get("/deconnexion", function (req, res, next) {
-  res.render("homepage", { title: "Accueil" });
 });
 
 router.get("/profil", (req, res) => {
