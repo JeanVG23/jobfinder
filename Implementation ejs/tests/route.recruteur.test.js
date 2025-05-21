@@ -254,3 +254,30 @@ describe('Recruteur Routes', () => {
     });
   });
 });
+
+// ------------------------------------------------------------------
+// Route  GET /recruteur/ajoutOffre
+// ------------------------------------------------------------------
+describe('GET /recruteur/ajoutOffre', () => {
+  it('rend le formulaire avec la liste des fiches', async () => {
+    fichePosteModel.readAll.mockImplementation((cb) =>
+      cb(null, [{ intitule: 'DevOps' }]),
+    );
+
+    const res = await request(app).get('/recruteur/ajoutOffre');
+
+    expect(res.status).toBe(200);
+    expect(res.text).toContain('Ajouter une offre'); // titre de la vue
+    expect(fichePosteModel.readAll).toHaveBeenCalled();
+  });
+
+  it('retourne 500 si readAll renvoie une erreur', async () => {
+    fichePosteModel.readAll.mockImplementation((cb) =>
+      cb(new Error('fail')),
+    );
+
+    const res = await request(app).get('/recruteur/ajoutOffre');
+    expect(res.status).toBe(500);                 
+  });
+});
+

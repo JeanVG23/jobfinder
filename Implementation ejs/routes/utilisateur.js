@@ -22,7 +22,7 @@ router.get('/userAccueil/descriptifOffre/:numero', function(req, res, next) {
 
 router.get('/gestionCandidature', (req, res, next) => {
   /* Dans votre appli vous avez sûrement req.session.userId */
-  const userId = req.session?.userId || 3;            // ← à adapter
+  const userId = req.session?.userId || 3;  
   candidatureModel.readByUser(userId, (err, liste) => {
     if (err) return next(err);
     res.render('utilisateur/gestionCandidature', {
