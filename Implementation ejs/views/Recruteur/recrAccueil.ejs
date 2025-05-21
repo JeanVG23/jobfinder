@@ -1,116 +1,134 @@
 <!DOCTYPE html>
 <html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Accueil Recruteur</title>
+    <link rel="stylesheet" href="/stylesheets/layout.css" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <script src="/javascripts/filterSort.js"></script>
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <title>Accueil Recruteur</title>
-  <link rel="stylesheet" href="/stylesheets/layout.css" />
-  <link rel="stylesheet" href="/stylesheets/style.css" />
-  <script src="/javascripts/filterSort.js"></script>
-</head>
-
-<body>
-
-  <!-- HEADER RECRUTEUR -->
-  <header>
-    <!-- Logo ou texte à gauche -->
-    <div class="logo">
-      <h1>JobFinder Recruteur</h1>
-    </div>
-
-    <div class="header-buttons">
-      <a href="/recruteur/recrAccueil">Gestion des offres et candidats</a>
-      <a href="/recruteur/gestionFdP">Gestion des fiches de postes</a>
-      <a href="/utilisateur/userAccueil">Compte Utilisateur</a>
-    </div>
-
-    <!-- Bouton de déconnexion à droite -->
-    <button class="logout-btn" onclick="window.location.href = '/';">Déconnexion</button>
-  </header>
-
-  <!-- CONTENU PRINCIPAL -->
-  <main>
-    <!-- Grand titre encadré -->
-    <div class="page-header">
-      <h2>Visualisation des offres et candidats</h2>
-    </div>
-
-    <div class="item-actions">
-      <button class="btn full-width-btn " onclick="location.href = '/recruteur/ajoutOffre'">Ajouter une offre</button>
-    </div>
-    <!-- Barre de recherche + tri + toggle -->
-    <div class="search-sort-bar">
-      <label for="searchUser">Rechercher :</label>
-      <input type="text" id="searchUser" name="searchUser" placeholder="Rechercher une organisation...">
-
-      <div class="sort-section">
-        <label for="sortUsers">Trié par :</label>
-        <select id="sortUsers" name="sortUsers">
-          <option value="dateCreation">Date de création</option>
-          <option value="nomAsc">Intitule (A-Z)</option>
-          <option value="nomDesc">Intitule (Z-A)</option>
-        </select>
+  <body>
+    <!-- HEADER RECRUTEUR -->
+    <header>
+      <!-- Logo ou texte à gauche -->
+      <div class="logo">
+        <h1>JobFinder Recruteur</h1>
       </div>
 
-      <div class="toggle-section">
-        <input type="checkbox" id="toggleValidated" name="toggleValidated">
-        <label for="toggleValidated">Afficher les offres expirées</label>
+      <div class="header-buttons">
+        <a href="/recruteur/recrAccueil">Gestion des offres et candidats</a>
+        <a href="/recruteur/gestionFdP">Gestion des fiches de postes</a>
+        <a href="/utilisateur/userAccueil">Compte Utilisateur</a>
       </div>
-    </div>
 
+      <!-- Bouton de déconnexion à droite -->
+      <button
+        class="logout-btn"
+        onclick="window.location.href = '/deconnexion';"
+      >
+        Déconnexion
+      </button>
+    </header>
 
- <!-- … en‑tête inchangé … -->
-
-<div class="items-container">
-  <% offres.forEach(offre => { 
-       // détermine si l’offre est expirée
-       const isoDate   = offre.date_validite ? new Date(offre.date_validite).toISOString() : '';
-       const isExpired = isoDate && new Date(isoDate) < new Date();
-  %>
-    <div class="item"
-         data-nom   ="<%= offre.intitule.toLowerCase() %>"
-         data-date  ="<%= isoDate %>"
-         data-expire="<%= isExpired %>">
-      <div class="item-details">
-        <span><strong>Numéro :</strong> <%= offre.numero %></span>
-        <span><strong>Intitulé :</strong> <%= offre.intitule %></span>
-        <span><strong>État :</strong> <%= offre.etat %></span>
-        <span><strong>Date de validité :</strong>
-          <%= isoDate ? isoDate.split('T')[0] : '' %>
-        </span>
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+      <!-- Grand titre encadré -->
+      <div class="page-header">
+        <h2>Visualisation des offres et candidats</h2>
       </div>
 
       <div class="item-actions">
-        <button class="btn btn-details"
-                onclick="location.href='/recruteur/detailOffreExistant/<%= offre.numero %>'">
-          Détails
-        </button>
-        <button class="btn btn-accept"
-                onclick="location.href='/recruteur/visuCandidats/<%= offre.numero %>'">
-          Candidats
+        <button
+          class="btn full-width-btn"
+          onclick="location.href = '/recruteur/ajoutOffre'"
+        >
+          Ajouter une offre
         </button>
       </div>
-    </div>
-  <% }) %>
-</div>
-  </main>
+      <!-- Barre de recherche + tri + toggle -->
+      <div class="search-sort-bar">
+        <label for="searchUser">Rechercher :</label>
+        <input
+          type="text"
+          id="searchUser"
+          name="searchUser"
+          placeholder="Rechercher une organisation..."
+        />
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">
-      <h2>JobFinder</h2>
-    </div>
-    <div class="footer-center">
-      © 2024 Your Website. All rights reserved.
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-    </div>
-    <div class="footer-social">
-      <a href="#"><img src="/images/imgFooter/facebookIcon.png" alt="Facebook" /></a>
-      <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
-    </div>
-  </footer>
+        <div class="sort-section">
+          <label for="sortUsers">Trié par :</label>
+          <select id="sortUsers" name="sortUsers">
+            <option value="dateCreation">Date de création</option>
+            <option value="nomAsc">Intitule (A-Z)</option>
+            <option value="nomDesc">Intitule (Z-A)</option>
+          </select>
+        </div>
 
-</body>
+        <div class="toggle-section">
+          <input type="checkbox" id="toggleValidated" name="toggleValidated" />
+          <label for="toggleValidated">Afficher les offres expirées</label>
+        </div>
+      </div>
 
+      <!-- … en‑tête inchangé … -->
+
+      <div class="items-container">
+        <% offres.forEach(offre => { // détermine si l’offre est expirée const
+        isoDate = offre.date_validite ? new
+        Date(offre.date_validite).toISOString() : ''; const isExpired = isoDate
+        && new Date(isoDate) < new Date(); %>
+        <div
+          class="item"
+          data-nom="<%= offre.intitule.toLowerCase() %>"
+          data-date="<%= isoDate %>"
+          data-expire="<%= isExpired %>"
+        >
+          <div class="item-details">
+            <span><strong>Numéro :</strong> <%= offre.numero %></span>
+            <span><strong>Intitulé :</strong> <%= offre.intitule %></span>
+            <span><strong>État :</strong> <%= offre.etat %></span>
+            <span
+              ><strong>Date de validité :</strong>
+              <%= isoDate ? isoDate.split('T')[0] : '' %>
+            </span>
+          </div>
+
+          <div class="item-actions">
+            <button
+              class="btn btn-details"
+              onclick="location.href='/recruteur/detailOffreExistant/<%= offre.numero %>'"
+            >
+              Détails
+            </button>
+            <button
+              class="btn btn-accept"
+              onclick="location.href='/recruteur/visuCandidats/<%= offre.numero %>'"
+            >
+              Candidats
+            </button>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">
+        <h2>JobFinder</h2>
+      </div>
+      <div class="footer-center">
+        © 2024 Your Website. All rights reserved.
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div class="footer-social">
+        <a href="#"
+          ><img src="/images/imgFooter/facebookIcon.png" alt="Facebook"
+        /></a>
+        <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
+      </div>
+    </footer>
+  </body>
 </html>

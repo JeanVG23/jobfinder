@@ -1,60 +1,64 @@
 <!DOCTYPE html>
 <html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Description d'une fiche de poste</title>
+    <link rel="stylesheet" href="/stylesheets/layout.css" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <title>Description d'une fiche de poste</title>
-  <link rel="stylesheet" href="/stylesheets/layout.css" />
-  <link rel="stylesheet" href="/stylesheets/style.css" />
-</head>
+  <body>
+    <!-- HEADER RECRUTEUR -->
+    <header>
+      <div class="logo">
+        <h1>JobFinder Recruteur</h1>
+      </div>
 
-<body>
+      <div class="header-buttons">
+        <a href="/recruteur/recrAccueil">Gestion des offres et candidats</a>
+        <a href="/recruteur/gestionFdP">Gestion des fiches de postes</a>
+        <a href="/utilisateur/userAccueil">Compte Utilisateur</a>
+      </div>
 
-  <!-- HEADER RECRUTEUR -->
-  <header>
-    <div class="logo">
-      <h1>JobFinder Recruteur</h1>
-    </div>
+      <!-- Bouton de déconnexion à droite -->
+      <button
+        class="logout-btn"
+        onclick="window.location.href = '/deconnexion';"
+      >
+        Déconnexion
+      </button>
+    </header>
 
-    <div class="header-buttons">
-      <a href="/recruteur/recrAccueil">Gestion des offres et candidats</a>
-      <a href="/recruteur/gestionFdP">Gestion des fiches de postes</a>
-      <a href="/utilisateur/userAccueil">Compte Utilisateur</a>
-    </div>
+    <!-- CONTENU PRINCIPAL -->
+    <main>
+      <div class="page-header">
+        <h2>Description de Fiche de Poste</h2>
+      </div>
 
-    <!-- Bouton de déconnexion à droite -->
-    <button class="logout-btn" onclick="window.location.href = '/';">Déconnexion</button>
-  </header>
+      <div class="description-container">
+        <h2>Fiche de poste</h2>
 
-  <!-- CONTENU PRINCIPAL -->
-  <main>
-    <div class="page-header">
-      <h2>Description de Fiche de Poste</h2>
-    </div>
-
-    
-
-    <div class="description-container">
-        <h2>Fiche de poste </h2>
-  
         <form action="#" method="post">
-  
           <div class="info-line">
-            <strong>Intitulé :</strong> <span id="recr-name"><%= fiche.intitule %></span>
+            <strong>Intitulé :</strong>
+            <span id="recr-name"><%= fiche.intitule %></span>
           </div>
 
           <div class="info-line">
-            <strong>Statut du poste :</strong> <span id="recr-name"><%= fiche.statut_poste %></span>
+            <strong>Statut du poste :</strong>
+            <span id="recr-name"><%= fiche.statut_poste %></span>
           </div>
 
           <div class="info-line">
-            <strong>Responsable :</strong> <span id=""><%= fiche.responsable %></span>
+            <strong>Responsable :</strong>
+            <span id=""><%= fiche.responsable %></span>
           </div>
-          
+
           <div class="info-line">
-            <strong>Type de métier :</strong> <span id=""><%= fiche.type_metier %></span>
+            <strong>Type de métier :</strong>
+            <span id=""><%= fiche.type_metier %></span>
           </div>
-          
+
           <div class="info-line">
             <strong>Lieu :</strong> <span id=""><%= fiche.lieu %></span>
           </div>
@@ -68,38 +72,47 @@
           </div>
 
           <div class="info-line">
-            <strong>Description :</strong> <span id=""><%= fiche.description %></span>
+            <strong>Description :</strong>
+            <span id=""><%= fiche.description %></span>
           </div>
 
           <div class="action-buttons">
-            <button type="button" class="btn btn-refuse"
-              onclick="window.location.href = '/recruteur/gestionFdP';">Supprimer</button>
-            <button type="button" class="btn btn-cancel"
-              onclick="window.location.href = '/recruteur/gestionFdP';">Annuler</button>
+            <button
+              type="button"
+              class="btn btn-refuse"
+              onclick="window.location.href = '/recruteur/gestionFdP';"
+            >
+              Supprimer
+            </button>
+            <button
+              type="button"
+              class="btn btn-cancel"
+              onclick="window.location.href = '/recruteur/gestionFdP';"
+            >
+              Annuler
+            </button>
           </div>
-  
         </form>
       </div>
+    </main>
 
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">
-      <!-- Logo ou texte -->
-      <h2>JobFinder</h2>
-    </div>
-    <div class="footer-center">
-      © 2024 Your Website. All rights reserved.
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-    </div>
-    <div class="footer-social">
-      <a href="#"><img src="/images/imgFooter/facebookIcon.png" alt="Facebook" /></a>
-      <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
-    </div>
-  </footer>
-
-</body>
-
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">
+        <!-- Logo ou texte -->
+        <h2>JobFinder</h2>
+      </div>
+      <div class="footer-center">
+        © 2024 Your Website. All rights reserved.
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div class="footer-social">
+        <a href="#"
+          ><img src="/images/imgFooter/facebookIcon.png" alt="Facebook"
+        /></a>
+        <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
+      </div>
+    </footer>
+  </body>
 </html>

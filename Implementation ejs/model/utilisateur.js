@@ -144,4 +144,15 @@ module.exports = {
       }
     );
   },
+  update: function (id, nom, mail, phone, callback) {
+    db.query(
+      `
+            UPDATE Utilisateur SET nom = ?, mail = ?, telephone = ? WHERE id = ?`,
+      [nom, mail, phone, id],
+      function (err, result) {
+        if (err) throw err;
+        callback(result);
+      }
+    );
+  },
 };
