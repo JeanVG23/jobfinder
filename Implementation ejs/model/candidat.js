@@ -74,5 +74,26 @@ insererCandidature: function (data, cb) {
         cb(null, res.affectedRows);
       }
     );
-  }
+  },
+
+  readById: function (id, cb) {
+  const sql = `
+    SELECT c.id, c.date,
+           o.numero           AS numero_offre,
+           fp.intitule        AS intitule_poste
+      FROM Candidature c
+      JOIN Offre       o  ON o.numero = c.offre
+      JOIN Fiche_poste fp ON fp.id    = o.fiche_poste
+     WHERE c.id = ?`;
+  db.query(sql, [id], (err, rows) => cb(err, rows[0] || null));
+},
+
+readFiles: function(candId, cb) {
+  db.query('SELECT id, nom_fichier FROM Fichier WHERE candidature = ?', [candId], cb);
+},
+
+insererFichier: function ({ candidature, nom_fichier }, cb) {
+  db.query('INSERT INTO Fichier (candidature, nom_fichier) VALUES (?,?)',
+           [candidature, nom_fichier], cb);
+},
 } 

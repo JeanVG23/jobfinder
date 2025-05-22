@@ -46,14 +46,19 @@
           <!-- Filtre par métier -->
           <div class="filter-group">
             <label for="filter-jobtype">Type de métier</label>
-            <select id="filter-jobtype">
-              <option value="">Tous</option>
-              <option value="stage">Stage</option>
-              <option value="cdi">CDI</option>
-              <option value="cdd">CDD</option>
-              <option value="alternance">Alternance</option>
-              <option value="boulanger">Boulanger</option>
-            </select>
+              <select id="filter-jobtype">
+                <option value="">Tous</option>
+                <% const seen = []; %>
+                  <% offers.forEach(offer => { %>
+                    <% const t = offer.type_metier; %>
+                    <% if (t && !seen.includes(t)) { %>
+                      <%seen.push(t);%>
+
+                  <option value="<%= t.toLowerCase() %>">
+                    <%= t.charAt(0).toUpperCase() + t.slice(1) %>
+                  </option>
+                <% }});%>
+              </select>
           </div>
 
           <!-- Filtre par salaire -->
@@ -95,10 +100,11 @@
           </div>
 
           <div class="items-container">
-            <% offers.forEach(offer => { %> <% /* conversions/valeurs par défaut
-            */ %> <% const salaire = offer.salaire || 0 %> <% const rythme =
-            offer.rythme || 0 %> <% const jobType = (offer.type_metier ||
-            '').toLowerCase() %>
+            <% offers.forEach(offer => { %> 
+              <% /* conversions/valeurs par défaut*/ %> 
+              <% const salaire = offer.salaire || 0 %> 
+              <% const rythme = parseInt(offer.rythme, 10) || 0 %> 
+              <% const jobType = (offer.type_metier ||'').toLowerCase() %>
 
             <div
               class="item"

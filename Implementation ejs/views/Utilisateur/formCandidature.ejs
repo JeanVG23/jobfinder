@@ -32,44 +32,73 @@
     <main>
     <!-- En-tête de page -->
     <div class="page-header">
-        <h2>Candidater à&nbsp;: <%= offre.intitule_poste %></h2>
+        <h2><%= mode === 'create'
+             ? `Candidater à : ${offre.intitule_poste}`
+             : `Compléter ma candidature pour : ${offre.intitule_poste}`
+            %>
+        </h2>
     </div>
 
     <!-- Formulaire de dépôt de candidature -->
     <div class="form-container">
-        <form action="/utilisateur/candidater"
-            method="post"
-            enctype="multipart/form-data">
+        <form action="/utilisateur/candidater" method="post" enctype="multipart/form-data">
+  <!-- mode & candId pour le POST -->
+  <input type="hidden" name="mode"    value="<%= mode %>">
+  <% if (mode === 'update') { %>
+    <input type="hidden" name="candId" value="<%= cand.id %>">
+  <% } else { %>
+    <input type="hidden" name="offre" value="<%= offre.numero_offre%>">
+  <% } %>
+  <!-- Champ user temporaire -->
+  <div class="form-group">
+    <label for="user_id">ID utilisateur :</label>
+    <input type="number" id="user_id" name="user_id" required>
+  </div>
 
-        <!-- champs techniques -->
-        <input type="hidden" name="offre" value="<%= offre.numero_offre%>">
-        <!-- provisoire tant que les sessions ne sont pas prêtes -->
-        <label>ID utilisateur (temporaire) :</label>
-        <input type="number" name="user_id" required>
+  <!-- zone fichiers déjà déposés -->
+  <% if (mode === 'update' && files.length) { %>
+    <h4>Pièces déjà déposées</h4>
+    <ul class="file-list">
+      <% files.forEach(f => { %>
+        <li>
+          <a href="/uploads/candidatures/<%= cand.id %>/<%= f.nom_fichier %>" target="_blank">
+            <%= f.nom_fichier %>
+          </a>
+          <!-- bouton supprimer fichier -->
+          <form action="/utilisateur/file/<%= f.id %>/delete" method="post" style="display:inline">
+            <button class="btn-delete" type="submit">Supprimer</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
 
-        <!-- pièces jointes -->
+        <!-- Ajout de nouvelles pièces -->
         <div class="form-group">
-            <label>
-            Pièces jointes (max&nbsp;<%= offre.nombre_pieces_demandees %>) :
-            </label>
-            <input type="file"
-                name="pieces"
-                multiple
-                required>
-            <small>Formats PDF / DOCX&nbsp;– 5&nbsp;Mo max chacun</small>
+          <label>
+            <%= mode === 'create'
+               ? 'Pièces jointes (max ' + offre.nombre_pieces_demandees + ') :'
+               : 'Ajouter des pièces complémentaires :'
+            %>
+          </label>
+          <input
+            type="file"
+            name="pieces"
+            multiple
+            <%= mode === 'create' ? 'required' : '' %>
+          >
+          <% if (mode === 'create') { %>
+            <small>Formats PDF/DOCX – 5 Mo max chacun</small>
+          <% } %>
         </div>
 
-        <!-- boutons -->
-        <div class="action-buttons">
-            <button class="btn btn-accept" type="submit">
-            Envoyer la candidature
-            </button>
-            <button class="btn btn-cancel" type="button"
-                    onclick="history.back()">
-            Annuler
-            </button>
-        </div>
-        </form>
+  <!-- boutons -->
+  <div class="action-buttons">
+    <button class="btn btn-accept" type="submit">Enregistrer</button>
+    <button class="btn btn-cancel" type="button" onclick="history.back()">Annuler</button>
+  </div>
+</form>
+
     </div>
     </main>
 
