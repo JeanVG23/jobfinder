@@ -29,92 +29,55 @@
       </button>
     </header>
 
-    <!-- CONTENU PRINCIPAL -->
     <main>
-      <div class="page-header">
-        <h2>Ajouter une offre</h2>
-      </div>
+      <div class="page-header"><h2>Ajouter une offre</h2></div>
 
-      <!-- Double-section: gauche (infos offre), droite (fiche de poste) -->
-      <div class="dual-choice-container">
-        <!-- Section de gauche: Informations sur l'offre -->
-        <div class="dual-choice-section">
-          <h3>Informations de l'offre</h3>
-          <form>
-            <label for="date-validite"
-              ><strong>Date de validité :</strong></label
-            >
-            <input type="date" id="date-validite" required />
+      <!-- FORMULAIRE GLOBAL -->
+      <form action="/recruteur/ajoutOffre" method="post">
+        <div class="dual-choice-container">
 
-            <label for="nb-pieces-jointes"
-              ><strong>Nombre de pièces jointes demandées :</strong></label
-            >
-            <input
-              type="number"
-              id="nb-pieces-jointes"
-              min="0"
-              placeholder="Ex : 2"
-              required
-            />
-          </form>
-        </div>
+          <div class="dual-choice-section">
+            <h3>Informations de l'offre</h3>
 
-        <!-- Section de droite: Fiche de poste -->
-        <div class="dual-choice-section">
-          <h3>Fiche de poste</h3>
-          <form>
-            <label for="select-fdp"
-              ><strong>Sélectionner une fiche existante :</strong></label
-            >
-            <select id="select-fdp">
-              <option value="">-- Sélectionnez une fiche de poste --</option>
-              <option value="fdp1">Data engineer senior</option>
-              <option value="fdp2">Data analyst junior</option>
+            <!-- ID recruteur – provisoire -->
+            <label>ID recruteur :</label>
+            <input type="number" name="id_recruteur" required>
+
+            <label>Date de validité :</label>
+            <input type="date" name="date_validite" required>
+
+            <label>Pièces demandées (ex : « CV, lettre de motivation ») :</label>
+            <input type="text" name="pieces_demandees" required>
+
+            <label>Nombre de pièces :</label>
+            <input type="number" name="nombre_pieces_demandees" min="0" required>
+          </div>
+
+          <!-- ▷ Droite : sélection de la fiche -->
+          <div class="dual-choice-section">
+            <h3>Fiche de poste</h3>
+
+            <label>Fiche existante :</label>
+            <select name="fiche_poste" id="fiche-poste" required>
+              <option value="">-- Sélectionnez --</option>
+              <% fiches.forEach(f => { %>
+                <option value="<%= f.id %>"><%= f.intitule %></option>
+              <% }) %>
             </select>
 
-            <!-- Informations de la fiche de poste modifiables -->
-            <label for="intitule"><strong>Intitulé :</strong></label>
-            <input type="text" id="intitule" placeholder="Intitulé du poste" />
-
-            <label for="statut-poste"><strong>Statut du poste :</strong></label>
-            <input type="text" id="statut-poste" placeholder="Statut" />
-
-            <label for="responsable"><strong>Responsable :</strong></label>
-            <input
-              type="text"
-              id="responsable"
-              placeholder="Nom du responsable"
-            />
-
-            <label for="type-metier"><strong>Type de métier :</strong></label>
-            <input type="text" id="type-metier" placeholder="Type de métier" />
-
-            <label for="lieu"><strong>Lieu :</strong></label>
-            <input type="text" id="lieu" placeholder="Lieu de travail" />
-
-            <label for="rythme"><strong>Rythme :</strong></label>
-            <input type="text" id="rythme" placeholder="Ex : 35" />
-
-            <label for="salaire"><strong>Salaire (€) :</strong></label>
-            <input type="number" id="salaire" placeholder="Ex : 2500" />
-
-            <label for="description"><strong>Description :</strong></label>
-            <textarea
-              id="description"
-              rows="5"
-              placeholder="Description du poste..."
-            ></textarea>
-          </form>
+            <!-- Zone description en lecture seule -->
+            <label>Description :</label>
+            <textarea id="desc" rows="4" readonly></textarea>
+          </div>
         </div>
-      </div>
 
-      <!-- Boutons d'action -->
-      <div class="dual-action-buttons">
-        <button class="btn btn-accept">Confirmer</button>
-        <button class="btn btn-cancel" onclick="window.history.back();">
-          Annuler
-        </button>
-      </div>
+        <!-- Boutons unique -->
+        <div class="dual-action-buttons">
+          <button class="btn btn-accept" type="submit">Confirmer</button>
+          <button class="btn btn-cancel" type="button" onclick="history.back()">Annuler</button>
+        </div>
+      </form>
+
     </main>
 
     <!-- FOOTER -->
@@ -135,5 +98,19 @@
         <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
       </div>
     </footer>
+    
+    <script>
+      const select = document.getElementById('fiche-poste');
+      const desc   = document.getElementById('desc');
+      const fiches = {
+        <% fiches.forEach(f => { %>
+          "<%= f.id %>": `<%- f.description.replace(/`/g,'\\`') %>`,
+        <% }) %>
+      };
+      select.addEventListener('change', e => {
+        desc.value = fiches[e.target.value] || '';
+      });
+    </script>
+
   </body>
 </html>

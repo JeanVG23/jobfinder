@@ -143,7 +143,6 @@ router.get('/gestionFdP', (req, res, next) => {
 
 
 router.get('/ajoutOffre', (req, res, next) => {
-  // Ex : charger les fiches pour un <select>
   fichePosteModel.readAll((err, fiches) => {
     if (err) return next(err);
     res.render('recruteur/ajoutOffre', {
@@ -152,6 +151,35 @@ router.get('/ajoutOffre', (req, res, next) => {
     });
   });
 });
+
+router.post('/ajoutOffre', (req, res, next) => {
+  const {
+    id_recruteur,
+    date_validite,
+    pieces_demandees,
+    nombre_pieces_demandees,
+    fiche_poste
+  } = req.body;
+
+  if (!id_recruteur || !date_validite || !pieces_demandees ||
+      !nombre_pieces_demandees || !fiche_poste) {
+    return res.status(400).send('Champs manquants.');
+  }
+
+  offreModel.insererOffre({
+    etat: 'publié',
+    date_validite,
+    pieces_demandees,
+    nombre_pieces_demandees,
+    fiche_poste,
+    recruteur: id_recruteur
+  }, (err) => {
+    if (err) return next(err);
+    res.redirect('/recruteur/recrAccueil');
+  });
+});
+
+
 
 
 

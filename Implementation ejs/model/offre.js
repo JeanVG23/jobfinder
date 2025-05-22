@@ -45,47 +45,23 @@ module.exports = {
         });
       },
 
-insererOffre: function (data, cb) {
-    const {
-      etat,
-      date_validite,
-      pieces_demandees,
-      nombre_pieces_demandees,
-      fiche_poste,               // intitule, pas l’id !
-      recruteur                  // username, pas l’id !
-    } = data;
+      insererOffre : function (data, cb) {
+        const {
+            etat,
+            date_validite,
+            pieces_demandees,
+            nombre_pieces_demandees,
+            fiche_poste,
+            recruteur
+          } = data;
 
-    const sql = `
-      INSERT INTO Offre (
-        etat,
-        date_validite,
-        pieces_demandees,
-        nombre_pieces_demandees,
-        fiche_poste,
-        recruteur
-      )
-      SELECT ?, ?, ?, ?, fp.id, u.id
-      FROM   Fiche_poste fp,
-             Utilisateur u
-      WHERE  fp.intitule = ?   
-      AND    u.username  = ?  
-    `;
-
-    const params = [
-      etat,
-      date_validite,
-      pieces_demandees,
-      nombre_pieces_demandees,
-      fiche_poste,   //id
-      recruteur      //id
-    ];
-
-    db.query(sql, params, (err, result) => {
-      if (err) return cb(err);                         
-      if (result.affectedRows === 0) {                 
-        return cb(new Error('Fiche de poste ou recruteur introuvable'));
-      }
-      cb(null, result);                                
-    });
-  }
+          db.query(
+            `INSERT INTO Offre
+              (etat, date_validite, pieces_demandees,
+                nombre_pieces_demandees, fiche_poste, recruteur)
+            VALUES (?, ?, ?, ?, ?, ?)`,
+            [etat, date_validite, pieces_demandees,
+            nombre_pieces_demandees, fiche_poste, recruteur],
+            cb
+          );}
 };

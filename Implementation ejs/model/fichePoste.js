@@ -5,6 +5,7 @@ module.exports = {
     readAll: function(callback) {
         const sql = `
           SELECT
+            id,
             intitule,
             statut_poste,
             responsable,
