@@ -98,19 +98,28 @@
         <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
       </div>
     </footer>
-    
+
+    <!-- 1) bloc “données” : le validateur ne le vérifie pas -->
+    <script id="fiches-data" type="application/json">
+      <%- JSON.stringify(
+            fiches.reduce((o,f)=>{ o[f.id]=f.description; return o;}, {})
+          ) %>
+    </script>
+
+    <!-- 2) bloc “logique” : 100 % JavaScript pur -->
     <script>
+      const fiches = JSON.parse(
+        document.getElementById('fiches-data').textContent
+      );
+
       const select = document.getElementById('fiche-poste');
       const desc   = document.getElementById('desc');
-      const fiches = {
-        <% fiches.forEach(f => { %>
-          "<%= f.id %>": `<%- f.description.replace(/`/g,'\\`') %>`,
-        <% }) %>
-      };
-      select.addEventListener('change', e => {
-        desc.value = fiches[e.target.value] || '';
-      });
+
+      function updateDesc() { desc.value = fiches[select.value] || ''; }
+      select.addEventListener('change', updateDesc);
+      updateDesc();
     </script>
+
 
   </body>
 </html>

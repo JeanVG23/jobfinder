@@ -48,6 +48,39 @@ module.exports = {
     );
   },
 
+  readOpenOffers: function (callback){
+  db.query(
+    `
+    SELECT  o.numero            AS numero_offre,
+            o.etat              AS etat_offre,
+            o.date_validite     AS date_validite_offre,
+            o.pieces_demandees  AS pieces_demandees,
+            o.nombre_pieces_demandees,
+            o.fiche_poste       AS id_fiche_poste,
+            o.recruteur         AS id_recruteur,
+            fp.intitule         AS intitule_poste,
+            fp.statut_poste,
+            fp.responsable,
+            fp.type_metier,
+            fp.lieu,
+            fp.rythme,
+            fp.salaire,
+            fp.description,
+            org.nom             AS nom_organisation
+    FROM    Offre         o
+    JOIN    Fiche_poste   fp  ON fp.id   = o.fiche_poste
+    JOIN    Recruteur     r   ON r.id    = o.recruteur
+    JOIN    Organisation  org ON org.siren = r.organisation
+    WHERE   o.date_validite >= CURDATE()      -- pas encore expirée
+      AND   o.etat          = 'publié'        
+    ORDER BY o.date_validite ASC
+    `,
+    function (err, result) {
+        if (err) throw err;
+        callback(result);
+      }                             // signature (err, results)
+  )},
+
   readofferfromnumero: function (numero, callback) {
     db.query(
       `
@@ -155,4 +188,14 @@ module.exports = {
       }
     );
   },
-};
+  idFromUsername : function (username, callback) {
+    dbquery(
+      `
+            SELECT id
+            FROM Utilisateur
+            WHERE nom = ? LIMIT 1`,
+      [username],
+      (err, rows) => callback(err,rows[0]?.id || null) // renvoie l'id ou null
+    );
+  }
+}

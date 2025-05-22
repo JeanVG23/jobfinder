@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/layout.css" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+
+  <body>
+    <!-- HEADER USER -->
+    <header>
+      <div class="logo">
+        <h1>JobFinder User</h1>
+      </div>
+
+      <div class="header-buttons">
+        <a href="/utilisateur/userAccueil">Chercher des offres</a>
+        <a href="/utilisateur/gestionCandidature"
+          >Gestion de mes candidatures</a
+        >
+        <a href="/utilisateur/devenirRecr">Devenir recruteur</a>
+      </div>
+
+      <button
+        class="logout-btn"
+        onclick="window.location.href = '/deconnexion';">
+        Déconnexion
+      </button>
+    </header>
+
+    <main>
+    <!-- En-tête de page -->
+    <div class="page-header">
+        <h2>Candidater à&nbsp;: <%= offre.intitule_poste %></h2>
+    </div>
+
+    <!-- Formulaire de dépôt de candidature -->
+    <div class="form-container">
+        <form action="/utilisateur/candidater"
+            method="post"
+            enctype="multipart/form-data">
+
+        <!-- champs techniques -->
+        <input type="hidden" name="offre" value="<%= offre.numero_offre%>">
+        <!-- provisoire tant que les sessions ne sont pas prêtes -->
+        <label>ID utilisateur (temporaire) :</label>
+        <input type="number" name="user_id" required>
+
+        <!-- pièces jointes -->
+        <div class="form-group">
+            <label>
+            Pièces jointes (max&nbsp;<%= offre.nombre_pieces_demandees %>) :
+            </label>
+            <input type="file"
+                name="pieces"
+                multiple
+                required>
+            <small>Formats PDF / DOCX&nbsp;– 5&nbsp;Mo max chacun</small>
+        </div>
+
+        <!-- boutons -->
+        <div class="action-buttons">
+            <button class="btn btn-accept" type="submit">
+            Envoyer la candidature
+            </button>
+            <button class="btn btn-cancel" type="button"
+                    onclick="history.back()">
+            Annuler
+            </button>
+        </div>
+        </form>
+    </div>
+    </main>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">
+        <!-- Logo ou texte -->
+        <h2>JobFinder</h2>
+      </div>
+      <div class="footer-center">
+        © 2024 Your Website. All rights reserved.
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div class="footer-social">
+        <a href="#"
+          ><img src="/images/imgFooter/facebookIcon.png" alt="Facebook"
+        /></a>
+        <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
+      </div>
+    </footer>
+  </body>
+</html>

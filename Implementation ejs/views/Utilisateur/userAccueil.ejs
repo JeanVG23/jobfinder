@@ -62,18 +62,6 @@
             <input type="number" id="filter-salary" placeholder="Ex : 2000" />
           </div>
 
-          <!-- Filtre par distance -->
-          <div class="filter-group">
-            <label for="filter-distance">Distance max (km)</label>
-            <input
-              type="range"
-              id="filter-distance"
-              min="0"
-              max="100"
-              step="5"
-            />
-          </div>
-
           <!-- Filtre par rythme -->
           <div class="filter-group">
             <label for="filter-hours">Rythme (heures/semaine)</label>
@@ -98,8 +86,8 @@
             <div class="sort-section">
               <label for="sortUser">Trié par :</label>
               <select id="sortUsers" name="sortUsers">
-                <option value="nomAsc">Nom (A-Z)</option>
-                <option value="nomDesc">Nom (Z-A)</option>
+                <option value="nomAsc">Intitulé (A-Z)</option>
+                <option value="nomDesc">Intitulé (Z-A)</option>
                 <option value="OrgaAsc">Organisation (A-Z)</option>
                 <option value="OrgaDesc">Organisation (Z-A)</option>
               </select>
@@ -130,9 +118,6 @@
                 >
               </div>
               <div class="item-actions">
-                <button class="btn-accept" onclick="location.href='#';">
-                  Postuler
-                </button>
                 <button
                   class="btn-details"
                   onclick="location.href='/utilisateur/userAccueil/descriptifOffre/<%= offer.numero_offre %>'"

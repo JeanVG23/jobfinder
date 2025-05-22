@@ -4,6 +4,9 @@ const utilisateurModel = require("../model/utilisateur.js");
 const candidatureModel = require("../model/candidat.js");
 const organisationModel = require('../model/organisation.js');
 const recruteurModel    = require('../model/recruteur.js');
+const fichierModel      = require('../model/fichier.js');
+
+const upload = require('../upload');
 
 
 router.get("/", function (req, res, next) {
@@ -14,7 +17,7 @@ router.get("/userAccueil", function (req, res, next) {
   if (!req.session.user) {
     res.redirect("/connexion");
   }
-  result = utilisateurModel.readoffer(function (result) {
+  result = utilisateurModel.readOpenOffers(function (result) {
     res.render("utilisateur/userAccueil", {
       title: "Liste des utilisateurs",
       offers: result,
@@ -127,6 +130,66 @@ router.post('/creerOrga', (req, res, next) => {
     res.redirect('/utilisateur/devenirRecr?created=1');
   });
 });
+
+router.get('/userAccueil/formCandidature/:numero', (req, res, next) => {
+  const numeroOffre = req.params.numero;              // ex. 3
+
+  // 1) Charger tous les détails de l’offre
+  utilisateurModel.readofferfromnumero(numeroOffre, (offre) => {
+    if (!offre) {
+      return res.status(404).render('error', {
+        message: 'Offre inconnue',
+        error  : {}
+      });
+    }
+
+    // 2) Afficher le formulaire de candidature
+    res.render('utilisateur/formCandidature', {
+      title : 'Candidater à une offre',
+      offre                         // passé à la vue
+    });
+  });
+});
+
+// POST /utilisateur/candidater
+router.post('/candidater',
+  upload.array('pieces', 10),          // ← mêmes name / max que dans le form
+  (req, res, next) => {
+    const { user_id, offre } = req.body;
+    const files = req.files;           // [{ filename, path, ... }]
+
+    if (!user_id || !offre || files.length === 0)
+      return res.status(400).send('Champs manquants.');
+
+    /* 1°) créer la candidature -------------------------------------- */
+    candidatureModel.insererCandidature(
+      { utilisateurId: user_id, offreNumero: offre, date: new Date() },
+      (err, candId) => {
+        if (err) return next(err);
+
+        /* 2°) pour chaque fichier : déplacer + insérer en BD -------- */
+        const fs   = require('fs');
+        const path = require('path');
+        const destDir = path.join(__dirname, '..', 'uploads', 'candidatures', String(candId));
+        fs.mkdirSync(destDir, { recursive: true });
+
+        const ops = files.map(f => {
+          const newPath = path.join(destDir, f.filename);
+          return fs.promises.rename(f.path, newPath)
+            .then(() =>
+              fichierModel.insererFichier({ candidature: candId, nom_fichier: f.filename })
+            );
+        });
+
+        Promise.all(ops)
+          .then(() => res.redirect('/utilisateur/gestionCandidature'))
+          .catch(next);
+      }
+    );
+  }
+);
+
+
 
 
 module.exports = router;
