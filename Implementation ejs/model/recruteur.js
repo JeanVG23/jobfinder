@@ -29,4 +29,22 @@ module.exports = {
             callback(result[0]);
         });
     },
+    
+    rejoindre: function (userId, siren, cb) {
+    /* 1) créer l’association (ignore si déjà présente) */
+    db.query(
+      'INSERT IGNORE INTO Recruteur (id, organisation) VALUES (?, ?)',
+      [userId, siren],
+      (err) => {
+        if (err) return cb(err);
+
+        /* 2) passer l’utilisateur au statut 2 = recruteur */
+        db.query(
+          'UPDATE Utilisateur SET statut = 2 WHERE id = ?',
+          [userId],
+          (err2) => cb(err2)
+        );
+      }
+    );
+  }
 }
