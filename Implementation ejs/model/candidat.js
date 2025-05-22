@@ -5,7 +5,10 @@ module.exports = {
     readByOffre: function(numeroOffre, callback) {
         const sql = `
           SELECT
-            u.id,
+            c.id as candidature_id,
+            c.date AS date_candidature,
+            c.statut AS statut,
+            u.id as utilisateur_id,
             u.nom,
             u.mail
           FROM Candidature c
@@ -59,6 +62,16 @@ insererCandidature: function (data, cb) {
         if (err && err.code === 'ER_DUP_ENTRY')
           return cb(new Error('Vous avez déjà candidaté à cette offre.'));
         cb(err, res?.insertId);   // insertId pour lier les fichiers ensuite
+      }
+    );
+  },
+  updateStatut : function (candidatureId, statut, cb) {
+    db.query(
+      'UPDATE Candidature SET statut = ? WHERE id = ?',
+      [statut, candidatureId],
+      (err, res) => {
+        if (err) return cb(err);
+        cb(null, res.affectedRows);
       }
     );
   }

@@ -179,6 +179,21 @@ router.post('/ajoutOffre', (req, res, next) => {
   });
 });
 
+// routes/recruteur.js
+router.post('/deciderCandidature', (req, res, next) => {
+  const { candidatureId, decision } = req.body;
+  // decision doit valoir 'accepte' ou 'refuse'
+  if (!['accepte','refuse'].includes(decision)) {
+    return res.status(400).send('Décision invalide');
+  }
+  candidatModel.updateStatut(candidatureId, decision, err => {
+    if (err) return next(err);
+    // redirige vers la même page de visualisation
+    res.redirect('back');
+  });
+});
+
+
 
 
 

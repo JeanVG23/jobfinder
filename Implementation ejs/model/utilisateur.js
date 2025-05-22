@@ -111,31 +111,18 @@ module.exports = {
     );
   },
 
-  readfromid: function (id, callback) {
-    const sql = `
-      SELECT u.id, u.nom, u.mail, u.telephone
-        FROM Utilisateur u
-       WHERE u.id = ?
-    `;
+readfromid: function (id, callback) {
+  const sql = `
+    SELECT u.id, u.nom, u.mail, u.telephone
+      FROM Utilisateur u
+     WHERE u.id = ?
+  `;
+  db.query(sql, [id], (err, rows) => {
+    if (err) return callback(err);
+    callback(null, rows[0] || null);   // ← 2 paramètres
+  });
+},
 
-    db.query(sql, [id], function (a, b) {
-      // <= on accepte 1 ou 2 args
-      let err, rows;
-
-      if (b === undefined) {
-        // appelé avec un seul argument : success
-        err = null;
-        rows = a; // a contient les lignes
-      } else {
-        // appelé avec deux arguments : pattern Node
-        err = a; // a est l’erreur éventuelle
-        rows = b; // b les lignes
-      }
-
-      if (err) throw err; // propage l’erreur selon le test
-      callback(rows[0] || null); // renvoie la 1ʳᵉ ligne ou null
-    });
-  },
 
   readall: function (callback) {
     db.query(

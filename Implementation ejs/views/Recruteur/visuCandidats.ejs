@@ -65,32 +65,65 @@
             <option value="nomDesc">Nom (Z-A)</option>
           </select>
         </div>
+        <div class="status-section">
+          <label>Statut :</label>
+
+          <label class="radio-inline">
+            <input type="radio" name="filterStatus" value="all" checked>
+            Tous
+          </label>
+
+          <label class="radio-inline">
+            <input type="radio" name="filterStatus" value="accepte">
+            Acceptés
+          </label>
+
+          <label class="radio-inline">
+            <input type="radio" name="filterStatus" value="refuse">
+            Refusés
+          </label>
+        </div>
       </div>
 
-      <!-- Liste des candidats -->
       <div class="items-container">
-        <% candidats.forEach(function(c) { %>
-        <div
-          class="item"
-          data-nom="<%= c.nom.toLowerCase() %>"
-          data-mail="<%= c.mail.toLowerCase() %>"
-        >
-          <div class="item-details">
-            <span><strong>Nom :</strong> <%= c.nom %></span>
-            <span><strong>Email :</strong> <%= c.mail %></span>
-          </div>
-          <div class="item-actions">
-            <button class="btn btn-accept">Valider</button>
-            <button class="btn btn-refuse">Refuser</button>
-            <button
-              class="btn btn-details"
-              onclick="location.href='/recruteur/detailCandidat/<%= fiche.numero %>/<%= c.id %>'"
-            >
-              Détails
-            </button>
-          </div>
-        </div>
-        <% }); %>
+
+            <% candidats.forEach(c => { %>
+              <div class="item <%= c.statut %>"
+                  data-nom="<%= c.nom.toLowerCase() %>"
+                  data-mail="<%= c.mail.toLowerCase() %>"
+                  data-status="<%= c.statut %>">
+
+                <div class="item-details">
+                  <span><strong>Nom :</strong> <%= c.nom %></span>
+                  <span><strong>Email :</strong> <%= c.mail %></span>
+                </div>
+
+                <div class="item-actions">
+                  <form action="/recruteur/deciderCandidature" method="post">
+                    <input type="hidden" name="candidatureId" value="<%= c.candidature_id %>">
+
+                    <button class="btn btn-accept"
+                            name="decision" value="accepte"
+                            <%= c.statut === 'accepte' ? 'disabled' : '' %>>
+                      Valider
+                    </button>
+
+                    <button class="btn btn-refuse"
+                            name="decision" value="refuse"
+                            <%= c.statut === 'refuse' ? 'disabled' : '' %>>
+                      Refuser
+                    </button>
+                  </form>
+
+                  <button class="btn btn-details"
+                          onclick="location.href='/recruteur/detailCandidat/<%= fiche.numero %>/<%= c.utilisateur_id %>'">
+                    Détails
+                  </button>
+                </div>
+              </div>
+            <% }) %>
+
+      </div>
       </div>
     </main>
 

@@ -571,3 +571,13 @@ main {
 .file-list li a:hover {
   color: #0056b3;
 }
+
+.item.accepte {
+  border-color: #28a745;
+  background-color: #e8f9e5;
+}
+.item.refuse {
+  border-color: #dc3545;
+  background-color: #fde8e8;
+}
+

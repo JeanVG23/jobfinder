@@ -5,12 +5,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const select = document.querySelector('#sortUsers , #sortCandidats');
   const toggle = document.getElementById('toggleValidated');
   const zone   = document.querySelector('.items-container');
+  const radios  = document.querySelectorAll('input[name="filterStatus"]');
 
-  if (!input || !select || !zone) return;  
-
+  if (!input || !select || !zone) return; 
+  
+    function currentStatusFilter () {
+    const r = [...radios].find(el => el.checked);
+    return r ? r.value : 'all';            // all | accepte | refuse
+    }
   /* ==== Fonction centrale : filtre + tri ==== */
   function refresh() {
     const q = input.value.trim().toLowerCase();
+    const statusFL = currentStatusFilter();
 
     zone.querySelectorAll('.item').forEach(it => {
       /* -------- Filtre texte (toujours appliqué) -------- */
@@ -20,6 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
         it.dataset.orga  || ''
       ].join(' ').toLowerCase();
       const passTxt = txt.includes(q);
+
+      let passStat = true;
+      if (statusFL !== 'all') {
+        passStat = it.dataset.status === statusFL;
+      }
 
       /* -------- Logique du toggle (peut gérer deux cas) -------- */
       let passToggle = true;   // valeur par défaut
@@ -38,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       /* -------- Affichage ou masquage -------- */
-      it.style.display = (passTxt && passToggle) ? '' : 'none';
+      it.style.display = (passTxt && passToggle && passStat) ? '' : 'none';
     });
 
     /* -------- Tri des éléments visibles -------- */
@@ -66,6 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
   ['input', 'change'].forEach(ev => input .addEventListener(ev, refresh));
   select.addEventListener('change', refresh);
   if (toggle) toggle.addEventListener('change', refresh);
+
+  radios.forEach(r => r.addEventListener('change', refresh));
 
   /* ==== Premier rendu ==== */
   refresh();
