@@ -62,6 +62,90 @@ router.get('/detailOffreExistant/:numero', (req, res, next) => {
     });
   });
 
+router.post('/modifierOffre/:numero', (req, res, next) => {
+  const numeroOffre = parseInt(req.params.numero, 10);
+  if (isNaN(numeroOffre)) {
+    return res.status(400).send('Numéro d’offre invalide.');
+  }
+
+  // Récupérer d’abord l’offre actuelle pour connaître l’ancienne fiche_poste
+  offreModel.readFromNumero_FdP(numeroOffre, (err, offreExistant) => {
+    if (err) return next(err);
+    if (!offreExistant) return res.status(404).send('Offre non trouvée');
+
+    // Si le formulaire ne contient pas de nouvelle fiche, on garde l’ancienne
+    const ficheChoisie = req.body.nouvelle_fiche_poste;
+    // soit un ID valide, soit undefined / "" si l’utilisateur n’a rien changé
+    const fiche_poste_final = ficheChoisie
+      ? Number(ficheChoisie)
+      : offreExistant.id_fiche_poste;  // on récupère id_fiche_poste depuis le SELECT
+
+    // Extraire les autres champs du formulaire
+    const { date_validite, nombre_pieces_demandees, etat } = req.body;
+
+    // Lance la mise à jour
+    offreModel.modifierOffre(
+      {
+        numero: numeroOffre,
+        date_validite,
+        nombre_pieces_demandees,
+        etat,
+        fiche_poste: fiche_poste_final
+      },
+      (err2) => {
+        if (err2) return next(err2);
+        return res.redirect('/recruteur/recrAccueil');
+      }
+    );
+  });
+});
+
+  router.post('/supprimerOffre/:numero', (req, res, next) => {
+  const numeroOffre = parseInt(req.params.numero, 10);
+  if (isNaN(numeroOffre)) {
+    return res.status(400).send('Numéro d’offre invalide.');
+  }
+
+  // 1) Récupérer d’abord tous les IDs de candidature liés à cette offre
+  offreModel.getOffresByFiche /*(non utilisé ici)*/; // (juste pour qu’on se souvienne qu’il existe ce genre d’appel)
+  candidatModel.getCandidaturesByOffre(numeroOffre, (errC1, candRows) => {
+    if (errC1) return next(errC1);
+
+    // candRows est un tableau d’objets { id: … } ou vide si aucune candidature
+    const candIds = candRows.map(r => r.id);
+
+    // On va supprimer chacune des candidatures et leurs fichiers en cascade,
+    // puis, une fois que toutes sont traitées, supprimer l’offre.
+    let indexC = 0;
+
+    function traiterProchaineCandidature() {
+      if (indexC >= candIds.length) {
+        // a) Plus de candidatures à traiter → supprimer l’offre
+        return offreModel.supprimerOffre(numeroOffre, (errOff) => {
+          if (errOff) return next(errOff);
+          // Redirection vers l’accueil recruteur
+          return res.redirect('/recruteur/recrAccueil');
+        });
+      }
+
+      const candId = candIds[indexC++];
+      // b) Supprimer les fichiers liés à cette candidature
+      fichierModel.supprimerByCandidature(candId, (errFich) => {
+        if (errFich) return next(errFich);
+        // c) Puis supprimer la candidature elle-même
+        candidatModel.supprimerCandidature(candId, (errCandDel) => {
+          if (errCandDel) return next(errCandDel);
+          // Passer à la candidature suivante
+          traiterProchaineCandidature();
+        });
+      });
+    }
+
+    // Si aucune candidature, on entre directement dans l’étape de suppression d’offre
+    traiterProchaineCandidature();
+  });
+});
+
 
 router.get('/detailFdP/:intitule', (req, res, next) => {
     const intitul = req.params.intitule;
@@ -74,6 +158,87 @@ router.get('/detailFdP/:intitule', (req, res, next) => {
       });
     });
   });
+
+router.post('/supprimerFdP/:id', (req, res, next) => {
+  const idFdp = parseInt(req.params.id, 10);
+  if (isNaN(idFdp)) {
+    return res.status(400).send('ID de fiche invalide.');
+  }
+
+  // 1) Récupérer tous les numéros d’offres de cette fiche
+  offreModel.getOffresByFiche(idFdp, (err, offreRows) => {
+    if (err) return next(err);
+
+    // Si aucune offre, on saute directement à la suppression de la fiche
+    if (offreRows.length === 0) {
+      return fichePosteModel.supprimerFiche(idFdp, (errFdp) => {
+        if (errFdp) return next(errFdp);
+        return res.redirect('/recruteur/gestionFdP');
+      });
+    }
+
+    // 2) Pour chaque offre, on va supprimer d'abord tous les fichiers et candidatures,
+    //    puis supprimer l’offre elle-même.
+    const numerosOffres = offreRows.map(r => r.numero);
+
+    // Fonction récursive pour traiter l’offre index i
+    function traiterOffre(i) {
+      if (i >= numerosOffres.length) {
+        // Toutes les offres ont été traitées → supprimer la fiche
+        return fichePosteModel.supprimerFiche(idFdp, (errFdp) => {
+          if (errFdp) return next(errFdp);
+          return res.redirect('/recruteur/gestionFdP');
+        });
+      }
+
+      const numeroCourant = numerosOffres[i];
+
+      // 2.1) Récupérer toutes les candidatures pour cette offre
+      candidatModel.getCandidaturesByOffre(numeroCourant, (errCands, candRows) => {
+        if (errCands) return next(errCands);
+
+        // Si pas de candidatures, on passe directement à la suppression de l’offre
+        if (candRows.length === 0) {
+          return offreModel.supprimerOffre(numeroCourant, (errOff) => {
+            if (errOff) return next(errOff);
+            return traiterOffre(i + 1);
+          });
+        }
+
+        // Sinon, pour chaque candidature, on supprime d’abord ses fichiers, puis la candidature
+        const candIds = candRows.map(r => r.id);
+        let j = 0;
+
+        function traiterCandidature() {
+          if (j >= candIds.length) {
+            // Toutes les candidatures de cette offre traitées → supprimer l’offre
+            return offreModel.supprimerOffre(numeroCourant, (errOff2) => {
+              if (errOff2) return next(errOff2);
+              return traiterOffre(i + 1); 
+            });
+          }
+
+          const candIdCourante = candIds[j++];
+          // a) Supprimer les fichiers de cette candidature
+          fichierModel.supprimerByCandidature(candIdCourante, (errF) => {
+            if (errF) return next(errF);
+
+            // b) Supprimer la candidature elle-même
+            candidatModel.supprimerCandidature(candIdCourante, (errC) => {
+              if (errC) return next(errC);
+              // Passer à la candidature suivante
+              traiterCandidature();
+            });
+          });
+        }
+        traiterCandidature();
+      });
+    }
+
+    // Lancer la boucle sur la première offre
+    traiterOffre(0);
+  });
+});
 
 // GET liste des candidats pour une offre
 router.get('/visuCandidats/:numero', (req, res, next) => {
@@ -104,7 +269,7 @@ router.get('/detailCandidat/:numero/:utilisateurId', (req, res, next) => {
   const utilisateurId = req.params.utilisateurId;
 
   // 1) Charger les infos du candidat
-  utilisateurModel.readfromid(utilisateurId, (err, candidat) => {
+  utilisateurModel.readfromidcberr(utilisateurId, (err, candidat) => {
     if (err) return next(err);
     if (!candidat) return res.status(404).send('Candidat non trouvé');
 
@@ -154,14 +319,15 @@ router.get('/ajoutOffre', (req, res, next) => {
 
 router.post('/ajoutOffre', (req, res, next) => {
   const {
-    id_recruteur,
     date_validite,
     pieces_demandees,
     nombre_pieces_demandees,
     fiche_poste
   } = req.body;
 
-  if (!id_recruteur || !date_validite || !pieces_demandees ||
+  user_id = req.session.userID;
+
+  if (!user_id || !date_validite || !pieces_demandees ||
       !nombre_pieces_demandees || !fiche_poste) {
     return res.status(400).send('Champs manquants.');
   }
@@ -172,7 +338,7 @@ router.post('/ajoutOffre', (req, res, next) => {
     pieces_demandees,
     nombre_pieces_demandees,
     fiche_poste,
-    recruteur: id_recruteur
+    recruteur: user_id
   }, (err) => {
     if (err) return next(err);
     res.redirect('/recruteur/recrAccueil');

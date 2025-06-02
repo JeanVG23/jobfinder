@@ -124,6 +124,22 @@ module.exports = {
     });
   },
 
+  readfromidcberr: function (id, callback) {
+  const sql = `
+    SELECT u.id, u.nom, u.mail, u.telephone
+      FROM Utilisateur u
+     WHERE u.id = ?
+  `;
+  db.query(sql, [id], function (err, rows) {
+    if (err) {
+      return callback(err, null);
+    }
+    // rows[0] ou null si pas de résultat
+    callback(null, rows[0] || null);
+  });
+},
+
+
   readall: function (callback) {
     db.query(
       `

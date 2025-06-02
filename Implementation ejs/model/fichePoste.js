@@ -77,6 +77,13 @@ module.exports = {
       if (err) return cb(err);   // autre erreur SQL (duplicat d’intitulé, etc.)
       cb(null, res[3]);          // res[3] = résultat du 4e statement (la fiche)
     });
+  },
+  supprimerFiche: function(idFdp, cb) {
+    const sql = 'DELETE FROM Fiche_poste WHERE id = ?';
+    db.query(sql, [idFdp], (err, result) => {
+      if (err) return cb(err);
+      cb(null, result);
+    });
   }
 
 };

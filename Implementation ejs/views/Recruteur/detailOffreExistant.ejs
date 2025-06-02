@@ -1,29 +1,24 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
   <meta charset="UTF-8" />
   <title>Modifier une offre</title>
   <link rel="stylesheet" href="/stylesheets/layout.css" />
   <link rel="stylesheet" href="/stylesheets/style.css" />
 </head>
-
 <body>
 
   <!-- HEADER RECRUTEUR -->
   <header>
-    <div class="logo">
-      <h1>JobFinder Recruteur</h1>
-    </div>
-
+    <div class="logo"><h1>JobFinder Recruteur</h1></div>
     <div class="header-buttons">
       <a href="/recruteur/recrAccueil">Gestion des offres et candidats</a>
       <a href="/recruteur/gestionFdP">Gestion des fiches de postes</a>
       <a href="/utilisateur/userAccueil">Compte Utilisateur</a>
     </div>
-
-    <!-- Bouton de déconnexion à droite -->
-    <button class="logout-btn" onclick="window.location.href = '/deconnexion';">Déconnexion</button>
+    <button class="logout-btn" onclick="window.location.href = '/deconnexion';">
+      Déconnexion
+    </button>
   </header>
 
   <!-- CONTENU PRINCIPAL -->
@@ -32,100 +27,141 @@
       <h2>Modifier une offre</h2>
     </div>
 
-    <!-- Double-section: gauche (infos offre), droite (fiche de poste) -->
-    <div class="dual-choice-container">
+    <!-- On ouvre ici UN SEUL FORM pour la modification -->
+    <form
+      id="modifOffreForm"
+      action="/recruteur/modifierOffre/<%= offre.numero %>"
+      method="POST"
+    >
+      <div class="dual-choice-container">
 
-      <!-- Section de gauche: Informations modifiables sur l'offre -->
-      <div class="dual-choice-section">
-        <h3>Informations de l'offre</h3>
-        <form>
+        <!-- Section de gauche : Infos modifiables de l’offre -->
+        <div class="dual-choice-section">
+          <h3>Informations de l'offre</h3>
 
-          <label for="date-validite"><strong>Date de validité :</strong></label>
-          <input type="date" id="date-validite" name="date_validite" required
+          <label for="date-validite"><strong>Date de validité :</strong></label>
+          <input
+            type="date"
+            id="date-validite"
+            name="date_validite"
+            required
             value="<%= offre.date_validite
-            ? new Date(offre.date_validite).toISOString().split('T')[0]
-            : '' %>">
+              ? new Date(offre.date_validite).toISOString().split('T')[0]
+              : '' %>"
+          />
 
-          <label for="nb-pieces-jointes"><strong>Nombre de pièces jointes demandées :</strong></label>
-          <input type="number" id="nb-pieces-jointes" name="nombre_pieces_demandées" min="0" required
-            value="<%= offre.nombre_pieces %>">
+          <label for="nb-pieces-jointes">
+            <strong>Nombre de pièces jointes demandées :</strong>
+          </label>
+          <input
+            type="number"
+            id="nb-pieces-jointes"
+            name="nombre_pieces_demandees"
+            min="0"
+            required
+            value="<%= offre.nombre_pieces %>"
+          />
 
-          <label for="etat-offre"><strong>État de l'offre :</strong></label>
+          <label for="etat-offre"><strong>État de l'offre :</strong></label>
           <select id="etat-offre" name="etat">
-            <option value="non-publié" <%= offre.etat === 'non-publié' ? 'selected' : '' %>>Non-publié</option>
-            <option value="publié" <%= offre.etat === 'publié' ? 'selected' : '' %>>Publié</option>
-            <option value="expiré" <%= offre.etat === 'expiré' ? 'selected' : '' %>>Expiré</option>
+            <option value="non-publié"
+              <%= offre.etat === 'non-publié' ? 'selected' : '' %>>
+              Non-publié
+            </option>
+            <option value="publié"
+              <%= offre.etat === 'publié' ? 'selected' : '' %>>
+              Publié
+            </option>
+            <option value="expiré"
+              <%= offre.etat === 'expiré' ? 'selected' : '' %>>
+              Expiré
+            </option>
           </select>
+        </div>
 
-        </form>
-      </div>
+        <!-- Section de droite : Fiche de poste liée (lecture/éventuelle édition) -->
+        <!-- Section de droite : Fiche de poste liée (lecture seule) -->
+<div class="dual-choice-section">
+  <h3>Fiche de poste associée (lecture seule)</h3>
+  
+  <!-- Affichage en dur, sans champ modifiable -->
+  <div class="info-line">
+    <strong>Intitulé :</strong>
+    <span><%= offre.intitule %></span>
+  </div>
 
-      <!-- Section de droite: Modification de la fiche de poste -->
-      <div class="dual-choice-section">
-        <h3>Modifier la fiche de poste associée</h3>
-        <form>
-          <label for="select-fdp"><strong>Changer de fiche existante :</strong></label>
-          <select id="select-fdp" name="fiche_poste">
-            <option value=""><%= '-- Sélectionnez une autre fiche --' %></option>
-            <% fiches.forEach(function(f) { %>
-              <option value="<%= f.intitule %>" <%= f.intitule === offre.intitule ? 'selected' : '' %>><%= f.intitule %></option>
-            <% }); %>
-          </select>
+  <div class="info-line">
+    <strong>Statut du poste :</strong>
+    <span><%= offre.statut_poste %></span>
+  </div>
 
-          <!-- Informations modifiables de la fiche de poste -->
-          <label for="intitule"><strong>Intitulé :</strong></label>
-          <input type="text" id="intitule" name="intitule" value="<%= offre.intitule %>">
+  <div class="info-line">
+    <strong>Responsable :</strong>
+    <span><%= offre.responsable %></span>
+  </div>
 
-          <label for="statut-poste"><strong>Statut du poste :</strong></label>
-          <input type="text" id="statut-poste" name="statut_poste" value="<%= offre.statut_poste %>">
+  <div class="info-line">
+    <strong>Type de métier :</strong>
+    <span><%= offre.type_metier %></span>
+  </div>
 
-          <label for="responsable"><strong>Responsable :</strong></label>
-          <input type="text" id="responsable" name="responsable" value="<%= offre.responsable %>">
+  <div class="info-line">
+    <strong>Lieu :</strong>
+    <span><%= offre.lieu %></span>
+  </div>
 
-          <label for="type-metier"><strong>Type de métier :</strong></label>
-          <input type="text" id="type-metier" name="type_metier" value="<%= offre.type_metier %>">
+  <div class="info-line">
+    <strong>Rythme (heures/semaine) :</strong>
+    <span><%= offre.rythme %></span>
+  </div>
 
-          <label for="lieu"><strong>Lieu :</strong></label>
-          <input type="text" id="lieu" name="lieu" value="<%= offre.lieu %>">
+  <div class="info-line">
+    <strong>Salaire (€) :</strong>
+    <span><%= offre.salaire %></span>
+  </div>
 
-          <label for="rythme"><strong>Rythme (heures/semaine) :</strong></label>
-          <input type="text" id="rythme" name="rythme" value="<%= offre.rythme %>">
+  <div class="info-line">
+    <strong>Description :</strong>
+    <span><%= offre.description %></span>
+  </div>
+</div>
 
-          <label for="salaire"><strong>Salaire (€) :</strong></label>
-          <input type="number" id="salaire" name="salaire" value="<%= offre.salaire %>">
+      </div> <!-- .dual-choice-container -->
 
-          <label for="description"><strong>Description :</strong></label>
-          <textarea id="description" name="description" rows="5"><%= offre.description %></textarea>
-        </form>
-      </div>
+      <div class="dual-action-buttons">
+      <!-- Bouton “Confirmer les modifications” -->
+      <button class="btn btn-accept" form="modifOffreForm" type="submit">
+        Confirmer les modifications
+      </button>
 
+      <!-- Bouton “Supprimer l’offre” -->
+      <form
+        action="/recruteur/supprimerOffre/<%= offre.numero %>"
+        method="POST"
+        onsubmit="return confirm('Voulez-vous vraiment supprimer cette offre ?')"
+        style="flex: 1;"
+      >
+        <button class="btn btn-refuse" type="submit">
+          Supprimer l’offre
+        </button>
+      </form>
+      <!-- Bouton “Annuler” -->
+      <button
+        class="btn btn-cancel"
+        onclick="window.history.back();"
+      >
+        Annuler
+      </button>
     </div>
-
-    <!-- Boutons d'action -->
-    <div class="dual-action-buttons">
-      <button class="btn btn-accept">Confirmer les modifications</button>
-      <button class="btn btn-cancel" onclick="window.history.back();">Annuler</button>
-    </div>
-
   </main>
 
   <!-- FOOTER -->
   <footer>
-    <div class="footer-logo">
-      <!-- Logo ou texte -->
-      <h2>JobFinder</h2>
-    </div>
+    <div class="footer-logo"><h2>JobFinder</h2></div>
     <div class="footer-center">
       © 2024 Your Website. All rights reserved.
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Service</a>
-    </div>
-    <div class="footer-social">
-      <a href="#"><img src="/images/imgFooter/facebookIcon.png" alt="Facebook" /></a>
-      <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
+      <a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a>
     </div>
   </footer>
-
 </body>
-
 </html>

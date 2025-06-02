@@ -6,12 +6,9 @@ module.exports = {
       "SELECT a.id, u.mail FROM Administrateur a JOIN Utilisateur u ON a.id = u.id WHERE a.id = ?",
       [id],
       function (err, result) {
-        if (err) throw err;
-        if (result.length > 0) {
-          callback(true);
-        } else {
-          callback(false);
-        }
+        if (err) return callback(err, false);
+        const isAdmin = result.length > 0;
+        callback(null, isAdmin);
       }
     );
   },
@@ -20,12 +17,9 @@ module.exports = {
       "SELECT r.id, u.mail FROM Recruteur r JOIN Utilisateur u ON r.id = u.id WHERE r.id = ?",
       [id],
       function (err, result) {
-        if (err) throw err;
-        if (result.length > 0) {
-          callback(true);
-        } else {
-          callback(false);
-        }
+        if (err) return (err, false);
+        const isRecruteur = result.length > 0;
+        callback(null, isRecruteur);
       }
     );
   },

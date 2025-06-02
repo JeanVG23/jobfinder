@@ -16,7 +16,33 @@ const storage = multer.diskStorage({
   }
 });
 
-module.exports = multer({
+function supprimerDossierCandidature(idCandidature) {
+  const dossier = path.join(__dirname, '../uploads/candidatures', String(idCandidature));
+  if (fs.existsSync(dossier)) {
+    // On lit d’abord tous les fichiers contenus
+    const fichiers = fs.readdirSync(dossier);
+    fichiers.forEach((nomF) => {
+      try {
+        fs.unlinkSync(path.join(dossier, nomF));
+      } catch (e) {
+        // ignorer si impossible de supprimer un fichier en particulier
+      }
+    });
+    try {
+      fs.rmdirSync(dossier);
+    } catch (e) {
+      // ignorer si le dossier n’est pas vide ou si échec
+    }
+  }
+}
+
+const uploadMiddleware = multer({
   storage,
   limits: { fileSize: 5 * 1024 * 1024 }   // 5 Mo max
 });
+
+
+module.exports = {
+  upload: uploadMiddleware,
+  supprimerDossierCandidature
+};

@@ -19,5 +19,15 @@ module.exports = {
       if (err) return callback(err);
       callback(null, results);
     });
+  },
+supprimerByCandidature: function(idCandidature, cb) {
+    db.query(
+      'DELETE FROM Fichier WHERE candidature = ?',
+      [idCandidature],
+      (err, result) => {
+        if (err) return cb(err);
+        cb(null, result);
+      }
+    );
   }
 };

@@ -581,3 +581,19 @@ main {
   background-color: #fde8e8;
 }
 
+.action-buttons {
+  display: flex;
+  gap: 1rem;              /* espace entre les boutons */
+  justify-content: center;/* centrer horizontalement si l’espace excédentaire */
+  margin-top: 1rem;
+}
+
+.action-buttons .btn {
+  flex: 1;                /* chaque bouton prend la même largeur */
+  max-width: 200px;       /* optionnel : limite la largeur si l’écran est vaste */
+  text-align: center;
+}
+
+
+
+

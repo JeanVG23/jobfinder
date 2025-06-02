@@ -6,7 +6,13 @@ const organisationModel = require("../model/organisation.js");
 const recruteurModel = require("../model/recruteur.js");
 const fichierModel = require("../model/fichier.js");
 
-const upload = require("../upload");
+const path = require("path");
+const fs = require("fs");
+
+const {
+  upload,
+  supprimerDossierCandidature
+} = require("../upload");
 
 router.get("/", function (req, res, next) {
   res.send("respond with a resource");
@@ -62,12 +68,32 @@ router.get("/userAccueil/descriptifOffre/:numero", function (req, res, next) {
 
 router.get("/gestionCandidature", (req, res, next) => {
   /* Dans votre appli vous avez sûrement req.session.userId */
-  const userId = req.session?.userId || 3;
+  const userId = req.session.userID;
   candidatureModel.readByUser(userId, (err, liste) => {
     if (err) return next(err);
     res.render("utilisateur/gestionCandidature", {
       title: "Gestion de mes candidatures",
       cands: liste,
+    });
+  });
+});
+
+router.post('/gestionCandidature/:id/delete', (req, res, next) => {
+  const candId = Number(req.params.id);
+  const userId = req.session?.userID;
+  if (!userId) {
+    return res.redirect('/connexion');
+  }
+
+  // 1) Supprimer les lignes Fichier en BDD
+  fichierModel.supprimerByCandidature(candId, (err) => {
+    if (err) return next(err);
+
+    // 2) Supprimer la ligne Candidature en BDD
+    candidatureModel.supprimerCandidature(candId, (err2) => {
+      if (err2) return next(err2);
+      supprimerDossierCandidature(candId);
+      return res.redirect('/utilisateur/gestionCandidature');
     });
   });
 });
@@ -85,13 +111,9 @@ router.get("/devenirRecr", (req, res, next) => {
   });
 });
 
-/* POST /utilisateur/rejoindreOrga */
-
-/*
-FONCTION AVEC SESSION 
 router.post('/rejoindreOrga', (req, res, next) => {
   const siren  = req.body.organisation_siren;
-  const userId = req.session.userId;          // supposé enregistré à la connexion
+  const userId = req.session.userID;          // supposé enregistré à la connexion
 
   if (!siren || !userId) {
     return res.status(400).send('Données manquantes.');
@@ -100,26 +122,8 @@ router.post('/rejoindreOrga', (req, res, next) => {
   recruteurModel.rejoindre(userId, siren, (err) => {
     if (err) return next(err);
 
-    req.session.role = 'recruteur';           // pour vos menus si besoin
-    res.redirect('/recruteur/recrAccueil');   // page d’accueil recruteur
-  });
-});*/
-
-// routes/utilisateur.js
-router.post("/rejoindreOrga", (req, res, next) => {
-  const userId = parseInt(req.body.user_id, 10);
-
-  /* ──────────  récup SIREN organisation  ─────── */
-  const siren = req.body.organisation_siren;
-
-  if (!userId || !siren) {
-    return res.status(400).send("ID utilisateur et SIREN requis.");
-  }
-
-  recruteurModel.rejoindre(userId, siren, (err) => {
-    if (err) return next(err);
-    // on n’altère PAS le statut user maintenant
-    res.redirect("/utilisateur/devenirRecr?join_ok=1");
+    req.session.role = 'recruteur';           
+    res.redirect('/recruteur/recrAccueil');  
   });
 });
 
@@ -211,8 +215,12 @@ router.post("/candidater", upload.array("pieces", 10), (req, res, next) => {
   const { mode, user_id, offre, candId } = req.body; // mode = create | update
   const files = req.files || [];
 
+  const userid = req.session.userID;
+  if (!userid) {
+    return res.status(401).send("Utilisateur non connecté.");
+  }
+
   /* ---------- vérifications communes ---------------------------- */
-  if (!user_id) return res.status(400).send("ID utilisateur manquant.");
   if (mode === "create" && (!offre || files.length === 0))
     return res.status(400).send("Champs manquants (offre ou fichiers).");
   if (mode === "update" && !candId && files.length === 0)

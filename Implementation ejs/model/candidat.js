@@ -96,4 +96,20 @@ insererFichier: function ({ candidature, nom_fichier }, cb) {
   db.query('INSERT INTO Fichier (candidature, nom_fichier) VALUES (?,?)',
            [candidature, nom_fichier], cb);
 },
+
+supprimerCandidature: function(id, cb){
+  db.query('DELETE FROM Candidature WHERE id = ?', [id], 
+    (err, res) => {
+    if (err) return cb(err);
+    cb(null, res);
+  });
+},
+
+  getCandidaturesByOffre: function(offreNumero, cb) {
+    const sql = 'SELECT id FROM Candidature WHERE offre = ?';
+    db.query(sql, [offreNumero], (err, rows) => {
+      if (err) return cb(err);
+      cb(null, rows);
+    });
+  },
 } 

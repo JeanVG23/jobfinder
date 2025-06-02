@@ -1,82 +1,75 @@
-const userModel = require("../model/utilisateur");
-const authModel = require("../model/authentification.js");
+// routes/homepage.js
+const express   = require('express');
+const router    = express.Router();
+const userModel = require('../model/utilisateur');
+const authModel = require('../model/authentification.js');
 
-var express = require("express");
-var router = express.Router();
-
-router.get("/", function (req, res, next) {
-  res.render("HomePage", { title: "Accueil" });
+router.get('/', (req, res) => {
+  res.render('HomePage', { title: 'Accueil' });
 });
 
-router.get("/inscription", function (req, res, next) {
-  res.render("inscription", { title: "Inscription" });
+router.get('/inscription', (req, res) => {
+  res.render('inscription', { title: 'Inscription' });
 });
 
-router.post("/connexion", function (req, res, next) {
-  result = userModel.areValid(
-    req.body.mail,
-    req.body.password,
-    function (result, userID) {
-      if (result) {
-        req.session.user = req.body.mail;
-        req.session.userID = userID;
-        isAdmin = authModel.isAdmin(userID, function (isAdmin) {
-          if (isAdmin) {
-            req.session.isAdmin = true;
-            res.redirect("/admin/adminAccueil");
-          } else {
-            isRecruteur = authModel.isRecruteur(userID, function (isRecruteur) {
-              if (isRecruteur) {
-                req.session.isRecruteur = true;
-                res.redirect("/recruteur/recrAccueil");
-              } else {
-                res.redirect("/utilisateur/userAccueil");
-              }
-            });
-          }
-        });
+router.get('/connexion', (req, res) => {
+  res.render('connexion', { title: 'Connexion' });
+});
 
-        isRecruteur = authModel.isRecruteur(userID, function (isRecruteur) {
-          if (isRecruteur) {
-            req.session.isRecruteur = true;
-            isAdmin = authModel.isAdmin(userID, function (isAdmin) {
-              if (isAdmin) {
-                req.session.isAdmin = true;
-                res.redirect("/admin/adminAccueil");
-              } else {
-                res.redirect("/recruteur/recrAccueil");
-              }
-            });
-          } else {
-            res.redirect("/utilisateur/userAccueil");
-          }
-        });
-      } else {
-        res.redirect("/connexion");
+router.post('/connexion', (req, res, next) => {
+  const { mail, password } = req.body;
+
+  // 1) Vérifier que mail+password existent et renvoyer l’ID si ok
+  userModel.areValid(mail, password, (isValid, userID) => {
+    if (!isValid) {
+      // Pas de "return" nécessaire ici car on ne fait qu'un seul redirect
+      return res.redirect('/connexion');
+    }
+
+    // On crée la session de base
+    req.session.user     = mail;
+    req.session.userID   = userID;
+
+    // 2) D'abord : est-ce un admin ?
+    authModel.isAdmin(userID, (err, isAdmin) => {
+      if (err) return next(err);
+
+      if (isAdmin) {
+        req.session.isAdmin = true;
+        return res.redirect('/admin/adminAccueil');
       }
-    }
-  );
-});
 
-router.get("/connexion", function (req, res, next) {
-  res.render("connexion", { title: "Connexion" });
-});
+      // 3) Sinon : est-ce un recruteur ?
+      authModel.isRecruteur(userID, (err2, isRec) => {
+        if (err2) return next(err2);
 
-router.get("/deconnexion", function (req, res, next) {
-  req.session.destroy((err) => {
-    if (err) {
-      console.log(err);
-    } else {
-      res.redirect("/");
-    }
+        if (isRec) {
+          req.session.isRecruteur = true;
+          return res.redirect('/recruteur/recrAccueil');
+        }
+
+        // 4) Sinon : simple utilisateur
+        return res.redirect('/utilisateur/userAccueil');
+      });
+    });
   });
 });
 
-router.get("/profil", (req, res) => {
+router.get('/deconnexion', (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      console.log(err);
+      return res.redirect('/'); // on redirige même en cas d’erreur
+    }
+    res.redirect('/');
+  });
+});
+
+router.get('/profil', (req, res) => {
   if (req.session.user) {
-    res.send("Bienvenue sur votre profil, " + req.session.user + "!");
+    res.send(`Bienvenue sur votre profil, ${req.session.user} !`);
   } else {
-    res.redirect("/login");
+    res.redirect('/connexion');
   }
 });
 
