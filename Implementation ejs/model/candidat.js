@@ -5,7 +5,10 @@ module.exports = {
     readByOffre: function(numeroOffre, callback) {
         const sql = `
           SELECT
-            u.id,
+            c.id as candidature_id,
+            c.date AS date_candidature,
+            c.statut AS statut,
+            u.id as utilisateur_id,
             u.nom,
             u.mail
           FROM Candidature c
@@ -48,5 +51,49 @@ module.exports = {
           if (err) return cb(err);
           cb(null, rows);
         });
+      },
+
+insererCandidature: function (data, cb) {
+  const { utilisateurId, offreNumero, date } = data;
+    db.query(
+      'INSERT INTO Candidature (utilisateur, offre, date) VALUES (?, ?, ?)',
+      [utilisateurId, offreNumero, date],
+      (err, res) => {
+        if (err && err.code === 'ER_DUP_ENTRY')
+          return cb(new Error('Vous avez déjà candidaté à cette offre.'));
+        cb(err, res?.insertId);   // insertId pour lier les fichiers ensuite
       }
-}
+    );
+  },
+  updateStatut : function (candidatureId, statut, cb) {
+    db.query(
+      'UPDATE Candidature SET statut = ? WHERE id = ?',
+      [statut, candidatureId],
+      (err, res) => {
+        if (err) return cb(err);
+        cb(null, res.affectedRows);
+      }
+    );
+  },
+
+  readById: function (id, cb) {
+  const sql = `
+    SELECT c.id, c.date,
+           o.numero           AS numero_offre,
+           fp.intitule        AS intitule_poste
+      FROM Candidature c
+      JOIN Offre       o  ON o.numero = c.offre
+      JOIN Fiche_poste fp ON fp.id    = o.fiche_poste
+     WHERE c.id = ?`;
+  db.query(sql, [id], (err, rows) => cb(err, rows[0] || null));
+},
+
+readFiles: function(candId, cb) {
+  db.query('SELECT id, nom_fichier FROM Fichier WHERE candidature = ?', [candId], cb);
+},
+
+insererFichier: function ({ candidature, nom_fichier }, cb) {
+  db.query('INSERT INTO Fichier (candidature, nom_fichier) VALUES (?,?)',
+           [candidature, nom_fichier], cb);
+},
+} 

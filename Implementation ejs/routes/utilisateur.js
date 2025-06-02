@@ -2,6 +2,11 @@ var express = require("express");
 var router = express.Router();
 const utilisateurModel = require("../model/utilisateur.js");
 const candidatureModel = require("../model/candidat.js");
+const organisationModel = require("../model/organisation.js");
+const recruteurModel = require("../model/recruteur.js");
+const fichierModel = require("../model/fichier.js");
+
+const upload = require("../upload");
 
 router.get("/", function (req, res, next) {
   res.send("respond with a resource");
@@ -67,8 +72,191 @@ router.get("/gestionCandidature", (req, res, next) => {
   });
 });
 
-router.get("/devenirRecr", function (req, res, next) {
-  res.render("utilisateur/devenirRecr", { title: "Devenir Recruteur" });
+/* GET /utilisateur/devenirRecr  → affiche la liste déroulante */
+router.get("/devenirRecr", (req, res, next) => {
+  organisationModel.readallSafe((err, orgs) => {
+    if (err) return next(err);
+
+    res.render("utilisateur/devenirRecr", {
+      title: "Devenir Recruteur",
+      orgs,
+      query: req.query,
+    });
+  });
+});
+
+/* POST /utilisateur/rejoindreOrga */
+
+/*
+FONCTION AVEC SESSION 
+router.post('/rejoindreOrga', (req, res, next) => {
+  const siren  = req.body.organisation_siren;
+  const userId = req.session.userId;          // supposé enregistré à la connexion
+
+  if (!siren || !userId) {
+    return res.status(400).send('Données manquantes.');
+  }
+
+  recruteurModel.rejoindre(userId, siren, (err) => {
+    if (err) return next(err);
+
+    req.session.role = 'recruteur';           // pour vos menus si besoin
+    res.redirect('/recruteur/recrAccueil');   // page d’accueil recruteur
+  });
+});*/
+
+// routes/utilisateur.js
+router.post("/rejoindreOrga", (req, res, next) => {
+  const userId = parseInt(req.body.user_id, 10);
+
+  /* ──────────  récup SIREN organisation  ─────── */
+  const siren = req.body.organisation_siren;
+
+  if (!userId || !siren) {
+    return res.status(400).send("ID utilisateur et SIREN requis.");
+  }
+
+  recruteurModel.rejoindre(userId, siren, (err) => {
+    if (err) return next(err);
+    // on n’altère PAS le statut user maintenant
+    res.redirect("/utilisateur/devenirRecr?join_ok=1");
+  });
+});
+
+/* POST /utilisateur/creerOrga ------------------------------------- */
+router.post("/creerOrga", (req, res, next) => {
+  const { nom, siren, siege_social, type } = req.body;
+
+  /* Vérification basique des champs */
+  if (!nom || !siren || !siege_social || !type) {
+    return res.status(400).render("utilisateur/devenirRecr", {
+      title: "Devenir Recruteur",
+      error: "Tous les champs sont obligatoires.",
+      orgs: [], // si tu veux réafficher la liste, recharge-la avant
+    });
+  }
+
+  organisationModel.insererOrga({ nom, siren, siege_social, type }, (err) => {
+    if (err) {
+      /* SIREN déjà présent → renvoyer le message */
+      if (err.message.includes("déjà enregistré")) {
+        return res.status(409).render("utilisateur/devenirRecr", {
+          title: "Devenir Recruteur",
+          error: err.message,
+          orgs: [], // recharge aussi la liste si besoin
+        });
+      }
+      return next(err); // autre erreur SQL
+    }
+
+    /* Succès : on revient sur la même page avec un flag “ok” */
+    res.redirect("/utilisateur/devenirRecr?created=1");
+  });
+});
+
+/* === 1) nouvelle candidature ===================================== */
+router.get("/userAccueil/formCandidature/:numero", (req, res, next) => {
+  const num = req.params.numero;
+  utilisateurModel.readofferfromnumero(num, (offre) => {
+    if (!offre) return next(); // 404
+    res.render("utilisateur/formCandidature", {
+      title: "Candidater",
+      mode: "create", // clé importante
+      offre,
+      cand: null,
+      files: [], // pas encore de pièces
+    });
+  });
+});
+
+router.get("/modifCandidature/:id", (req, res, next) => {
+  const candId = req.params.id;
+
+  // 1) on récupère d’abord la candidature
+  candidatureModel.readById(candId, (err, cand) => {
+    if (err) return next(err);
+    if (!cand)
+      return res.status(404).render("error", {
+        message: "Candidature introuvable",
+        error: {},
+      });
+
+    // 2) on recharge ensuite l’offre complète via son numéro
+    utilisateurModel.readofferfromnumero(cand.numero_offre, (offre) => {
+      if (!offre) {
+        return res.status(404).render("error", {
+          message: "Offre associée introuvable",
+          error: {},
+        });
+      }
+
+      // 3) on récupère la liste des fichiers déjà uploadés
+      candidatureModel.readFiles(candId, (err2, files) => {
+        if (err2) return next(err2);
+
+        // 4) enfin, on rend la vue avec toutes les données nécessaires
+        res.render("utilisateur/formCandidature", {
+          title: "Compléter candidature",
+          mode: "update",
+          offre, // objet complet={numero_offre, intitule_poste, nombre_pieces_demandees,…}
+          cand, // candidature={id, date,…, numero_offre}
+          files, // [{ id, nom_fichier }, …]
+        });
+      });
+    });
+  });
+});
+
+router.post("/candidater", upload.array("pieces", 10), (req, res, next) => {
+  const { mode, user_id, offre, candId } = req.body; // mode = create | update
+  const files = req.files || [];
+
+  /* ---------- vérifications communes ---------------------------- */
+  if (!user_id) return res.status(400).send("ID utilisateur manquant.");
+  if (mode === "create" && (!offre || files.length === 0))
+    return res.status(400).send("Champs manquants (offre ou fichiers).");
+  if (mode === "update" && !candId && files.length === 0)
+    return res.status(400).send("Rien à mettre à jour.");
+
+  /* ---------- 1) CREATE : on insère la candidature -------------- */
+  function ensureCandidature(cb) {
+    if (mode === "update") return cb(null, Number(candId)); // déjà créée
+    candidatureModel.insererCandidature(
+      { utilisateur: user_id, offre, date: new Date() },
+      (err, id) => cb(err, id)
+    );
+  }
+
+  ensureCandidature((err, idCand) => {
+    if (err) return next(err);
+
+    /* ---------- 2) dossier sur le disque ------------------------ */
+    const destDir = path.join(
+      __dirname,
+      "..",
+      "uploads",
+      "candidatures",
+      String(idCand)
+    );
+    fs.mkdirSync(destDir, { recursive: true });
+
+    /* ---------- 3) déplacer + insérer chaque nouveau fichier ---- */
+    const ops = files.map((f) => {
+      const newPath = path.join(destDir, f.filename);
+      return fs.promises
+        .rename(f.path, newPath)
+        .then(() =>
+          fichierModel.insererFichier({
+            candidature: idCand,
+            nom_fichier: f.filename,
+          })
+        );
+    });
+
+    Promise.all(ops)
+      .then(() => res.redirect("/utilisateur/gestionCandidature"))
+      .catch(next);
+  });
 });
 
 module.exports = router;

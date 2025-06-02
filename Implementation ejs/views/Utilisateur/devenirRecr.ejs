@@ -36,60 +36,76 @@
         <h2>Devenir recruteur</h2>
       </div>
 
+        <!-- MESSAGES ---------------------------------------------------- -->
+        <% if (query && query.created) { %>
+          <p class="info success">
+             Votre demande a bien été enregistrée ! Un administrateur la validera prochainement.
+          </p>
+        <% } %>
+
+        <% if (typeof error !== 'undefined') { %>
+          <p class="info error"><%= error %></p>
+        <% } %>
+
+        <% if (query && query.join_ok) { %>
+          <p class="info success">
+            Votre demande de rattachement a été enregistrée !
+          </p>
+        <% } %>
+
+        <!-- --------------------------------------------------------------- -->
+
       <!-- Double choix pour rejoindre ou créer une organisation -->
       <div class="dual-choice-container">
-        <!-- REJOINDRE UNE ORGA EXISTANTE -->
+        <!-- SECTION : REJOINDRE -->
         <div class="dual-choice-section">
           <h3>Rejoindre une organisation existante</h3>
-          <form>
-            <label for="existing-orga"
-              ><strong>Sélectionnez une organisation :</strong></label
-            >
-            <select id="existing-orga" name="existing-orga">
-              <option value="">--Choisissez une organisation--</option>
-              <option value="orga1">Entreprise XYZ</option>
-              <option value="orga2">Entreprise ABC</option>
-              <!-- Remplissez dynamiquement depuis votre base de données -->
+          <form action="/utilisateur/rejoindreOrga" method="post">
+            <!-- Champ provisoire -->
+            <label>ID utilisateur :</label>
+            <input type="number" name="user_id" required />
+
+            <label>Organisation :</label>
+            <select name="organisation_siren" required>
+              <option value="">--Choisissez--</option>
+              <% orgs.forEach(o => { %>
+                <option value="<%= o.siren %>"><%= o.nom %> (<%= o.siren %>)</option>
+              <% }) %>
             </select>
+
+            <button class="btn btn-accept" type="submit">Rejoindre</button>
           </form>
         </div>
 
-        <!-- OU séparateur -->
-        <div class="choice-separator">
-          <span>OU</span>
-        </div>
+        <!-- Séparateur -->
+        <div class="choice-separator"><span>OU</span></div>
 
-        <!-- CRÉER UNE NOUVELLE ORGA -->
+        <!-- SECTION : CRÉER -->
         <div class="dual-choice-section">
           <h3>Enregistrer une nouvelle organisation</h3>
-          <form>
-            <label for="orga-name"><strong>Nom :</strong></label>
-            <input
-              type="text"
-              id="orga-name"
-              placeholder="Nom de l'organisation"
-            />
+          <form action="/utilisateur/creerOrga" method="post">
+            <label>Nom :</label>
+            <input type="text" name="nom" required />
 
-            <label for="orga-siren"><strong>SIREN :</strong></label>
-            <input type="text" id="orga-siren" placeholder="Numéro SIREN" />
+            <label>SIREN :</label>
+            <input type="text" name="siren" required />
 
-            <label for="orga-address"><strong>Siège social :</strong></label>
-            <input
-              type="text"
-              id="orga-address"
-              placeholder="Adresse du siège social"
-            />
+            <label>Siège social :</label>
+            <input type="text" name="siege_social" required />
+
+            <label>Type :</label>
+            <input type="text" name="type" required />
+
+            <button class="btn btn-accept" type="submit">Créer</button>
           </form>
         </div>
       </div>
 
-      <!-- Boutons d'action -->
+      <!-- Bouton Annuler global -->
       <div class="dual-action-buttons">
-        <button class="btn btn-accept">Confirmer</button>
-        <button class="btn btn-cancel" onclick="window.history.back();">
-          Annuler
-        </button>
+        <button class="btn btn-cancel" onclick="window.history.back()">Annuler</button>
       </div>
+
     </main>
 
     <!-- FOOTER -->

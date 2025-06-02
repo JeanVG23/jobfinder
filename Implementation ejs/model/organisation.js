@@ -14,6 +14,15 @@ module.exports = {
             callback(result);
         });
     },
+    
+    readallSafe : function (callback) {
+        db.query(`SELECT siren, nom, siege_social, type, verification
+     FROM Organisation`,
+    (err, result) => {
+        if (err) return callback(err);
+        callback(null, result);
+        });
+    },
     readFromSiren: function (siren, callback) {
         db.query(`
             SELECT o.siren as siren,
@@ -25,5 +34,36 @@ module.exports = {
             if (err) throw err;
             callback(result[0]);
         });
-    }
+    },
+    insererOrga: function (data, cb) {
+    const { siren, nom, siege_social, type } = data;
+
+    /* 1) s’assurer que le type existe (ou l’ignorer s’il existe déjà) */
+    db.query(
+      'INSERT IGNORE INTO Type (type) VALUES (?)',
+      [type],
+      (err) => {
+        if (err) return cb(err);
+
+        /* 2) insérer l’organisation */
+        db.query(
+          `INSERT INTO Organisation
+             (siren, nom, siege_social, type, verification)
+           VALUES
+             (?, ?, ?, ?, 'en_attente_de_validation')`,
+          [siren, nom, siege_social, type],
+          (err2, result) => {
+            if (err2) {
+              if (err2.code === 'ER_DUP_ENTRY') {
+                return cb(new Error('Ce numéro SIREN est déjà enregistré.'));
+              }
+              return cb(err2);
+            }
+            cb(null, result);   // succès
+          }
+        );
+      }
+    );
+  }
+
 }

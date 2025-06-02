@@ -43,5 +43,25 @@ module.exports = {
           if (err) return callback(err);
           callback(null, results);
         });
-      }
-}
+      },
+
+      insererOffre : function (data, cb) {
+        const {
+            etat,
+            date_validite,
+            pieces_demandees,
+            nombre_pieces_demandees,
+            fiche_poste,
+            recruteur
+          } = data;
+
+          db.query(
+            `INSERT INTO Offre
+              (etat, date_validite, pieces_demandees,
+                nombre_pieces_demandees, fiche_poste, recruteur)
+            VALUES (?, ?, ?, ?, ?, ?)`,
+            [etat, date_validite, pieces_demandees,
+            nombre_pieces_demandees, fiche_poste, recruteur],
+            cb
+          );}
+};

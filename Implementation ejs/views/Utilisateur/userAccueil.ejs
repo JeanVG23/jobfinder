@@ -48,11 +48,14 @@
             <label for="filter-jobtype">Type de métier</label>
             <select id="filter-jobtype">
               <option value="">Tous</option>
-              <option value="stage">Stage</option>
-              <option value="cdi">CDI</option>
-              <option value="cdd">CDD</option>
-              <option value="alternance">Alternance</option>
-              <option value="boulanger">Boulanger</option>
+              <% const seen = []; %> <% offers.forEach(offer => { %> <% const t
+              = offer.type_metier; %> <% if (t && !seen.includes(t)) { %>
+              <%seen.push(t);%>
+
+              <option value="<%= t.toLowerCase() %>">
+                <%= t.charAt(0).toUpperCase() + t.slice(1) %>
+              </option>
+              <% }});%>
             </select>
           </div>
 
@@ -60,18 +63,6 @@
           <div class="filter-group">
             <label for="filter-salary">Salaire minimum (€)</label>
             <input type="number" id="filter-salary" placeholder="Ex : 2000" />
-          </div>
-
-          <!-- Filtre par distance -->
-          <div class="filter-group">
-            <label for="filter-distance">Distance max (km)</label>
-            <input
-              type="range"
-              id="filter-distance"
-              min="0"
-              max="100"
-              step="5"
-            />
           </div>
 
           <!-- Filtre par rythme -->
@@ -98,8 +89,8 @@
             <div class="sort-section">
               <label for="sortUser">Trié par :</label>
               <select id="sortUsers" name="sortUsers">
-                <option value="nomAsc">Nom (A-Z)</option>
-                <option value="nomDesc">Nom (Z-A)</option>
+                <option value="nomAsc">Intitulé (A-Z)</option>
+                <option value="nomDesc">Intitulé (Z-A)</option>
                 <option value="OrgaAsc">Organisation (A-Z)</option>
                 <option value="OrgaDesc">Organisation (Z-A)</option>
               </select>
@@ -107,10 +98,10 @@
           </div>
 
           <div class="items-container">
-            <% offers.forEach(offer => { %> <% /* conversions/valeurs par défaut
-            */ %> <% const salaire = offer.salaire || 0 %> <% const rythme =
-            offer.rythme || 0 %> <% const jobType = (offer.type_metier ||
-            '').toLowerCase() %>
+            <% offers.forEach(offer => { %> <% /* conversions/valeurs par
+            défaut*/ %> <% const salaire = offer.salaire || 0 %> <% const rythme
+            = parseInt(offer.rythme, 10) || 0 %> <% const jobType =
+            (offer.type_metier ||'').toLowerCase() %>
 
             <form
               id="postuler"

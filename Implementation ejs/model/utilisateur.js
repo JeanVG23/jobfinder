@@ -48,6 +48,40 @@ module.exports = {
     );
   },
 
+  readOpenOffers: function (callback) {
+    db.query(
+      `
+    SELECT  o.numero            AS numero_offre,
+            o.etat              AS etat_offre,
+            o.date_validite     AS date_validite_offre,
+            o.pieces_demandees  AS pieces_demandees,
+            o.nombre_pieces_demandees,
+            o.fiche_poste       AS id_fiche_poste,
+            o.recruteur         AS id_recruteur,
+            fp.intitule         AS intitule_poste,
+            fp.statut_poste,
+            fp.responsable,
+            fp.type_metier,
+            fp.lieu,
+            fp.rythme,
+            fp.salaire,
+            fp.description,
+            org.nom             AS nom_organisation
+    FROM    Offre         o
+    JOIN    Fiche_poste   fp  ON fp.id   = o.fiche_poste
+    JOIN    Recruteur     r   ON r.id    = o.recruteur
+    JOIN    Organisation  org ON org.siren = r.organisation
+    WHERE   o.date_validite >= CURDATE()      -- pas encore expirée
+      AND   o.etat          = 'publié'        
+    ORDER BY o.date_validite ASC
+    `,
+      function (err, result) {
+        if (err) throw err;
+        callback(result);
+      } // signature (err, results)
+    );
+  },
+
   readofferfromnumero: function (numero, callback) {
     db.query(
       `
@@ -80,27 +114,13 @@ module.exports = {
 
   readfromid: function (id, callback) {
     const sql = `
-      SELECT u.id, u.nom, u.mail, u.telephone
-        FROM Utilisateur u
-       WHERE u.id = ?
-    `;
-
-    db.query(sql, [id], function (a, b) {
-      // <= on accepte 1 ou 2 args
-      let err, rows;
-
-      if (b === undefined) {
-        // appelé avec un seul argument : success
-        err = null;
-        rows = a; // a contient les lignes
-      } else {
-        // appelé avec deux arguments : pattern Node
-        err = a; // a est l’erreur éventuelle
-        rows = b; // b les lignes
-      }
-
-      if (err) throw err; // propage l’erreur selon le test
-      callback(rows[0] || null); // renvoie la 1ʳᵉ ligne ou null
+    SELECT u.id, u.nom, u.mail, u.telephone
+      FROM Utilisateur u
+     WHERE u.id = ?
+  `;
+    db.query(sql, [id], (err, rows) => {
+      if (err) return callback(err);
+      callback(null, rows[0] || null); // ← 2 paramètres
     });
   },
 

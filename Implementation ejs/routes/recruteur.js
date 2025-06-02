@@ -25,6 +25,21 @@ router.get('/ajoutFdP', function (req, res, next) {
   res.render('recruteur/ajoutFdP', { title: 'Ajouter une fiche de poste' });
 });
 
+router.post('/ajoutFdP', (req, res, next) => {
+  fichePosteModel.insererFdP(req.body, (err, result) => {
+    if (err){
+      if (err.code === 'ER_DUP_ENTRY') {
+        return res.status(400).render("recruteur/ajoutFdP", {
+          title: "Ajouter une fiche de poste",
+          error: "Cette fiche de poste existe déjà."
+        });
+      }
+    return next(err);
+  }
+  res.redirect('/recruteur/gestionFdP');
+  });
+});
+
 router.get('/detailOffreExistant/:numero', (req, res, next) => {
     const numero = req.params.numero;
   
@@ -128,7 +143,6 @@ router.get('/gestionFdP', (req, res, next) => {
 
 
 router.get('/ajoutOffre', (req, res, next) => {
-  // Ex : charger les fiches pour un <select>
   fichePosteModel.readAll((err, fiches) => {
     if (err) return next(err);
     res.render('recruteur/ajoutOffre', {
@@ -137,6 +151,50 @@ router.get('/ajoutOffre', (req, res, next) => {
     });
   });
 });
+
+router.post('/ajoutOffre', (req, res, next) => {
+  const {
+    id_recruteur,
+    date_validite,
+    pieces_demandees,
+    nombre_pieces_demandees,
+    fiche_poste
+  } = req.body;
+
+  if (!id_recruteur || !date_validite || !pieces_demandees ||
+      !nombre_pieces_demandees || !fiche_poste) {
+    return res.status(400).send('Champs manquants.');
+  }
+
+  offreModel.insererOffre({
+    etat: 'publié',
+    date_validite,
+    pieces_demandees,
+    nombre_pieces_demandees,
+    fiche_poste,
+    recruteur: id_recruteur
+  }, (err) => {
+    if (err) return next(err);
+    res.redirect('/recruteur/recrAccueil');
+  });
+});
+
+// routes/recruteur.js
+router.post('/deciderCandidature', (req, res, next) => {
+  const { candidatureId, decision } = req.body;
+  // decision doit valoir 'accepte' ou 'refuse'
+  if (!['accepte','refuse'].includes(decision)) {
+    return res.status(400).send('Décision invalide');
+  }
+  candidatModel.updateStatut(candidatureId, decision, err => {
+    if (err) return next(err);
+    // redirige vers la même page de visualisation
+    res.redirect('back');
+  });
+});
+
+
+
 
 
 
