@@ -1,4 +1,5 @@
 const userModel = require("../model/utilisateur");
+const authModel = require("../model/authentification.js");
 
 var express = require("express");
 var router = express.Router();
@@ -19,7 +20,19 @@ router.post("/connexion", function (req, res, next) {
       if (result) {
         req.session.user = req.body.mail;
         req.session.userID = userID;
-        res.redirect("/utilisateur/userAccueil");
+        isAdmin = authModel.isAdmin(userID, function (isAdmin) {
+          if (isAdmin) {
+            res.redirect("/admin/adminAccueil");
+          } else {
+            isRecruteur = authModel.isRecruteur(userID, function (isRecruteur) {
+              if (isRecruteur) {
+                res.redirect("/recruteur/recrAccueil");
+              } else {
+                res.redirect("/utilisateur/userAccueil");
+              }
+            });
+          }
+        });
       } else {
         res.redirect("/connexion");
       }

@@ -35,7 +35,12 @@
         <h2>Modification de l'utilisateur</h2>
 
         <form action="/admin/adminAccueil/modifUtilisateur" method="post">
-          <input type="hidden" id="id" name="id" value="<%= utilisateur.id%>" />
+          <input
+            type="hidden"
+            id="id"
+            name="id"
+            value="<%= utilisateur.id %>"
+          />
           <div class="form-group">
             <label for="name">Nom :</label>
             <input

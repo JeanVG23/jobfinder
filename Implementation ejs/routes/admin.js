@@ -34,7 +34,9 @@ router.get("/adminAccueil", function (req, res, next) {
 
 router.get("/adminAccueil/modifUtilisateur/:id", function (req, res, next) {
   const id = req.params.id;
+  console.log("ID de l'utilisateur à modifier :", id);
   result = utilisateurModel.readfromid(id, function (result) {
+    console.log("Résultat de la recherche de l'utilisateur :", result);
     res.render("admin/modifUtilisateur", {
       title: "Modification d'un utilisateur",
       utilisateur: result,

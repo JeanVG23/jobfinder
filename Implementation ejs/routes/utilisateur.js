@@ -243,14 +243,12 @@ router.post("/candidater", upload.array("pieces", 10), (req, res, next) => {
     /* ---------- 3) déplacer + insérer chaque nouveau fichier ---- */
     const ops = files.map((f) => {
       const newPath = path.join(destDir, f.filename);
-      return fs.promises
-        .rename(f.path, newPath)
-        .then(() =>
-          fichierModel.insererFichier({
-            candidature: idCand,
-            nom_fichier: f.filename,
-          })
-        );
+      return fs.promises.rename(f.path, newPath).then(() =>
+        fichierModel.insererFichier({
+          candidature: idCand,
+          nom_fichier: f.filename,
+        })
+      );
     });
 
     Promise.all(ops)

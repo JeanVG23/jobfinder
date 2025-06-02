@@ -118,9 +118,9 @@ module.exports = {
       FROM Utilisateur u
      WHERE u.id = ?
   `;
-    db.query(sql, [id], (err, rows) => {
+    db.query(sql, [id], function (err, result) {
       if (err) return callback(err);
-      callback(null, rows[0] || null); // ← 2 paramètres
+      callback(result[0] || null);
     });
   },
 
