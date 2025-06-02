@@ -22,15 +22,33 @@ router.post("/connexion", function (req, res, next) {
         req.session.userID = userID;
         isAdmin = authModel.isAdmin(userID, function (isAdmin) {
           if (isAdmin) {
+            req.session.isAdmin = true;
             res.redirect("/admin/adminAccueil");
           } else {
             isRecruteur = authModel.isRecruteur(userID, function (isRecruteur) {
               if (isRecruteur) {
+                req.session.isRecruteur = true;
                 res.redirect("/recruteur/recrAccueil");
               } else {
                 res.redirect("/utilisateur/userAccueil");
               }
             });
+          }
+        });
+
+        isRecruteur = authModel.isRecruteur(userID, function (isRecruteur) {
+          if (isRecruteur) {
+            req.session.isRecruteur = true;
+            isAdmin = authModel.isAdmin(userID, function (isAdmin) {
+              if (isAdmin) {
+                req.session.isAdmin = true;
+                res.redirect("/admin/adminAccueil");
+              } else {
+                res.redirect("/recruteur/recrAccueil");
+              }
+            });
+          } else {
+            res.redirect("/utilisateur/userAccueil");
           }
         });
       } else {

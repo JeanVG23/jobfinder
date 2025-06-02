@@ -210,4 +210,95 @@ module.exports = {
       }
     );
   },
+
+  deleteUser: function (id, callback) {
+    db.query(
+      `
+            DELETE f FROM Fichier f JOIN Candidature c ON f.candidature = c.id WHERE c.utilisateur = ?`,
+      [id],
+      function (err, result) {
+        if (err) throw err;
+        callback(result);
+      }
+    );
+    db.query(
+      `
+            DELETE FROM Candidature WHERE utilisateur = ?`,
+      [id],
+      function (err, result) {
+        if (err) throw err;
+        callback(result);
+      }
+    );
+    if (req.session.isAdmin && req.session.isRecruteur) {
+      db.query(
+        `
+            DELETE FROM Offre WHERE recruteur = ?`,
+        [id],
+        function (err, result) {
+          if (err) throw err;
+          callback(result);
+        }
+      );
+      db.query(
+        `
+            DELETE FROM Admin WHERE id = ?`,
+        [id],
+        function (err, result) {
+          if (err) throw err;
+          callback(result);
+        }
+      );
+      db.query(
+        `
+            DELETE FROM Recruteur WHERE id = ?`,
+        [id],
+        function (err, result) {
+          if (err) throw err;
+          callback(result);
+        }
+      );
+    } else {
+      if (req.session.isRecruteur) {
+        db.query(
+          `
+            DELETE FROM Offre WHERE recruteur = ?`,
+          [id],
+          function (err, result) {
+            if (err) throw err;
+            callback(result);
+          }
+        );
+        db.query(
+          `
+            DELETE FROM Recruteur WHERE id = ?`,
+          [id],
+          function (err, result) {
+            if (err) throw err;
+            callback(result);
+          }
+        );
+      }
+      if (req.session.isAdmin) {
+        db.query(
+          `
+            DELETE FROM Administrateur WHERE id = ?`,
+          [id],
+          function (err, result) {
+            if (err) throw err;
+            callback(result);
+          }
+        );
+      }
+    }
+    db.query(
+      `
+            DELETE FROM Utilisateur WHERE id = ?`,
+      [id],
+      function (err, result) {
+        if (err) throw err;
+        callback(result);
+      }
+    );
+  },
 };
