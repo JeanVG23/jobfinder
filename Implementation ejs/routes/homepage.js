@@ -15,12 +15,11 @@ router.post("/connexion", function (req, res, next) {
   result = userModel.areValid(
     req.body.mail,
     req.body.password,
-    function (result) {
+    function (result, userID) {
       if (result) {
         req.session.user = req.body.mail;
-        req.session.role = "utilisateur";
+        req.session.userID = userID;
         res.redirect("/utilisateur/userAccueil");
-        //res.redirect("/profil");
       } else {
         res.redirect("/connexion");
       }

@@ -112,35 +112,58 @@
             offer.rythme || 0 %> <% const jobType = (offer.type_metier ||
             '').toLowerCase() %>
 
-            <div
-              class="item"
-              data-nom="<%= offer.intitule_poste.toLowerCase() %>"
-              data-orga="<%= offer.nom_organisation.toLowerCase() %>"
-              data-jobtype="<%= jobType %>"
-              data-salaire="<%= salaire %>"
-              data-rythme="<%= rythme %>"
+            <form
+              id="postuler"
+              action="/utilisateur/userAccueil/"
+              method="post"
             >
-              <div class="item-details">
-                <span
-                  ><strong>Intitulé :</strong> <%= offer.intitule_poste %></span
-                >
-                <span
-                  ><strong>Organisation :</strong> <%= offer.nom_organisation
-                  %></span
-                >
+              <input
+                type="hidden"
+                name="numero_offre"
+                value="<%= offer.numero_offre %>"
+              />
+
+              <div
+                class="item"
+                data-nom="<%= offer.intitule_poste.toLowerCase() %>"
+                data-orga="<%= offer.nom_organisation.toLowerCase() %>"
+                data-jobtype="<%= jobType %>"
+                data-salaire="<%= salaire %>"
+                data-rythme="<%= rythme %>"
+              >
+                <div class="item-details">
+                  <span
+                    ><strong>Intitulé :</strong> <%= offer.intitule_poste
+                    %></span
+                  >
+                  <span
+                    ><strong>Organisation :</strong> <%= offer.nom_organisation
+                    %></span
+                  >
+                </div>
+                <div class="item-actions">
+                  <% let alreadyCandidate = false;
+                  offres_avec_candidature.forEach(candidature => { if
+                  (candidature.offre == offer.numero_offre) { alreadyCandidate =
+                  true; } }); %> <% if (alreadyCandidate) { %>
+                  <button class="btn-candidature" disabled>
+                    Déjà candidat
+                  </button>
+                  <% } else { %>
+                  <button class="btn-candidature" type="submit">
+                    Postuler
+                  </button>
+                  <% } %>
+
+                  <button
+                    class="btn-details"
+                    onclick="location.href='/utilisateur/userAccueil/descriptifOffre/<%= offer.numero_offre %>'"
+                  >
+                    Détails
+                  </button>
+                </div>
               </div>
-              <div class="item-actions">
-                <button class="btn-accept" onclick="location.href='#';">
-                  Postuler
-                </button>
-                <button
-                  class="btn-details"
-                  onclick="location.href='/utilisateur/userAccueil/descriptifOffre/<%= offer.numero_offre %>'"
-                >
-                  Détails
-                </button>
-              </div>
-            </div>
+            </form>
             <% }) %>
           </div>
         </div>

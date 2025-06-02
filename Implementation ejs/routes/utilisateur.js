@@ -12,10 +12,36 @@ router.get("/userAccueil", function (req, res, next) {
     res.redirect("/connexion");
   }
   result = utilisateurModel.readoffer(function (result) {
-    res.render("utilisateur/userAccueil", {
-      title: "Liste des utilisateurs",
-      offers: result,
-    });
+    offres = utilisateurModel.verificationCandidature(
+      req.session.userID,
+      function (offres) {
+        res.render("utilisateur/userAccueil", {
+          title: "Liste des offres",
+          offers: result,
+          offres_avec_candidature: offres,
+        });
+      }
+    );
+  });
+});
+
+router.post("/userAccueil", function (req, res, next) {
+  if (!req.session.user) {
+    return res.redirect("/connexion");
+  }
+  const userID = req.session.userID;
+  const offerID = req.body.numero_offre;
+  utilisateurModel.ajoutCandidature(userID, offerID, function (err, result) {
+    if (err) {
+      console.log("Échec de l'ajout de la candidature");
+      return res.redirect("/utilisateur/userAccueil/");
+    }
+    if (result.affectedRows > 0) {
+      console.log("Candidature ajoutée avec succès");
+    } else {
+      console.log("Échec de l'ajout de la candidature");
+    }
+    res.redirect("/utilisateur/userAccueil/");
   });
 });
 

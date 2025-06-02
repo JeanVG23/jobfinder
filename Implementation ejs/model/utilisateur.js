@@ -121,18 +121,20 @@ module.exports = {
       }
     );
   },
+
   areValid: function (mail, password, callback) {
     const sql = `
-          SELECT mdp
+          SELECT mdp, id
             FROM Utilisateur
            WHERE mail = ?
         `;
     db.query(sql, mail, function (err, rows) {
       if (err) throw err;
       const ok = rows.length === 1 && rows[0].mdp === password;
-      callback(ok);
+      callback(ok, rows[0].id);
     });
   },
+
   insert: function (nom, mail, mdp, telephone, statut, callback) {
     db.query(
       `
@@ -144,6 +146,7 @@ module.exports = {
       }
     );
   },
+
   update: function (id, nom, mail, phone, callback) {
     db.query(
       `
@@ -151,6 +154,38 @@ module.exports = {
       [nom, mail, phone, id],
       function (err, result) {
         if (err) throw err;
+        callback(result);
+      }
+    );
+  },
+
+  ajoutCandidature: function (userID, offerID, callback) {
+    db.query(
+      `
+            INSERT INTO Candidature (utilisateur, offre, date, statut)
+            VALUES (?, ?, NOW(), "en_attente");
+        `,
+      [userID, offerID],
+      function (err, result) {
+        if (err) {
+          console.log("Échec de l'ajout de la candidature :", err);
+          return callback(err, null);
+        }
+        callback(null, result);
+      }
+    );
+  },
+
+  verificationCandidature: function (userID, callback) {
+    db.query(
+      `
+            SELECT offre FROM Candidature WHERE utilisateur = ?`,
+      [userID],
+      function (err, result) {
+        if (err) {
+          console.log("Échec de la vérification de la candidature :", err);
+          return callback(err, null);
+        }
         callback(result);
       }
     );

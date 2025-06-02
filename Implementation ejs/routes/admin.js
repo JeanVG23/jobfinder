@@ -14,7 +14,7 @@ router.get("/adminAccueil", function (req, res, next) {
   administrateurModel.readall(function (liste_administrateur) {
     var verif = false;
     for (let i = 0; i < liste_administrateur.length; i++) {
-      if (req.session.user == liste_administrateur[i].id) {
+      if (req.session.user == liste_administrateur[i].mail) {
         verif = true;
         break;
       }
