@@ -125,20 +125,19 @@ module.exports = {
   },
 
   readfromidcberr: function (id, callback) {
-  const sql = `
+    const sql = `
     SELECT u.id, u.nom, u.mail, u.telephone
       FROM Utilisateur u
      WHERE u.id = ?
   `;
-  db.query(sql, [id], function (err, rows) {
-    if (err) {
-      return callback(err, null);
-    }
-    // rows[0] ou null si pas de résultat
-    callback(null, rows[0] || null);
-  });
-},
-
+    db.query(sql, [id], function (err, rows) {
+      if (err) {
+        return callback(err, null);
+      }
+      // rows[0] ou null si pas de résultat
+      callback(null, rows[0] || null);
+    });
+  },
 
   readall: function (callback) {
     db.query(
@@ -234,86 +233,78 @@ module.exports = {
       [id],
       function (err, result) {
         if (err) throw err;
-        callback(result);
-      }
-    );
-    db.query(
-      `
+        db.query(
+          `
             DELETE FROM Candidature WHERE utilisateur = ?`,
-      [id],
-      function (err, result) {
-        if (err) throw err;
-        callback(result);
-      }
-    );
-    if (req.session.isAdmin && req.session.isRecruteur) {
-      db.query(
-        `
-            DELETE FROM Offre WHERE recruteur = ?`,
-        [id],
-        function (err, result) {
-          if (err) throw err;
-          callback(result);
-        }
-      );
-      db.query(
-        `
-            DELETE FROM Admin WHERE id = ?`,
-        [id],
-        function (err, result) {
-          if (err) throw err;
-          callback(result);
-        }
-      );
-      db.query(
-        `
-            DELETE FROM Recruteur WHERE id = ?`,
-        [id],
-        function (err, result) {
-          if (err) throw err;
-          callback(result);
-        }
-      );
-    } else {
-      if (req.session.isRecruteur) {
-        db.query(
-          `
-            DELETE FROM Offre WHERE recruteur = ?`,
           [id],
           function (err, result) {
             if (err) throw err;
-            callback(result);
-          }
-        );
-        db.query(
-          `
+            db.query(
+              `SELECT f.id as id_fichier, c.id as id_candidature 
+         FROM Fichier f 
+         JOIN Candidature c ON f.candidature = c.id
+         JOIN Offre o ON c.offre = o.numero 
+         WHERE o.recruteur = ?;`,
+              [id],
+              function (err, result) {
+                if (err) throw err;
+                const fichierIds = result.map((item) => item.id_fichier);
+                const candidatureIds = result.map(
+                  (item) => item.id_candidature
+                );
+                if (fichierIds.length != 0) {
+                }
+                db.query(
+                  `DELETE FROM Fichier WHERE id IN ?`,
+                  [fichierIds],
+                  function (err) {
+                    if (err) throw err;
+                    db.query(
+                      `DELETE FROM Candidature WHERE id IN ?`,
+                      [candidatureIds],
+                      function (err) {
+                        if (err) throw err;
+                        db.query(
+                          `
+            DELETE FROM Offre WHERE recruteur = ?`,
+                          [id],
+                          function (err, result) {
+                            if (err) throw err;
+                            db.query(
+                              `
             DELETE FROM Recruteur WHERE id = ?`,
-          [id],
-          function (err, result) {
-            if (err) throw err;
-            callback(result);
-          }
-        );
-      }
-      if (req.session.isAdmin) {
-        db.query(
-          `
+                              [id],
+                              function (err, result) {
+                                if (err) throw err;
+                                db.query(
+                                  `
             DELETE FROM Administrateur WHERE id = ?`,
-          [id],
-          function (err, result) {
-            if (err) throw err;
-            callback(result);
+                                  [id],
+                                  function (err, result) {
+                                    if (err) throw err;
+                                    db.query(
+                                      `
+            DELETE FROM Utilisateur WHERE id = ?`,
+                                      [id],
+                                      function (err, result) {
+                                        if (err) throw err;
+                                        callback(result);
+                                      }
+                                    );
+                                  }
+                                );
+                              }
+                            );
+                          }
+                        );
+                      }
+                    );
+                  }
+                );
+              }
+            );
           }
         );
-      }
-    }
-    db.query(
-      `
-            DELETE FROM Utilisateur WHERE id = ?`,
-      [id],
-      function (err, result) {
-        if (err) throw err;
-        callback(result);
       }
     );
   },

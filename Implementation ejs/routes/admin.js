@@ -103,4 +103,24 @@ router.post(
   }
 );
 
+router.post(
+  "/adminOrga/descriptifOrga/:siren/validerOrga",
+  function (req, res, next) {
+    const siren = req.params.siren;
+    organisationModel.acceptOrga(siren, function (result) {
+      res.redirect("/admin/adminOrga");
+    });
+  }
+);
+
+router.post(
+  "/adminOrga/descriptifOrga/:siren/refuserOrga",
+  function (req, res, next) {
+    const siren = req.params.siren;
+    organisationModel.refusOrga(siren, function (result) {
+      res.redirect("/admin/adminOrga");
+    });
+  }
+);
+
 module.exports = router;
