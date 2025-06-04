@@ -1,112 +1,81 @@
 <!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Accueil Administrateur</title>
-    <link rel="stylesheet" href="/stylesheets/layout.css" />
-    <link rel="stylesheet" href="/stylesheets/style.css" />
-    <script src="/javascripts/filterSort.js" defer></script>
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <title>Accueil Administrateur</title>
+  <link rel="stylesheet" href="/stylesheets/layout.css" />
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+  <script src="/javascripts/filterSort.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="logo"><h1>JobFinder Admin</h1></div>
+    <div class="header-buttons">
+      <a href="/admin/adminAccueil">Gestion utilisateurs</a>
+      <a href="/admin/adminOrga">Gestion organisations</a>
+      <a href="/admin/adminRecruteurs">Gestion recruteurs</a>
+    </div>
+    <button class="logout-btn" onclick="window.location.href = '/deconnexion';">
+      Déconnexion
+    </button>
+  </header>
 
-  <body>
-    <!-- HEADER ADMIN -->
-    <header>
-      <!-- Logo ou texte à gauche -->
-      <div class="logo">
-        <h1>JobFinder Admin</h1>
+  <main>
+    <div class="page-header"><h2>Gestion des utilisateurs</h2></div>
+
+    <div class="search-sort-bar">
+      <label for="searchUser">Rechercher :</label>
+      <input type="text" id="searchUser" name="searchUser" placeholder="Rechercher un utilisateur..." />
+      <div class="sort-section">
+        <label for="sortUsers">Trié par :</label>
+        <select id="sortUsers" name="sortUsers">
+          <option value="nomAsc">Nom (A–Z)</option>
+          <option value="nomDesc">Nom (Z–A)</option>
+        </select>
       </div>
+    </div>
 
-      <div class="header-buttons">
-        <a href="/admin/adminAccueil">Gestion utilisateurs</a>
-        <a href="/admin/adminOrga">Gestion organisations</a>
-        <a href="/admin/adminRecruteurs">Gestion recruteurs</a>
-      </div>
-
-      <!-- Bouton de déconnexion à droite -->
-      <button
-        class="logout-btn"
-        onclick="window.location.href = '/deconnexion';"
-      >
-        Déconnexion
-      </button>
-    </header>
-
-    <!-- CONTENU PRINCIPAL -->
-    <main>
-      <!-- Grand titre encadré -->
-      <div class="page-header">
-        <h2>Gestion des utilisateurs</h2>
-      </div>
-
-      <!-- Barre de recherche + tri -->
-      <div class="search-sort-bar">
-        <label for="searchUser">Rechercher :</label>
-        <input
-          type="text"
-          id="searchUser"
-          name="searchUser"
-          placeholder="Rechercher un utilisateur..."
-        />
-
-        <div class="sort-section">
-          <label for="sortUsers">Trié par :</label>
-          <select id="sortUsers" name="sortUsers">
-            <option value="nomAsc">Nom (A-Z)</option>
-            <option value="nomDesc">Nom (Z-A)</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Liste d’items (utilisateurs) -->
-      <div class="items-container">
-        <% utilisateurs.forEach((utilisateur) => { %>
-        <!-- Exemple d’item utilisateur -->
-        <div
-          class="item"
-          data-nom="<%= utilisateur.nom.toLowerCase() %>"
-          data-email="<%= utilisateur.mail.toLowerCase() %>"
-        >
+    <div class="items-container">
+      <% utilisateurs.forEach((u) => { %>
+        <div class="item" data-nom="<%= u.nom.toLowerCase() %>" data-email="<%= u.mail.toLowerCase() %>">
           <div class="item-details">
-            <span><strong>Nom :</strong> <%= utilisateur.nom %></span>
-            <span><strong>Email :</strong> <%= utilisateur.mail %></span>
+            <span><strong>Nom :</strong> <%= u.nom %></span>
+            <span><strong>Email :</strong> <%= u.mail %></span>
+            <span><strong>Statut :</strong> <%= u.statut %></span>
           </div>
           <div class="item-actions">
-            <button
-              class="btn-edit"
-              onclick="window.location.href = '/admin/adminAccueil/modifUtilisateur/<%= utilisateur.id %>';"
-            >
+            <button class="btn-edit"
+                    onclick="location.href='/admin/adminAccueil/modifUtilisateur/<%= u.id %>';">
               Modifier
             </button>
-            <form
-              action="/admin/adminAccueil/supprimerUtilisateur/<%= utilisateur.id %>"
-              method="POST"
-              onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?');"
-            >
-              <button type="submit" class="btn-delete">Supprimer</button>
-            </form>
+            <% if (!adminIds.includes(u.id)) { %>
+              <form
+                action="/admin/adminAccueil/supprimerUtilisateur/<%= u.id %>"
+                method="POST"
+                style="display:inline;"
+                onsubmit="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?');"
+              >
+                <button class="btn-delete" type="submit">Supprimer</button>
+              </form>
+            <% } else { %>
+              <span class="admin-badge">Administrateur</span>
+            <% } %>
           </div>
         </div>
-        <% }) %>
-      </div>
-    </main>
+      <% }) %>
+    </div>
+  </main>
 
-    <!-- FOOTER -->
-    <footer>
-      <div class="footer-logo">
-        <!-- Logo ou texte -->
-        <h2>JobFinder</h2>
-      </div>
-      <div class="footer-center">
-        © 2024 Your Website. All rights reserved.
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
-      </div>
-      <div class="footer-social">
-        <a href="#"
-          ><img src="/images/imgFooter/facebookIcon.png" alt="Facebook"
-        /></a>
-        <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
-      </div>
-    </footer>
-  </body>
+  <footer>
+    <div class="footer-logo"><h2>JobFinder</h2></div>
+    <div class="footer-center">
+      © 2024 Your Website. All rights reserved.
+      <a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-social">
+      <a href="#"><img src="/images/imgFooter/facebookIcon.png" alt="Facebook" /></a>
+      <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
+    </div>
+  </footer>
+</body>
 </html>

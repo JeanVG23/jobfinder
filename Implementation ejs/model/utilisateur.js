@@ -1,5 +1,11 @@
 var db = require("./connexion.js");
 
+const administrateurModel = require("./administrateur.js");
+const candidatModel       = require("./candidat.js");
+const fichierModel        = require("./fichier.js");
+const recruteurModel      = require("./recruteur.js");
+const offreModel          = require("./offre.js");
+
 module.exports = {
   readfromname: function (name, callback) {
     db.query(
@@ -170,14 +176,14 @@ module.exports = {
     });
   },
 
-  insert: function (nom, mail, mdp, telephone, statut, callback) {
+  insererUtilisateur: function (nom, mail, mdp, telephone, callback) {
     db.query(
       `
-            INSERT INTO Utilisateur (nom, mail, mdp, telephone, date_creation, statut) VALUES (?, ?, ?, ?, NOW(),?)`,
-      [nom, mail, mdp, telephone, statut],
+            INSERT INTO Utilisateur (nom, mail, mdp, telephone, date_creation, statut) VALUES (?, ?, ?, ?, NOW(), 1)`,
+      [nom, mail, mdp, telephone],
       function (err, result) {
-        if (err) throw err;
-        callback(result);
+        if (err) return callback(err);
+        callback(null, result);
       }
     );
   },
@@ -308,4 +314,69 @@ module.exports = {
       }
     );
   },
+
+
+  deleteUserCascade: function(userId, callback) {
+    // 1) Vérifier si userId est un administrateur
+    administrateurModel.readall((errAdmins, adminRows) => {
+      if (errAdmins) return callback(errAdmins);
+      const adminIds = adminRows.map(r => r.id);
+      if (adminIds.includes(userId)) {
+        return callback(new Error("Impossible de supprimer un administrateur."));
+      }
+
+      // 2) Supprimer toutes les candidatures (et leurs fichiers) de cet utilisateur
+      const sqlCands = "SELECT id FROM Candidature WHERE utilisateur = ?";
+      db.query(sqlCands, [userId], (errC1, candRows) => {
+        if (errC1) return callback(errC1);
+        const candIds = candRows.map(r => r.id);
+
+        let idxCand = 0;
+        const purgeUneCandidature = () => {
+          if (idxCand >= candIds.length) {
+            return étapeRecruteur();
+          }
+          const idCand = candIds[idxCand++];
+          // a) Supprimer les fichiers de la candidature
+          fichierModel.supprimerByCandidature(idCand, (errF) => {
+            if (errF) return callback(errF);
+            // b) Supprimer la candidature elle‐même
+            candidatModel.supprimerCandidature(idCand, (errCdel) => {
+              if (errCdel) return callback(errCdel);
+              purgeUneCandidature();
+            });
+          });
+        };
+        purgeUneCandidature();
+      });
+
+      // 3) Si l’utilisateur est recruteur, supprimer ses offres en cascade
+      function étapeRecruteur() {
+        recruteurModel.readFromId(userId, (errRecr, recrRow) => {
+          if (errRecr) return callback(errRecr);
+          if (!recrRow) {
+            // Pas recruteur → passer directement à la suppression de l’utilisateur
+            return étapeSupprimerUtilisateur();
+          }
+          // C’est un recruteur → supprimer toutes ses offres (en cascade)
+          offreModel.supprimerOffresParRecruteur(userId, (errOff) => {
+            if (errOff) return callback(errOff);
+            // Puis supprimer la ligne dans Recruteur
+            recruteurModel.supprimerRecruteur(userId, (errDelRecr) => {
+              if (errDelRecr) return callback(errDelRecr);
+              étapeSupprimerUtilisateur();
+            });
+          });
+        });
+      }
+
+      // 4) Supprimer la ligne dans Utilisateur
+      function étapeSupprimerUtilisateur() {
+        db.query("DELETE FROM Utilisateur WHERE id = ?", [userId], (errDel) => {
+          if (errDel) return callback(errDel);
+          callback(null);
+        });
+      }
+    });
+  }
 };

@@ -12,6 +12,23 @@ router.get('/inscription', (req, res) => {
   res.render('inscription', { title: 'Inscription' });
 });
 
+router.post('/inscription', (req, res, next) => {
+  const {nom, mail, password, telephone} = req.body;
+
+  if (!nom || !mail || !password) {
+    return res.status(400).send('Champs manquants.');
+  }
+
+  userModel.insererUtilisateur(nom, mail, password, telephone, (err) => {
+    if (err) {
+      console.error('Erreur lors de l\'inscription :', err);
+      return next(err); // Passer l'erreur au middleware d'erreur
+    }
+    // Rediriger vers la page de connexion après une inscription réussie
+    return res.redirect('/connexion');
+  });
+}),
+
 router.get('/connexion', (req, res) => {
   res.render('connexion', { title: 'Connexion' });
 });

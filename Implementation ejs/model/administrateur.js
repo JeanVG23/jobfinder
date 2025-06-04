@@ -5,8 +5,8 @@ module.exports = {
     db.query(
       "SELECT a.id, u.mail FROM Administrateur a JOIN Utilisateur u ON a.id = u.id;",
       function (err, result) {
-        if (err) throw err;
-        callback(result);
+        if (err) return callback(err);
+        callback(null, result);
       }
     );
   },
@@ -19,5 +19,8 @@ module.exports = {
         callback(result);
       }
     );
+  },
+  supprimerAdministrateur: function (id, cb) {
+    db.query("DELETE FROM Administrateur WHERE id = ?", [id], cb);
   },
 };

@@ -5,16 +5,13 @@ const organisationModel = require("../model/organisation.js");
 const recruteurModel = require("../model/recruteur.js");
 const administrateurModel = require("../model/administrateur.js");
 
-/* GET users listing. */
-router.get("/", function (req, res, next) {
-  res.send("respond with a resource");
-});
-
 router.get("/adminAccueil", function (req, res, next) {
-  administrateurModel.readall(function (liste_administrateur) {
-    var verif = false;
-    for (let i = 0; i < liste_administrateur.length; i++) {
-      if (req.session.user == liste_administrateur[i].mail) {
+  administrateurModel.readall((errAdmins, adminRows) => {
+    if (errAdmins) return next(errAdmins);
+
+    let verif = false;
+    for (let i = 0; i < adminRows.length; i++) {
+      if (req.session.user === adminRows[i].mail) {
         verif = true;
         break;
       }
@@ -23,12 +20,29 @@ router.get("/adminAccueil", function (req, res, next) {
       console.log("Vous n'êtes pas administrateur");
       return res.redirect("/connexion");
     }
-    utilisateurModel.readall(function (result) {
+
+    utilisateurModel.readall((utilisateurs) => {
+      const adminIds = adminRows.map(a => a.id);
       res.render("admin/adminAccueil", {
         title: "Liste des utilisateurs",
-        utilisateurs: result,
+        utilisateurs,
+        adminIds
       });
     });
+  });
+});
+
+router.post("/adminAccueil/supprimerUtilisateur/:id", (req, res, next) => {
+  const idUser = parseInt(req.params.id, 10);
+  if (isNaN(idUser)) {
+    return res.status(400).send("ID utilisateur invalide.");
+  }
+  utilisateurModel.deleteUserCascade(idUser, (err) => {
+    if (err) {
+      // Par exemple : tentative de supprimer un administrateur
+      return next(err);
+    }
+    res.redirect("/admin/adminAccueil");
   });
 });
 
@@ -72,15 +86,17 @@ router.get("/adminRecruteurs", function (req, res, next) {
   });
 });
 
+// Avant (attendait (err, result))
 router.get("/adminRecruteurs/descriptifRecr/:id", function (req, res, next) {
   const id = req.params.id;
-  result = recruteurModel.readFromId(id, function (result) {
+  result = recruteurModel.readFromId(id, function (err, result) {
     res.render("admin/descriptifRecr", {
       title: "Descriptif d'un recruteur",
       recruteur: result,
     });
   });
 });
+
 
 router.post("/adminAccueil/modifUtilisateur", function (req, res, next) {
   const id = req.body.id;

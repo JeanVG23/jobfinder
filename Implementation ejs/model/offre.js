@@ -1,5 +1,7 @@
 var db = require('./connexion.js');
 
+const candidatModel = require("./candidat.js");
+const fichierModel = require("./fichier.js");
 
 module.exports = {
     readFromNumero_FdP: function (numero, callback) {
@@ -109,5 +111,61 @@ module.exports = {
                   cb(null, result);
                 }
               );
+            },
+
+  getOffresByRecruteur: function (recruteurId, cb) {
+    const sql = "SELECT numero FROM Offre WHERE recruteur = ?";
+    db.query(sql, [recruteurId], (err, rows) => {
+      if (err) return cb(err);
+      cb(null, rows);
+    });
+  },
+
+  supprimerOffresParRecruteur: function (recruteurId, cb) {
+    // 1) Récupérer la liste des numéros
+    module.exports.getOffresByRecruteur(recruteurId, (err, offreRows) => {
+      if (err) return cb(err);
+      const numeros = offreRows.map((r) => r.numero);
+      if (numeros.length === 0) {
+        // Pas d’offres → on termine
+        return cb(null);
+      }
+
+      // Fonction récursive pour traiter chaque offre
+      let idx = 0;
+      const traiteUneOffre = () => {
+        if (idx >= numeros.length) {
+          return cb(null);
+        }
+        const num = numeros[idx++];
+        // a) Récupérer toutes les candidatures pour cette offre
+        candidatModel.getCandidaturesByOffre(num, (errC, candRows) => {
+          if (errC) return cb(errC);
+          const candIds = candRows.map((r) => r.id);
+          // b) Supprimer fichiers + candidatures
+          let j = 0;
+          const purgeUneCandidature = () => {
+            if (j >= candIds.length) {
+              // c) Puis supprimer l’offre elle-même
+              module.exports.supprimerOffre(num, (errDelOff) => {
+                if (errDelOff) return cb(errDelOff);
+                return traiteUneOffre();
+              });
+            } else {
+              const idCand = candIds[j++];
+              fichierModel.supprimerByCandidature(idCand, (errF) => {
+                if (errF) return cb(errF);
+                candidatModel.supprimerCandidature(idCand, (errCdel) => {
+                  if (errCdel) return cb(errCdel);
+                  purgeUneCandidature();
+                });
+              });
             }
+          };
+          purgeUneCandidature();
+        });
+      };
+      traiteUneOffre();
+    });
+  },
 };

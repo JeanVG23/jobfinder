@@ -10,32 +10,33 @@ module.exports = {
             u.mail as mail
             FROM Recruteur r
             JOIN Organisation org on r.organisation = org.siren
-            JOIN Utilisateur u ON r.id = u.id`,
-      function (err, result) {
-        if (err) throw err;
-        callback(result);
-      }
-    );
-  },
-  readFromId: function (id, callback) {
-    db.query(
-      `
-            SELECT r.id as id,
-            r.organisation as organisation,
-            u.nom as nom,
-            u.mail as mail
-            FROM Recruteur r
-            JOIN Utilisateur u
-            ON r.id = u.id WHERE u.id = ?`,
-      [id],
-      function (err, result) {
-        if (err) throw err;
-        callback(result[0]);
-      }
-    );
-  },
+            JOIN Utilisateur u ON r.id = u.id`, 
+            function (err, result) {
+            if (err) throw err;
+            callback(result);
+        });
+    },
 
-  rejoindre: function (userId, siren, cb) {
+    readFromId: function (id, callback) {
+      const sql = `
+        SELECT r.id,
+              r.organisation,
+              u.nom,
+              u.mail
+          FROM Recruteur r
+          JOIN Utilisateur u
+            ON r.id = u.id
+        WHERE r.id = ?
+      `;
+      db.query(sql, [id], (err, result) => {
+        if (err) return callback(err);
+        const recruteur = result.length ? result[0] : null;
+        callback(null, recruteur);
+      });
+    },
+
+    
+    rejoindre: function (userId, siren, cb) {
     /* 1) créer l’association (ignore si déjà présente) */
     db.query(
       "INSERT IGNORE INTO Recruteur (id, organisation) VALUES (?, ?)",
@@ -52,4 +53,7 @@ module.exports = {
       }
     );
   },
-};
+    supprimerRecruteur: function (id, cb) {
+    db.query("DELETE FROM Recruteur WHERE id = ?", [id], cb);
+  },
+}
