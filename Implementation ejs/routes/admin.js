@@ -93,4 +93,14 @@ router.post("/adminAccueil/modifUtilisateur", function (req, res, next) {
   });
 });
 
+router.post(
+  "/adminAccueil/supprimerUtilisateur/:id",
+  function (req, res, next) {
+    const id = req.params.id;
+    utilisateurModel.deleteUser(id, function (result) {
+      res.redirect("/admin/adminAccueil");
+    });
+  }
+);
+
 module.exports = router;

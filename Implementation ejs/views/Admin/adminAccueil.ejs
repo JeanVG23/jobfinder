@@ -77,7 +77,13 @@
             >
               Modifier
             </button>
-            <button class="btn-delete">Supprimer</button>
+            <form
+              action="/admin/adminAccueil/supprimerUtilisateur/<%= utilisateur.id %>"
+              method="POST"
+              onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?');"
+            >
+              <button type="submit" class="btn-delete">Supprimer</button>
+            </form>
           </div>
         </div>
         <% }) %>
