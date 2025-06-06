@@ -12,7 +12,8 @@ router.get('/', function (req, res, next) {
 });
 
 router.get('/recrAccueil', (req, res, next) => {
-  offreModel.readItems((err, offres) => {
+  const recruteurId = req.session.userID;
+  offreModel.readItems(recruteurId, (err, offres) => {
     if (err) return next(err);
     res.render('recruteur/recrAccueil', {
       title: 'Accueil Recruteur',

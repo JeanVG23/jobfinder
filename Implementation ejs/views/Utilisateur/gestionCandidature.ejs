@@ -8,19 +8,7 @@
     <script src="/javascripts/filterSort.js" defer></script>
   </head>
   <body>
-    <header>
-      <div class="logo"><h1>JobFinder User</h1></div>
-      <div class="header-buttons">
-        <a href="/utilisateur/userAccueil">Chercher des offres</a>
-        <a href="/utilisateur/gestionCandidature"
-          >Gestion de mes candidatures</a
-        >
-        <a href="/utilisateur/devenirRecr">Devenir recruteur</a>
-      </div>
-      <button class="logout-btn" onclick="location.href='/deconnexion'">
-        Déconnexion
-      </button>
-    </header>
+    <%- include('../partials/headerUtilisateur') %>
 
     <main>
       <div class="page-header"><h2>Gestion de mes candidatures</h2></div>
@@ -83,9 +71,6 @@
       </div>
     </main>
 
-    <footer>
-      <div class="footer-logo"><h2>JobFinder</h2></div>
-      <div class="footer-center">© 2024. All rights reserved.</div>
-    </footer>
+    <%- include('../partials/footer') %>
   </body>
 </html>

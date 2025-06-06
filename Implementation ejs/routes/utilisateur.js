@@ -212,7 +212,7 @@ router.get("/modifCandidature/:id", (req, res, next) => {
 });
 
 router.post("/candidater", upload.array("pieces", 10), (req, res, next) => {
-  const { mode, user_id, offre, candId } = req.body; // mode = create | update
+  const { mode, offre, candId } = req.body; // mode = create | update
   const files = req.files || [];
 
   const userid = req.session.userID;
@@ -230,7 +230,7 @@ router.post("/candidater", upload.array("pieces", 10), (req, res, next) => {
   function ensureCandidature(cb) {
     if (mode === "update") return cb(null, Number(candId)); // déjà créée
     candidatureModel.insererCandidature(
-      { utilisateur: user_id, offre, date: new Date() },
+      { utilisateur: userid, offre, date: new Date() },
       (err, id) => cb(err, id)
     );
   }

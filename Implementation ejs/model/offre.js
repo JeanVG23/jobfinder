@@ -30,23 +30,26 @@ module.exports = {
         callback(null, results[0] || null);
       });
     },
-    readItems: function(callback) {
-        const sql = `
-          SELECT
-            o.numero,
-            o.etat,
-            o.date_validite AS date_validite,
-            o.pieces_demandees AS nombre_pieces,
-            fp.intitule      AS intitule
-          FROM Offre o
-          LEFT JOIN Fiche_poste fp
-            ON o.fiche_poste = fp.id
-        `;
-        db.query(sql, [], (err, results) => {
-          if (err) return callback(err);
-          callback(null, results);
-        });
-      },
+
+    readItems: function(recruteurId, callback) {
+      const sql = `
+        SELECT
+          o.numero,
+          o.etat,
+          o.date_validite         AS date_validite,
+          o.pieces_demandees      AS nombre_pieces,
+          fp.intitule             AS intitule
+        FROM Offre o
+        LEFT JOIN Fiche_poste fp
+          ON o.fiche_poste = fp.id
+        WHERE o.recruteur = ?
+      `;
+      db.query(sql, [recruteurId], (err, results) => {
+        if (err) return callback(err);
+        callback(null, results);
+      });
+    },
+
 
       insererOffre : function (data, cb) {
         const {

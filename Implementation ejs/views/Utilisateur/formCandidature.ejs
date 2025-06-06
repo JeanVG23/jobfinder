@@ -8,26 +8,7 @@
   </head>
 
   <body>
-    <!-- HEADER USER -->
-    <header>
-      <div class="logo">
-        <h1>JobFinder User</h1>
-      </div>
-
-      <div class="header-buttons">
-        <a href="/utilisateur/userAccueil">Chercher des offres</a>
-        <a href="/utilisateur/gestionCandidature"
-          >Gestion de mes candidatures</a
-        >
-        <a href="/utilisateur/devenirRecr">Devenir recruteur</a>
-      </div>
-
-      <button
-        class="logout-btn"
-        onclick="window.location.href = '/deconnexion';">
-        Déconnexion
-      </button>
-    </header>
+    <%- include('../partials/headerUtilisateur') %>
 
     <main>
     <!-- En-tête de page -->
@@ -101,28 +82,6 @@
 
     </div>
     </main>
-
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer>
-      <div class="footer-logo">
-        <!-- Logo ou texte -->
-        <h2>JobFinder</h2>
-      </div>
-      <div class="footer-center">
-        © 2024 Your Website. All rights reserved.
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
-      </div>
-      <div class="footer-social">
-        <a href="#"
-          ><img src="/images/imgFooter/facebookIcon.png" alt="Facebook"
-        /></a>
-        <a href="#"><img src="/images/imgFooter/xIcon.png" alt="Twitter" /></a>
-      </div>
-    </footer>
+    <%- include('../partials/footer') %>
   </body>
 </html>
