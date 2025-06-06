@@ -9,13 +9,11 @@
 <body>
   <%- include('../partials/headerRecruteur') %>
 
-  <!-- CONTENU PRINCIPAL -->
   <main>
     <div class="page-header">
       <h2>Modifier une offre</h2>
     </div>
 
-    <!-- On ouvre ici UN SEUL FORM pour la modification -->
     <form
       id="modifOffreForm"
       action="/recruteur/modifierOffre/<%= offre.numero %>"
@@ -67,52 +65,50 @@
           </select>
         </div>
 
-        <!-- Section de droite : Fiche de poste liée (lecture/éventuelle édition) -->
         <!-- Section de droite : Fiche de poste liée (lecture seule) -->
-<div class="dual-choice-section">
-  <h3>Fiche de poste associée (lecture seule)</h3>
-  
-  <!-- Affichage en dur, sans champ modifiable -->
-  <div class="info-line">
-    <strong>Intitulé :</strong>
-    <span><%= offre.intitule %></span>
-  </div>
+        <div class="dual-choice-section">
+          <h3>Fiche de poste associée (lecture seule)</h3>
+          
+          <div class="info-line">
+            <strong>Intitulé :</strong>
+            <span><%= offre.intitule %></span>
+          </div>
 
-  <div class="info-line">
-    <strong>Statut du poste :</strong>
-    <span><%= offre.statut_poste %></span>
-  </div>
+          <div class="info-line">
+            <strong>Statut du poste :</strong>
+            <span><%= offre.statut_poste %></span>
+          </div>
 
-  <div class="info-line">
-    <strong>Responsable :</strong>
-    <span><%= offre.responsable %></span>
-  </div>
+          <div class="info-line">
+            <strong>Responsable :</strong>
+            <span><%= offre.responsable %></span>
+          </div>
 
-  <div class="info-line">
-    <strong>Type de métier :</strong>
-    <span><%= offre.type_metier %></span>
-  </div>
+          <div class="info-line">
+            <strong>Type de métier :</strong>
+            <span><%= offre.type_metier %></span>
+          </div>
 
-  <div class="info-line">
-    <strong>Lieu :</strong>
-    <span><%= offre.lieu %></span>
-  </div>
+          <div class="info-line">
+            <strong>Lieu :</strong>
+            <span><%= offre.lieu %></span>
+          </div>
 
-  <div class="info-line">
-    <strong>Rythme (heures/semaine) :</strong>
-    <span><%= offre.rythme %></span>
-  </div>
+          <div class="info-line">
+            <strong>Rythme (heures/semaine) :</strong>
+            <span><%= offre.rythme %></span>
+          </div>
 
-  <div class="info-line">
-    <strong>Salaire (€) :</strong>
-    <span><%= offre.salaire %></span>
-  </div>
+          <div class="info-line">
+            <strong>Salaire (€) :</strong>
+            <span><%= offre.salaire %></span>
+          </div>
 
-  <div class="info-line">
-    <strong>Description :</strong>
-    <span><%= offre.description %></span>
-  </div>
-</div>
+          <div class="info-line">
+            <strong>Description :</strong>
+            <span><%= offre.description %></span>
+          </div>
+        </div>
 
       </div> <!-- .dual-choice-container -->
 

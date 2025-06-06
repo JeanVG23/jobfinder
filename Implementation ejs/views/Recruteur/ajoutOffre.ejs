@@ -13,16 +13,11 @@
     <main>
       <div class="page-header"><h2>Ajouter une offre</h2></div>
 
-      <!-- FORMULAIRE GLOBAL -->
       <form action="/recruteur/ajoutOffre" method="post">
         <div class="dual-choice-container">
 
           <div class="dual-choice-section">
             <h3>Informations de l'offre</h3>
-
-            <!-- ID recruteur – provisoire 
-            <label>ID recruteur :</label>
-            <input type="number" name="id_recruteur" required>-->
 
             <label>Date de validité :</label>
             <input type="date" name="date_validite" required>
@@ -34,7 +29,7 @@
             <input type="number" name="nombre_pieces_demandees" min="0" required>
           </div>
 
-          <!-- ▷ Droite : sélection de la fiche -->
+          <!-- Droite : sélection de la fiche -->
           <div class="dual-choice-section">
             <h3>Fiche de poste</h3>
 
@@ -52,7 +47,6 @@
           </div>
         </div>
 
-        <!-- Boutons unique -->
         <div class="dual-action-buttons">
           <button class="btn btn-accept" type="submit">Confirmer</button>
           <button class="btn btn-cancel" type="button" onclick="history.back()">Annuler</button>
@@ -63,14 +57,13 @@
 
     <%- include('../partials/footer') %>
 
-    <!-- 1) bloc “données” : le validateur ne le vérifie pas -->
+    
     <script id="fiches-data" type="application/json">
       <%- JSON.stringify(
             fiches.reduce((o,f)=>{ o[f.id]=f.description; return o;}, {})
           ) %>
     </script>
 
-    <!-- 2) bloc “logique” : 100 % JavaScript pur -->
     <script>
       const fiches = JSON.parse(
         document.getElementById('fiches-data').textContent

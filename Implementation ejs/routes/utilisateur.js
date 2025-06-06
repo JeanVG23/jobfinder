@@ -30,6 +30,7 @@ router.get("/userAccueil", function (req, res, next) {
           title: "Liste des offres",
           offers: result,
           offres_avec_candidature: offres,
+          isRecruteur: req.session.isRecruteur,
         });
       }
     );
@@ -62,6 +63,7 @@ router.get("/userAccueil/descriptifOffre/:numero", function (req, res, next) {
     res.render("utilisateur/descriptifOffre", {
       title: "Descriptif de l'offre",
       offer: result,
+      isRecruteur: req.session.isRecruteur,
     });
   });
 });
@@ -74,6 +76,7 @@ router.get("/gestionCandidature", (req, res, next) => {
     res.render("utilisateur/gestionCandidature", {
       title: "Gestion de mes candidatures",
       cands: liste,
+      isRecruteur: req.session.isRecruteur,
     });
   });
 });
@@ -107,6 +110,7 @@ router.get("/devenirRecr", (req, res, next) => {
       title: "Devenir Recruteur",
       orgs,
       query: req.query,
+      isRecruteur: req.session.isRecruteur,
     });
   });
 });
@@ -127,7 +131,6 @@ router.post('/rejoindreOrga', (req, res, next) => {
   });
 });
 
-/* POST /utilisateur/creerOrga ------------------------------------- */
 router.post("/creerOrga", (req, res, next) => {
   const { nom, siren, siege_social, type } = req.body;
 
@@ -136,39 +139,38 @@ router.post("/creerOrga", (req, res, next) => {
     return res.status(400).render("utilisateur/devenirRecr", {
       title: "Devenir Recruteur",
       error: "Tous les champs sont obligatoires.",
-      orgs: [], // si tu veux réafficher la liste, recharge-la avant
+      orgs: [],
+      isRecruteur: req.session.isRecruteur,
     });
   }
 
   organisationModel.insererOrga({ nom, siren, siege_social, type }, (err) => {
     if (err) {
-      /* SIREN déjà présent → renvoyer le message */
       if (err.message.includes("déjà enregistré")) {
         return res.status(409).render("utilisateur/devenirRecr", {
           title: "Devenir Recruteur",
           error: err.message,
-          orgs: [], // recharge aussi la liste si besoin
+          orgs: [],
+          isRecruteur: req.session.isRecruteur,
         });
       }
-      return next(err); // autre erreur SQL
+      return next(err);
     }
-
-    /* Succès : on revient sur la même page avec un flag “ok” */
     res.redirect("/utilisateur/devenirRecr?created=1");
   });
 });
 
-/* === 1) nouvelle candidature ===================================== */
 router.get("/userAccueil/formCandidature/:numero", (req, res, next) => {
   const num = req.params.numero;
   utilisateurModel.readofferfromnumero(num, (offre) => {
-    if (!offre) return next(); // 404
+    if (!offre) return next();
     res.render("utilisateur/formCandidature", {
       title: "Candidater",
-      mode: "create", // clé importante
+      mode: "create",
       offre,
       cand: null,
-      files: [], // pas encore de pièces
+      files: [],
+      isRecruteur: req.session.isRecruteur,
     });
   });
 });
@@ -205,6 +207,7 @@ router.get("/modifCandidature/:id", (req, res, next) => {
           offre, // objet complet={numero_offre, intitule_poste, nombre_pieces_demandees,…}
           cand, // candidature={id, date,…, numero_offre}
           files, // [{ id, nom_fichier }, …]
+          isRecruteur: req.session.isRecruteur,
         });
       });
     });

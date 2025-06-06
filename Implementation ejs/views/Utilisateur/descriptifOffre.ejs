@@ -10,7 +10,6 @@
   <body>
     <%- include('../partials/headerUtilisateur') %>
 
-    <!-- CONTENU PRINCIPAL -->
     <main>
       <div class="description-container">
         <h2>Descriptif de l'offre</h2>
@@ -53,7 +52,6 @@
           <span id="description"> <%= offer.description %></span>
         </div>
 
-        <!-- Boutons d'action -->
         <div class="action-buttons">
           <a class="btn btn-accept" href="/utilisateur/userAccueil/formCandidature/<%= offer.numero_offre %>">
             Candidater</a>

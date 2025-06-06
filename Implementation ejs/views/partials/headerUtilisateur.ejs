@@ -1,20 +1,20 @@
 <header>
   <div class="logo">
-    <h1>JobFinder User</h1>
+    <h1>JobFinder Utilisateur</h1>
   </div>
 
   <div class="header-buttons">
     <a href="/utilisateur/userAccueil">Chercher des offres</a>
-    <a href="/utilisateur/gestionCandidature">
-      Gestion de mes candidatures
-    </a>
-    <a href="/utilisateur/devenirRecr">Devenir recruteur</a>
+    <a href="/utilisateur/gestionCandidature">Gestion de mes candidatures</a>
+
+    <% if (isRecruteur) { %>
+      <a href="/recruteur/recrAccueil">Espace recruteur</a>
+    <% } else { %>
+      <a href="/utilisateur/devenirRecr">Devenir recruteur</a>
+    <% } %>
   </div>
 
-  <button
-    class="logout-btn"
-    onclick="window.location.href = '/deconnexion';"
-  >
+  <button class="logout-btn" onclick="window.location.href = '/deconnexion';">
     Déconnexion
   </button>
 </header>

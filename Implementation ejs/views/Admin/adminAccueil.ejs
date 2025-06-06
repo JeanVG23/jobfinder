@@ -8,17 +8,8 @@
   <script src="/javascripts/filterSort.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="logo"><h1>JobFinder Admin</h1></div>
-    <div class="header-buttons">
-      <a href="/admin/adminAccueil">Gestion utilisateurs</a>
-      <a href="/admin/adminOrga">Gestion organisations</a>
-      <a href="/admin/adminRecruteurs">Gestion recruteurs</a>
-    </div>
-    <button class="logout-btn" onclick="window.location.href = '/deconnexion';">
-      Déconnexion
-    </button>
-  </header>
+<%- include('../partials/headerAdmin') %>
+
 
   <main>
     <div class="page-header"><h2>Gestion des utilisateurs</h2></div>

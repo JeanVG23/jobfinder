@@ -11,9 +11,7 @@
   <body>
     <%- include('../partials/headerRecruteur') %>
 
-    <!-- CONTENU PRINCIPAL -->
     <main>
-      <!-- Grand titre encadré -->
       <div class="page-header">
         <h2>Visualisation des offres et candidats</h2>
       </div>
@@ -50,8 +48,6 @@
           <label for="toggleValidated">Afficher les offres expirées</label>
         </div>
       </div>
-
-      <!-- … en‑tête inchangé … -->
 
       <div class="items-container">
         <% offres.forEach(offre => { // détermine si l’offre est expirée const

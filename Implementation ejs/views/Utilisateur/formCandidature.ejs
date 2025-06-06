@@ -30,11 +30,6 @@
   <% } else { %>
     <input type="hidden" name="offre" value="<%= offre.numero_offre%>">
   <% } %>
-  <!-- Champ user temporaire
-  <div class="form-group">
-    <label for="user_id">ID utilisateur :</label>
-    <input type="number" id="user_id" name="user_id" required>
-  </div> -->
 
   <!-- zone fichiers déjà déposés -->
   <% if (mode === 'update' && files.length) { %>
@@ -73,7 +68,6 @@
           <% } %>
         </div>
 
-  <!-- boutons -->
   <div class="action-buttons">
     <button class="btn btn-accept" type="submit">Enregistrer</button>
     <button class="btn btn-cancel" type="button" onclick="history.back()">Annuler</button>

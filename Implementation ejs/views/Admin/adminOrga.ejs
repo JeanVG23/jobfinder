@@ -10,10 +10,7 @@
 
   <body>
     <%- include('../partials/headerAdmin') %>
-
-    <!-- CONTENU PRINCIPAL -->
     <main>
-      <!-- Grand titre encadré -->
       <div class="page-header">
         <h2>Gestion des organisations</h2>
       </div>
@@ -51,7 +48,6 @@
           data-nom="<%= org.nom.toLowerCase() %>"
           data-status="<%= org.verification %>"
         >
-          <!-- en_attente | valide | refuse -->
           <div class="item-details">
             <span><strong>Nom :</strong> <%= org.nom %></span>
             <span><strong>SIREN :</strong> <%= org.siren %></span>

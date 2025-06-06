@@ -39,13 +39,14 @@ router.post('/connexion', (req, res, next) => {
   // 1) Vérifier que mail+password existent et renvoyer l’ID si ok
   userModel.areValid(mail, password, (isValid, userID) => {
     if (!isValid) {
-      // Pas de "return" nécessaire ici car on ne fait qu'un seul redirect
       return res.redirect('/connexion');
     }
 
-    // On crée la session de base
     req.session.user     = mail;
     req.session.userID   = userID;
+
+    req.session.isAdmin = false;
+    req.session.isRecruteur = false;
 
     // 2) D'abord : est-ce un admin ?
     authModel.isAdmin(userID, (err, isAdmin) => {

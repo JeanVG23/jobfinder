@@ -10,13 +10,11 @@
   <body>
     <%- include('../partials/headerUtilisateur') %>
 
-    <!-- CONTENU PRINCIPAL -->
     <main>
       <div class="page-header">
         <h2>Devenir recruteur</h2>
       </div>
 
-        <!-- MESSAGES ---------------------------------------------------- -->
         <% if (query && query.created) { %>
           <p class="info success">
              Votre demande a bien été enregistrée ! Un administrateur la validera prochainement.
@@ -33,17 +31,12 @@
           </p>
         <% } %>
 
-        <!-- --------------------------------------------------------------- -->
-
       <!-- Double choix pour rejoindre ou créer une organisation -->
       <div class="dual-choice-container">
         <!-- SECTION : REJOINDRE -->
         <div class="dual-choice-section">
           <h3>Rejoindre une organisation existante</h3>
           <form action="/utilisateur/rejoindreOrga" method="post">
-            <!-- Champ provisoire 
-            <label>ID utilisateur :</label>
-            <input type="number" name="user_id" required /> -->
 
             <label>Organisation :</label>
             <select name="organisation_siren" required>
@@ -81,7 +74,6 @@
         </div>
       </div>
 
-      <!-- Bouton Annuler global -->
       <div class="dual-action-buttons">
         <button class="btn btn-cancel" onclick="window.history.back()">Annuler</button>
       </div>
