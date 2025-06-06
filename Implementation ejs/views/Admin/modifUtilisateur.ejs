@@ -21,23 +21,26 @@
             name="id"
             value="<%= utilisateur.id %>"
           />
+
           <div class="form-group">
             <label for="name">Nom :</label>
             <input
               type="text"
               id="name"
               name="name"
-              value="<%= utilisateur ? utilisateur.nom : '' %>"
+              value="<%= utilisateur.nom %>"
+              required
             />
           </div>
 
           <div class="form-group">
             <label for="mail">Mail :</label>
             <input
-              type="mail"
+              type="email"
               id="mail"
               name="mail"
-              value="<%= utilisateur ? utilisateur.mail : '' %>"
+              value="<%= utilisateur.mail %>"
+              required
             />
           </div>
 
@@ -47,23 +50,33 @@
               type="tel"
               id="telephone"
               name="telephone"
-              value="<%= utilisateur ? utilisateur.telephone : '' %>"
+              value="<%= utilisateur.telephone %>"
             />
           </div>
 
           <div class="form-group">
             <label for="organisation">Organisation :</label>
-            <input
-              type="organisation"
-              id="organisation"
-              name="organisation"
-              value=""
-            />
+            <select id="organisation" name="organisation">
+              <option value="">-- Aucune organisation --</option>
+              <% organisations.forEach(function(org) { %>
+                <option
+                  value="<%= org.siren %>"
+                  <% if (utilisateur.organisation_siren === org.siren) { %> selected <% } %>
+                >
+                  <%= org.siren %> – <%= org.nom %>
+                </option>
+              <% }) %>
+            </select>
           </div>
 
           <div class="form-group">
             <div class="checkbox-group">
-              <input type="checkbox" id="adminRole" name="adminRole" />
+              <input
+                type="checkbox"
+                id="adminRole"
+                name="adminRole"
+                <% if (utilisateur.isAdmin) { %> checked <% } %>
+              />
               <label for="adminRole">Attribuer rôle administrateur</label>
             </div>
           </div>

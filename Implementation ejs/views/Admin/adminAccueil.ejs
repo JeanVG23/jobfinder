@@ -1,62 +1,89 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <title>Accueil Administrateur</title>
-  <link rel="stylesheet" href="/stylesheets/layout.css" />
-  <link rel="stylesheet" href="/stylesheets/style.css" />
-  <script src="/javascripts/filterSort.js" defer></script>
-</head>
-<body>
-<%- include('../partials/headerAdmin') %>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Accueil Administrateur</title>
+    <link rel="stylesheet" href="/stylesheets/layout.css" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <script src="/javascripts/filterSort.js" defer></script>
+    <style>
+      /* Coloration par rôle */
+      .item.role-administrateur {
+        background-color: #e6f0ff; /* bleu clair */
+      }
+      .item.role-recruteur {
+        background-color: #e6ffe6; /* vert clair */
+      }
+      .item.role-utilisateur {
+        background-color: #fffbe6; /* jaune clair */
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('../partials/headerAdmin') %>
 
+    <main>
+      <div class="page-header"><h2>Gestion des utilisateurs</h2></div>
 
-  <main>
-    <div class="page-header"><h2>Gestion des utilisateurs</h2></div>
-
-    <div class="search-sort-bar">
-      <label for="searchUser">Rechercher :</label>
-      <input type="text" id="searchUser" name="searchUser" placeholder="Rechercher un utilisateur..." />
-      <div class="sort-section">
-        <label for="sortUsers">Trié par :</label>
-        <select id="sortUsers" name="sortUsers">
-          <option value="nomAsc">Nom (A–Z)</option>
-          <option value="nomDesc">Nom (Z–A)</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="items-container">
-      <% utilisateurs.forEach((u) => { %>
-        <div class="item" data-nom="<%= u.nom.toLowerCase() %>" data-email="<%= u.mail.toLowerCase() %>">
-          <div class="item-details">
-            <span><strong>Nom :</strong> <%= u.nom %></span>
-            <span><strong>Email :</strong> <%= u.mail %></span>
-            <span><strong>Statut :</strong> <%= u.statut %></span>
-          </div>
-          <div class="item-actions">
-            <button class="btn-edit"
-                    onclick="location.href='/admin/adminAccueil/modifUtilisateur/<%= u.id %>';">
-              Modifier
-            </button>
-            <% if (!adminIds.includes(u.id)) { %>
-              <form
-                action="/admin/adminAccueil/supprimerUtilisateur/<%= u.id %>"
-                method="POST"
-                style="display:inline;"
-                onsubmit="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?');"
-              >
-                <button class="btn-delete" type="submit">Supprimer</button>
-              </form>
-            <% } else { %>
-              <span class="admin-badge">Administrateur</span>
-            <% } %>
-          </div>
+      <div class="search-sort-bar">
+        <label for="searchUser">Rechercher :</label>
+        <input
+          type="text"
+          id="searchUser"
+          name="searchUser"
+          placeholder="Rechercher un utilisateur..."
+        />
+        <div class="sort-section">
+          <label for="sortUsers">Trié par :</label>
+          <select id="sortUsers" name="sortUsers">
+            <option value="nomAsc">Nom (A–Z)</option>
+            <option value="nomDesc">Nom (Z–A)</option>
+            <option value="roleAsc">Rôle (A–Z)</option>
+            <option value="roleDesc">Rôle (Z–A)</option>
+          </select>
         </div>
-      <% }) %>
-    </div>
-  </main>
+      </div>
+
+      <div class="items-container">
+        <% utilisateurs.forEach((u) => { 
+             // On transforme le rôle en classe CSS : 
+             // "Administrateur" → "role-administrateur", etc.
+             const cssRole = "role-" + u.role.toLowerCase().replace(/ /g, "-");
+        %>
+          <div class="item <%= cssRole %>"
+               data-nom="<%= u.nom.toLowerCase() %>"
+               data-email="<%= u.mail.toLowerCase() %>"
+               data-role="<%= u.role %>"
+          >
+            <div class="item-details">
+              <span><strong>Nom :</strong> <%= u.nom %></span>
+              <span><strong>Email :</strong> <%= u.mail %></span>
+              <span><strong>Statut :</strong> <%= u.statut %></span>
+              <span><strong>Rôle :</strong> <%= u.role %></span>
+            </div>
+            <div class="item-actions">
+              <button class="btn-edit"
+                      onclick="location.href='/admin/adminAccueil/modifUtilisateur/<%= u.id %>';">
+                Modifier
+              </button>
+              <% if (!adminIds.includes(u.id)) { %>
+                <form
+                  action="/admin/adminAccueil/supprimerUtilisateur/<%= u.id %>"
+                  method="POST"
+                  style="display:inline;"
+                  onsubmit="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?');"
+                >
+                  <button class="btn-delete" type="submit">Supprimer</button>
+                </form>
+              <% } else { %>
+                <span class="admin-badge">Administrateur</span>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </main>
 
     <%- include('../partials/footer') %>
-</body>
+  </body>
 </html>

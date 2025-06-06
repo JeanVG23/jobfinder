@@ -118,7 +118,7 @@ module.exports = {
     );
   },
 
-  readfromid: function (id, callback) {
+  readFromId: function (id, callback) {
     const sql = `
     SELECT u.id, u.nom, u.mail, u.telephone
       FROM Utilisateur u
@@ -126,23 +126,31 @@ module.exports = {
   `;
     db.query(sql, [id], function (err, result) {
       if (err) return callback(err);
-      callback(result[0] || null);
+      callback(null, result[0] || null);
     });
   },
 
-  readfromidcberr: function (id, callback) {
-    const sql = `
-    SELECT u.id, u.nom, u.mail, u.telephone
-      FROM Utilisateur u
-     WHERE u.id = ?
-  `;
-    db.query(sql, [id], function (err, rows) {
-      if (err) {
-        return callback(err, null);
+  readFromIdOrga: function (id, callback) {
+    db.query(
+      `
+            SELECT u.id as id,
+            u.nom as nom,
+            u.mail as mail,
+            u.mdp as mdp,
+            u.telephone as telephone,
+            u.date_creation as date_creation,
+            org.siren as organisation_siren,
+            org.nom as organisation
+            FROM Utilisateur u 
+            JOIN Recruteur r ON u.id = r.id
+            JOIN Organisation org ON r.organisation = org.siren 
+            WHERE u.id = ?`,
+      [id],
+      function (err, result) {
+        if (err) throw err;
+        callback(result[0]);
       }
-      // rows[0] ou null si pas de résultat
-      callback(null, rows[0] || null);
-    });
+    );
   },
 
   readall: function (callback) {
@@ -188,17 +196,20 @@ module.exports = {
     );
   },
 
-  update: function (id, nom, mail, phone, callback) {
-    db.query(
-      `
-            UPDATE Utilisateur SET nom = ?, mail = ?, telephone = ? WHERE id = ?`,
-      [nom, mail, phone, id],
-      function (err, result) {
-        if (err) throw err;
-        callback(result);
-      }
-    );
-  },
+    update: function (id, nom, mail, telephone, callback) {
+      db.query(
+        `
+        UPDATE Utilisateur
+          SET nom = ?, mail = ?, telephone = ?
+        WHERE id = ?
+        `,
+        [nom, mail, telephone, id],
+        function (err, result) {
+          if (err) return callback(err);
+          callback(null, result);
+        }
+      );
+    },
 
   ajoutCandidature: function (userID, offerID, callback) {
     db.query(

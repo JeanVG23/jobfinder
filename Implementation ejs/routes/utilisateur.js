@@ -135,7 +135,7 @@ router.get("/devenirRecr", (req, res, next) => {
     if (!req.session.userID) {
     return res.redirect("/connexion");
   }
-  organisationModel.readallSafe((err, orgs) => {
+  organisationModel.readall((err, orgs) => {
     if (err) return next(err);
 
     res.render("utilisateur/devenirRecr", {

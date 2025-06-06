@@ -20,24 +20,50 @@
         </div>
 
         <div class="info-line">
+          <strong>Email :</strong>
+          <span><%= recruteur.mail %></span>
+        </div>
+
+        <div class="info-line">
+          <strong>Téléphone :</strong>
+          <span><%= recruteur.telephone || "-" %></span>
+        </div>
+
+        <div class="info-line">
           <strong>Organisation :</strong>
-          <span id="recr-orga"><%= recruteur.organisation %></span>
+          <span id="recr-orga">
+            <%= recruteur.organisation_nom %> 
+            (<%= recruteur.organisation_siren %>)
+          </span>
+        </div>
+
+        <div class="info-line">
+          <strong>Statut du recruteur :</strong>
+          <span id="recr-status"><%= recruteur.status %></span>
         </div>
 
         <!-- Boutons d'action -->
         <div class="action-buttons">
-          <button
-            class="btn btn-refuse"
-            onclick="window.location.href = '/admin/adminRecruteurs';"
-          >
-            Refuser
-          </button>
-          <button
-            class="btn btn-accept"
-            onclick="window.location.href = '/admin/adminRecruteurs';"
-          >
-            Accepter
-          </button>
+            <!-- seulement si on est en attente, on peut accepter ou refuser -->
+            <form 
+              action="/admin/adminRecruteurs/descriptifRecr/<%= recruteur.id %>/refuser"
+              method="post"
+              style="display:inline"
+            >
+              <button type="submit" class="btn btn-refuse">
+                Refuser
+              </button>
+            </form>
+
+            <form 
+              action="/admin/adminRecruteurs/descriptifRecr/<%= recruteur.id %>/valider"
+              method="post"
+              style="display:inline"
+            >
+              <button type="submit" class="btn btn-accept">
+                Accepter
+              </button>
+            </form>
           <button
             class="btn btn-cancel"
             onclick="window.location.href = '/admin/adminRecruteurs';"

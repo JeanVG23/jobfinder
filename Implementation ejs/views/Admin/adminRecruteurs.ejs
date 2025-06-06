@@ -6,6 +6,11 @@
     <link rel="stylesheet" href="/stylesheets/layout.css" />
     <link rel="stylesheet" href="/stylesheets/style.css" />
     <script src="/javascripts/filterSort.js" defer></script>
+    <style>
+      .item.en_attente   { background-color: #fffbe6; }  /* jaune clair */
+      .item.validé       { background-color: #e6ffed; }  /* vert très clair */
+      .item.refusé       { background-color: #ffe6e6; }  /* rouge très clair */
+    </style>
   </head>
 
   <body>
@@ -14,7 +19,7 @@
     <main>
       <div class="page-header"><h2>Gestion des recruteurs</h2></div>
 
-      <!-- Barre recherche + tri -->
+      <!-- Barre recherche + tri + filtres par statut -->
       <div class="search-sort-bar">
         <label for="searchUser">Rechercher :</label>
         <input
@@ -26,38 +31,101 @@
         <div class="sort-section">
           <label for="sortUsers">Trié par :</label>
           <select id="sortUsers">
-            <option value="nomAsc">Nom (A‑Z)</option>
-            <option value="nomDesc">Nom (Z‑A)</option>
-            <option value="orgaAsc">Organisation (A‑Z)</option>
-            <option value="orgaDesc">Organisation (Z‑A)</option>
+            <option value="nomAsc">Nom (A-Z)</option>
+            <option value="nomDesc">Nom (Z-A)</option>
+            <option value="orgaAsc">Organisation (A-Z)</option>
+            <option value="orgaDesc">Organisation (Z-A)</option>
           </select>
+        </div>
+
+        <div class="status-section">
+          <label>Statut :</label>
+          <label class="radio-inline">
+            <input type="radio" name="filterStatus" value="all">
+            Tous
+          </label>
+          <label class="radio-inline">
+            <input type="radio" name="filterStatus" value="en_attente" checked>
+            En attente
+          </label>
+          <label class="radio-inline">
+            <input type="radio" name="filterStatus" value="validé">
+            Validés
+          </label>
+          <label class="radio-inline">
+            <input type="radio" name="filterStatus" value="refusé">
+            Refusés
+          </label>
         </div>
       </div>
 
       <!-- Liste des recruteurs -->
       <div class="items-container">
         <% recruteurs.forEach(r => { %>
-        <div
-          class="item"
-          data-nom="<%= r.nom.toLowerCase() %>"
-          data-mail="<%= r.mail.toLowerCase() %>"
-          data-orga="<%= r.organisation.toLowerCase() %>"
-        >
-          <div class="item-details">
-            <span><strong>Nom :</strong> <%= r.nom %></span>
-            <span><strong>Email :</strong> <%= r.mail %></span>
-            <span><strong>Entreprise :</strong> <%= r.organisation %></span>
-          </div>
+          <div
+            class="item <%= r.status %>"
+            data-nom="<%= r.nom.toLowerCase() %>"
+            data-mail="<%= r.mail.toLowerCase() %>"
+            data-orga="<%= r.organisation_nom.toLowerCase() %>"
+            data-status="<%= r.status %>"
+          >
+            <div class="item-details">
+              <span><strong>Nom :</strong> <%= r.nom %></span>
+              <span><strong>Email :</strong> <%= r.mail %></span>
+              <span><strong>Entreprise :</strong> <%= r.organisation_nom %></span>
+              <span><strong>Statut :</strong> <%= r.status %></span>
+            </div>
+            <div class="item-actions">
 
-          <div class="item-actions">
-            <button
-              class="btn-details"
-              onclick="location.href='/admin/adminRecruteurs/descriptifRecr/<%= r.id %>'"
-            >
-              Détails
-            </button>
+              <% if (r.status === 'en_attente') { %>
+                <form
+                  action="/admin/adminRecruteurs/<%= r.id %>/validerRecruteur"
+                  method="post"
+                  style="display:inline"
+                >
+                  <button class="btn btn-accept" type="submit">
+                    Validée
+                  </button>
+                </form>
+                <form
+                  action="/admin/adminRecruteurs/<%= r.id %>/refuserRecruteur"
+                  method="post"
+                  style="display:inline"
+                >
+                  <button class="btn btn-refuse" type="submit">
+                    Refusée
+                  </button>
+                </form>
+              <% } else if (r.status === 'refusé') { %>
+                <form
+                  action="/admin/adminRecruteurs/<%= r.id %>/validerRecruteur"
+                  method="post"
+                  style="display:inline"
+                >
+                <button class="btn btn-accept" type="submit">
+                  Validée
+                </button>
+                </form>
+              <% } else if (r.status === 'validé') { %>
+                <form
+                  action="/admin/adminRecruteurs/<%= r.id %>/refuserRecruteur"
+                  method="post"
+                  style="display:inline"
+                >
+                <button class="btn btn-refuse" type="submit">
+                  Refusée
+                </button>
+                </form>
+              <% } %>
+
+              <button
+                class="btn btn-details"
+                onclick="location.href='/admin/adminRecruteurs/descriptifRecr/<%= r.id %>'"
+              >
+                Détails
+              </button>
+            </div>
           </div>
-        </div>
         <% }) %>
       </div>
     </main>

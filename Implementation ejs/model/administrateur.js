@@ -10,16 +10,11 @@ module.exports = {
       }
     );
   },
+
   insert: function (id, callback) {
-    db.query(
-      "INSERT INTO Administrateur (id) VALUES (?)",
-      [id],
-      function (err, result) {
-        if (err) throw err;
-        callback(result);
-      }
-    );
+    db.query("INSERT INTO Administrateur (id) VALUES (?)", [id], callback);
   },
+  
   supprimerAdministrateur: function (id, cb) {
     db.query("DELETE FROM Administrateur WHERE id = ?", [id], cb);
   },

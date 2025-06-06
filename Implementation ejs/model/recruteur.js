@@ -1,59 +1,89 @@
 var db = require("./connexion.js");
 
 module.exports = {
-  readall: function (callback) {
-    db.query(
-      `
-            SELECT r.id as id,
-            org.nom as organisation,
-            u.nom as nom,
-            u.mail as mail
-            FROM Recruteur r
-            JOIN Organisation org on r.organisation = org.siren
-            JOIN Utilisateur u ON r.id = u.id`, 
-            function (err, result) {
-            if (err) throw err;
-            callback(result);
-        });
-    },
+  readall: function(callback) {
+    const sql = `
+      SELECT r.id       AS id,
+             r.organisation AS organisation_siren,
+             o.nom       AS organisation_nom,
+             u.nom       AS nom,
+             u.mail      AS mail,
+             r.status    AS status
+        FROM Recruteur r
+   LEFT JOIN Organisation o ON r.organisation = o.siren
+   LEFT JOIN Utilisateur  u ON r.id           = u.id
+   ORDER BY r.status DESC, u.nom ASC
+    `;
+    db.query(sql, (err, result) => {
+      if (err) return callback(err);
+      callback(null, result);
+    });
+  },
 
-    readFromId: function (id, callback) {
-      const sql = `
-        SELECT r.id,
-              r.organisation,
-              u.nom,
-              u.mail
-          FROM Recruteur r
-          JOIN Utilisateur u
-            ON r.id = u.id
-        WHERE r.id = ?
-      `;
-      db.query(sql, [id], (err, result) => {
-        if (err) return callback(err);
-        const recruteur = result.length ? result[0] : null;
-        callback(null, recruteur);
-      });
-    },
+  readFromId: function(id, callback) {
+    const sql = `
+      SELECT r.id              AS id,
+             r.organisation    AS organisation_siren,
+             o.nom             AS organisation_nom,
+             u.nom             AS nom,
+             u.mail            AS mail,
+             u.telephone       AS telephone,
+             r.status          AS status
+        FROM Recruteur r
+   LEFT JOIN Organisation o ON r.organisation = o.siren
+   LEFT JOIN Utilisateur  u ON r.id           = u.id
+       WHERE r.id = ?
+    `;
+    db.query(sql, [id], (err, rows) => {
+      if (err) return callback(err);
+      const recruteur = rows.length ? rows[0] : null;
+      callback(null, recruteur);
+    });
+  },
 
     
-    rejoindre: function (userId, siren, cb) {
-    /* 1) créer l’association (ignore si déjà présente) */
+  rejoindre: function(userId, siren, cb) {
+    // On insère dans Recruteur + on passe utilisateur.statut = 2
     db.query(
       "INSERT IGNORE INTO Recruteur (id, organisation) VALUES (?, ?)",
       [userId, siren],
-      (err) => {
+      err => {
         if (err) return cb(err);
-
-        /* 2) passer l’utilisateur au statut 2 = recruteur */
         db.query(
           "UPDATE Utilisateur SET statut = 2 WHERE id = ?",
           [userId],
-          (err2) => cb(err2)
+          cb
         );
       }
     );
   },
-    supprimerRecruteur: function (id, cb) {
+
+  supprimerRecruteur: function (id, cb) {
     db.query("DELETE FROM Recruteur WHERE id = ?", [id], cb);
+  },
+
+  updateOrganisation: function(id, newSiren, cb) {
+    const sql = `
+      UPDATE Recruteur
+         SET organisation = ?
+       WHERE id = ?
+    `;
+    db.query(sql, [newSiren, id], cb);
+  },
+
+  validerRecruteur: function(id, cb) {
+    db.query(
+      "UPDATE Recruteur SET status = 'validé' WHERE id = ?",
+      [id],
+      cb
+    );
+  },
+
+  refuserRecruteur: function(id, cb) {
+    db.query(
+      "UPDATE Recruteur SET status = 'refusé' WHERE id = ?",
+      [id],
+      cb
+    );
   },
 }

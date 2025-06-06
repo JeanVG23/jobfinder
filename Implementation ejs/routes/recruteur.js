@@ -288,7 +288,7 @@ router.get('/detailCandidat/:numero/:utilisateurId', (req, res, next) => {
   const utilisateurId = req.params.utilisateurId;
 
   // 1) Charger les infos du candidat
-  utilisateurModel.readfromidcberr(utilisateurId, (err, candidat) => {
+  utilisateurModel.readFromId(utilisateurId, (err, candidat) => {
     if (err) return next(err);
     if (!candidat) return res.status(404).send('Candidat non trouvé');
 

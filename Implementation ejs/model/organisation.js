@@ -11,22 +11,12 @@ module.exports = {
             o.verification as verification
             FROM Organisation o`,
       function (err, result) {
-        if (err) throw err;
-        callback(result);
-      }
-    );
-  },
-
-  readallSafe: function (callback) {
-    db.query(
-      `SELECT siren, nom, siege_social, type, verification
-     FROM Organisation`,
-      (err, result) => {
         if (err) return callback(err);
         callback(null, result);
       }
     );
   },
+
   readFromSiren: function (siren, callback) {
     db.query(
       `
