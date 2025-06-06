@@ -219,18 +219,18 @@ module.exports = {
 
   verificationCandidature: function (userID, callback) {
     db.query(
-      `
-            SELECT offre FROM Candidature WHERE utilisateur = ?`,
+      `SELECT offre FROM Candidature WHERE utilisateur = ?`,
       [userID],
       function (err, result) {
         if (err) {
           console.log("Échec de la vérification de la candidature :", err);
           return callback(err, null);
         }
-        callback(result);
+        callback(null, result);
       }
     );
   },
+
 
   deleteUser: function (id, callback) {
     db.query(

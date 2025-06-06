@@ -6,6 +6,9 @@ const recruteurModel = require("../model/recruteur.js");
 const administrateurModel = require("../model/administrateur.js");
 
 router.get("/adminAccueil", function (req, res, next) {
+    if (!req.session.userID) {
+      return res.redirect("/connexion");
+    }
   administrateurModel.readall((errAdmins, adminRows) => {
     if (errAdmins) return next(errAdmins);
 
@@ -47,6 +50,9 @@ router.post("/adminAccueil/supprimerUtilisateur/:id", (req, res, next) => {
 });
 
 router.get("/adminAccueil/modifUtilisateur/:id", function (req, res, next) {
+  if (!req.session.userID) {
+      return res.redirect("/connexion");
+  }
   const id = req.params.id;
   console.log("ID de l'utilisateur à modifier :", id);
   result = utilisateurModel.readfromid(id, function (result) {
@@ -59,6 +65,9 @@ router.get("/adminAccueil/modifUtilisateur/:id", function (req, res, next) {
 });
 
 router.get("/adminOrga", function (req, res, next) {
+  if (!req.session.userID) {
+      return res.redirect("/connexion");
+  }
   result = organisationModel.readall(function (result) {
     res.render("admin/adminOrga", {
       title: "Liste des organisations",
@@ -68,6 +77,9 @@ router.get("/adminOrga", function (req, res, next) {
 });
 
 router.get("/adminOrga/descriptifOrga/:siren", function (req, res, next) {
+  if (!req.session.userID) {
+      return res.redirect("/connexion");
+  }
   const siren = req.params.siren;
   result = organisationModel.readFromSiren(siren, function (result) {
     res.render("admin/descriptifOrga", {
@@ -78,6 +90,9 @@ router.get("/adminOrga/descriptifOrga/:siren", function (req, res, next) {
 });
 
 router.get("/adminRecruteurs", function (req, res, next) {
+  if (!req.session.userID) {
+      return res.redirect("/connexion");
+  }
   result = recruteurModel.readall(function (result) {
     res.render("admin/adminRecruteurs", {
       title: "Liste des recruteurs",
@@ -86,8 +101,10 @@ router.get("/adminRecruteurs", function (req, res, next) {
   });
 });
 
-// Avant (attendait (err, result))
 router.get("/adminRecruteurs/descriptifRecr/:id", function (req, res, next) {
+  if (!req.session.userID) {
+      return res.redirect("/connexion");
+  }
   const id = req.params.id;
   result = recruteurModel.readFromId(id, function (err, result) {
     res.render("admin/descriptifRecr", {

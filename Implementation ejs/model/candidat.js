@@ -53,18 +53,23 @@ module.exports = {
         });
       },
 
-insererCandidature: function (data, cb) {
-  const { utilisateurId, offreNumero, date } = data;
-    db.query(
-      'INSERT INTO Candidature (utilisateur, offre, date) VALUES (?, ?, ?)',
-      [utilisateurId, offreNumero, date],
-      (err, res) => {
-        if (err && err.code === 'ER_DUP_ENTRY')
-          return cb(new Error('Vous avez déjà candidaté à cette offre.'));
-        cb(err, res?.insertId);   // insertId pour lier les fichiers ensuite
-      }
-    );
-  },
+    insererCandidature: function (data, cb) {
+      // on récupère exactement ce que vous envoyez dans le routeur :
+      const { utilisateur, offre, date } = data;
+
+      db.query(
+        'INSERT INTO Candidature (utilisateur, offre, date) VALUES (?, ?, ?)',
+        [utilisateur, offre, date],
+        (err, result) => {
+          if (err && err.code === 'ER_DUP_ENTRY') {
+            return cb(new Error('Vous avez déjà candidaté à cette offre.'));
+          }
+          // result.insertId est l’ID auto-increment de la nouvelle ligne
+          cb(err, result.insertId);
+        }
+      );
+    },
+
   updateStatut : function (candidatureId, statut, cb) {
     db.query(
       'UPDATE Candidature SET statut = ? WHERE id = ?',

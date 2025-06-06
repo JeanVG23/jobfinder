@@ -26,20 +26,22 @@
 
         <div class="info-line">
           <strong>Responsable :</strong>
-          <span id="responsable"> <%= offer.responsable %> </span>
+          <span id="responsable"><%= offer.responsable %></span>
         </div>
 
         <div class="info-line">
           <strong>Type de métier :</strong>
-          <span id="type-metier"> <%= offer.type_metier %></span>
+          <span id="type-metier"><%= offer.type_metier %></span>
         </div>
 
         <div class="info-line">
-          <strong>Lieu :</strong> <span id="lieu"><%= offer.lieu %></span>
+          <strong>Lieu :</strong>
+          <span id="lieu"><%= offer.lieu %></span>
         </div>
 
         <div class="info-line">
-          <strong>Rythme :</strong> <span id="rythme"><%= offer.rythme %></span>
+          <strong>Rythme :</strong>
+          <span id="rythme"><%= offer.rythme %></span>
         </div>
 
         <div class="info-line">
@@ -49,13 +51,25 @@
 
         <div class="info-line">
           <strong>Description du poste :</strong>
-          <span id="description"> <%= offer.description %></span>
+          <span id="description"><%= offer.description %></span>
         </div>
 
         <div class="action-buttons">
-          <a class="btn btn-accept" href="/utilisateur/userAccueil/formCandidature/<%= offer.numero_offre %>">
-            Candidater</a>
-          <button class="btn btn-cancel" onclick="window.location.href = '..';">
+          <% if (alreadyCandidate) { %>
+            <button class="btn btn-disabled" disabled>
+              Déjà candidat
+            </button>
+          <% } else { %>
+            <!-- Sinon, on propose le lien vers le formulaire de candidature -->
+            <a
+              class="btn btn-accept"
+              href="/utilisateur/userAccueil/formCandidature/<%= offer.numero_offre %>"
+            >
+              Candidater
+            </a>
+          <% } %>
+
+          <button class="btn btn-cancel" onclick="history.back()">
             Annuler
           </button>
         </div>

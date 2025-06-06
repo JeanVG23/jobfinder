@@ -6,13 +6,16 @@ const candidatModel   = require('../model/candidat.js');
 const fichierModel    = require('../model/fichier.js');
 const utilisateurModel = require('../model/utilisateur.js');
 
-/* GET users listing. */
+
 router.get('/', function (req, res, next) {
   res.send('respond with a resource');
 });
 
 router.get('/recrAccueil', (req, res, next) => {
   const recruteurId = req.session.userID;
+  if (!recruteurId) {
+    return res.render("connexion");
+  }
   offreModel.readItems(recruteurId, (err, offres) => {
     if (err) return next(err);
     res.render('recruteur/recrAccueil', {
@@ -23,6 +26,10 @@ router.get('/recrAccueil', (req, res, next) => {
 });
 
 router.get('/ajoutFdP', function (req, res, next) {
+  if (!req.session.userID) {
+    return res.redirect("/connexion");
+  }
+
   res.render('recruteur/ajoutFdP', { title: 'Ajouter une fiche de poste' });
 });
 
@@ -42,6 +49,9 @@ router.post('/ajoutFdP', (req, res, next) => {
 });
 
 router.get('/detailOffreExistant/:numero', (req, res, next) => {
+    if (!req.session.userID) {
+      return res.redirect("/connexion");
+    }
     const numero = req.params.numero;
   
     // 1) Lire l'offre (avec ses données de fiche)
@@ -101,7 +111,7 @@ router.post('/modifierOffre/:numero', (req, res, next) => {
   });
 });
 
-  router.post('/supprimerOffre/:numero', (req, res, next) => {
+router.post('/supprimerOffre/:numero', (req, res, next) => {
   const numeroOffre = parseInt(req.params.numero, 10);
   if (isNaN(numeroOffre)) {
     return res.status(400).send('Numéro d’offre invalide.');
@@ -149,6 +159,9 @@ router.post('/modifierOffre/:numero', (req, res, next) => {
 
 
 router.get('/detailFdP/:intitule', (req, res, next) => {
+    if (!req.session.userID) {
+      return res.redirect("/connexion");
+    }
     const intitul = req.params.intitule;
     fichePosteModel.readByIntitule(intitul, (err, fiche) => {
       if (err) return next(err);
@@ -241,8 +254,11 @@ router.post('/supprimerFdP/:id', (req, res, next) => {
   });
 });
 
-// GET liste des candidats pour une offre
 router.get('/visuCandidats/:numero', (req, res, next) => {
+  if (!req.session.userID) {
+    return res.redirect("/connexion");
+  }
+
   const numero = req.params.numero;
 
   // 1) Charger les détails de l'offre (avec fiche de poste jointe)
@@ -264,8 +280,10 @@ router.get('/visuCandidats/:numero', (req, res, next) => {
   });
 });
 
-// GET /recruteur/detailCandidat/:numero/:utilisateurId
 router.get('/detailCandidat/:numero/:utilisateurId', (req, res, next) => {
+  if (!req.session.userID) {
+    return res.redirect("/connexion");
+  }
   const numero = req.params.numero;
   const utilisateurId = req.params.utilisateurId;
 
@@ -298,6 +316,9 @@ router.get('/detailCandidat/:numero/:utilisateurId', (req, res, next) => {
 
 /* Recherches */
 router.get('/gestionFdP', (req, res, next) => {
+    if (!req.session.user) {
+      return res.redirect("/connexion");
+    }
     fichePosteModel.readAll((err, fiches) => {
       if (err) return next(err);
       res.render('recruteur/gestionFdP', {
@@ -309,6 +330,10 @@ router.get('/gestionFdP', (req, res, next) => {
 
 
 router.get('/ajoutOffre', (req, res, next) => {
+  if (!req.session.user) {
+    return res.redirect("/connexion");
+  }
+
   fichePosteModel.readAll((err, fiches) => {
     if (err) return next(err);
     res.render('recruteur/ajoutOffre', {

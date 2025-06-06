@@ -19,13 +19,13 @@ router.get("/", function (req, res, next) {
 });
 
 router.get("/userAccueil", function (req, res, next) {
-  if (!req.session.user) {
+  if (!req.session.userID) {
     res.redirect("/connexion");
   }
   result = utilisateurModel.readoffer(function (result) {
     offres = utilisateurModel.verificationCandidature(
       req.session.userID,
-      function (offres) {
+      function (err, offres) {
         res.render("utilisateur/userAccueil", {
           title: "Liste des offres",
           offers: result,
@@ -38,7 +38,7 @@ router.get("/userAccueil", function (req, res, next) {
 });
 
 router.post("/userAccueil", function (req, res, next) {
-  if (!req.session.user) {
+  if (!req.session.userID) {
     return res.redirect("/connexion");
   }
   const userID = req.session.userID;
@@ -58,19 +58,49 @@ router.post("/userAccueil", function (req, res, next) {
 });
 
 router.get("/userAccueil/descriptifOffre/:numero", function (req, res, next) {
-  const numero = req.params.numero;
-  result = utilisateurModel.readofferfromnumero(numero, function (result) {
-    res.render("utilisateur/descriptifOffre", {
-      title: "Descriptif de l'offre",
-      offer: result,
-      isRecruteur: req.session.isRecruteur,
+  if (!req.session.userID) {
+    return res.redirect("/connexion");
+  }
+
+  const numero = Number(req.params.numero);
+  const userId = req.session.userID;
+
+  // 1) Récupérer la liste des candidatures de cet utilisateur
+  utilisateurModel.verificationCandidature(userId, (err, candidatures) => {
+    if (err) return next(err);
+
+    const offresDejaPostulees = new Set(
+      candidatures.map((c) => Number(c.offre))
+    );
+
+    // 2) Charger les détails de l’offre demandée
+    utilisateurModel.readofferfromnumero(numero, (offer) => {
+      if (!offer) {
+        return res.status(404).render("error", {
+          message: "Offre introuvable",
+          error: {},
+        });
+      }
+
+      // 3) Vérifier si l’utilisateur a déjà candidaté à cette offre
+      const alreadyCandidate = offresDejaPostulees.has(offer.numero_offre);
+
+      res.render("utilisateur/descriptifOffre", {
+        title: "Descriptif de l'offre",
+        offer,
+        isRecruteur: req.session.isRecruteur,
+        alreadyCandidate,    // true si déjà postulé
+      });
     });
   });
 });
 
+
 router.get("/gestionCandidature", (req, res, next) => {
-  /* Dans votre appli vous avez sûrement req.session.userId */
   const userId = req.session.userID;
+  if (!userId) {
+    return res.redirect('/connexion');
+  }
   candidatureModel.readByUser(userId, (err, liste) => {
     if (err) return next(err);
     res.render("utilisateur/gestionCandidature", {
@@ -101,8 +131,10 @@ router.post('/gestionCandidature/:id/delete', (req, res, next) => {
   });
 });
 
-/* GET /utilisateur/devenirRecr  → affiche la liste déroulante */
 router.get("/devenirRecr", (req, res, next) => {
+    if (!req.session.userID) {
+    return res.redirect("/connexion");
+  }
   organisationModel.readallSafe((err, orgs) => {
     if (err) return next(err);
 
@@ -117,7 +149,10 @@ router.get("/devenirRecr", (req, res, next) => {
 
 router.post('/rejoindreOrga', (req, res, next) => {
   const siren  = req.body.organisation_siren;
-  const userId = req.session.userID;          // supposé enregistré à la connexion
+  const userId = req.session.userID;
+  if (!userId) {
+    return res.redirect('/connexion');
+  }
 
   if (!siren || !userId) {
     return res.status(400).send('Données manquantes.');
@@ -134,7 +169,6 @@ router.post('/rejoindreOrga', (req, res, next) => {
 router.post("/creerOrga", (req, res, next) => {
   const { nom, siren, siege_social, type } = req.body;
 
-  /* Vérification basique des champs */
   if (!nom || !siren || !siege_social || !type) {
     return res.status(400).render("utilisateur/devenirRecr", {
       title: "Devenir Recruteur",
@@ -162,6 +196,10 @@ router.post("/creerOrga", (req, res, next) => {
 
 router.get("/userAccueil/formCandidature/:numero", (req, res, next) => {
   const num = req.params.numero;
+  if (!req.session.userID) {
+    return res.redirect("/connexion");
+  }
+
   utilisateurModel.readofferfromnumero(num, (offre) => {
     if (!offre) return next();
     res.render("utilisateur/formCandidature", {
@@ -177,6 +215,11 @@ router.get("/userAccueil/formCandidature/:numero", (req, res, next) => {
 
 router.get("/modifCandidature/:id", (req, res, next) => {
   const candId = req.params.id;
+
+  if (!req.session.userID) {
+    return res.redirect("/connexion");
+  }
+
 
   // 1) on récupère d’abord la candidature
   candidatureModel.readById(candId, (err, cand) => {
@@ -215,33 +258,37 @@ router.get("/modifCandidature/:id", (req, res, next) => {
 });
 
 router.post("/candidater", upload.array("pieces", 10), (req, res, next) => {
-  const { mode, offre, candId } = req.body; // mode = create | update
+  const { mode, offre, candId } = req.body;
   const files = req.files || [];
-
   const userid = req.session.userID;
   if (!userid) {
     return res.status(401).send("Utilisateur non connecté.");
   }
 
-  /* ---------- vérifications communes ---------------------------- */
-  if (mode === "create" && (!offre || files.length === 0))
+  if (mode === "create" && (!offre || files.length === 0)) {
     return res.status(400).send("Champs manquants (offre ou fichiers).");
-  if (mode === "update" && !candId && files.length === 0)
+  }
+  if (mode === "update" && !candId && files.length === 0) {
     return res.status(400).send("Rien à mettre à jour.");
+  }
 
-  /* ---------- 1) CREATE : on insère la candidature -------------- */
   function ensureCandidature(cb) {
-    if (mode === "update") return cb(null, Number(candId)); // déjà créée
+    if (mode === "update") {
+      return cb(null, Number(candId));
+    }
+    // Ici, on envoie bien { utilisateur, offre, date }
     candidatureModel.insererCandidature(
-      { utilisateur: userid, offre, date: new Date() },
-      (err, id) => cb(err, id)
+      { utilisateur: userid, offre: Number(offre), date: new Date() },
+      (err, insertId) => {
+        if (err) return cb(err);
+        cb(null, insertId);
+      }
     );
   }
 
   ensureCandidature((err, idCand) => {
     if (err) return next(err);
 
-    /* ---------- 2) dossier sur le disque ------------------------ */
     const destDir = path.join(
       __dirname,
       "..",
@@ -251,15 +298,16 @@ router.post("/candidater", upload.array("pieces", 10), (req, res, next) => {
     );
     fs.mkdirSync(destDir, { recursive: true });
 
-    /* ---------- 3) déplacer + insérer chaque nouveau fichier ---- */
     const ops = files.map((f) => {
       const newPath = path.join(destDir, f.filename);
-      return fs.promises.rename(f.path, newPath).then(() =>
-        fichierModel.insererFichier({
-          candidature: idCand,
-          nom_fichier: f.filename,
-        })
-      );
+      return fs.promises
+        .rename(f.path, newPath)
+        .then(() =>
+          fichierModel.insererFichier({
+            candidature: idCand,
+            nom_fichier: f.filename,
+          })
+        );
     });
 
     Promise.all(ops)
@@ -267,5 +315,6 @@ router.post("/candidater", upload.array("pieces", 10), (req, res, next) => {
       .catch(next);
   });
 });
+
 
 module.exports = router;
