@@ -318,7 +318,7 @@ router.get('/detailCandidat/:numero/:utilisateurId', (req, res, next) => {
 
 /* Recherches */
 router.get('/gestionFdP', (req, res, next) => {
-    if (!req.session.user) {
+    if (!req.session.userID) {
       return res.redirect("/connexion");
     }
     fichePosteModel.readAll((err, fiches) => {
@@ -332,7 +332,7 @@ router.get('/gestionFdP', (req, res, next) => {
 
 
 router.get('/ajoutOffre', (req, res, next) => {
-  if (!req.session.user) {
+  if (!req.session.userID) {
     return res.redirect("/connexion");
   }
 
