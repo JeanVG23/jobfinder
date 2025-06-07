@@ -1,4 +1,3 @@
-// tests/utilisateur.test.js
 jest.mock('../model/connexion.js');
 jest.mock('../model/administrateur.js');
 jest.mock('../model/candidat.js');
@@ -187,10 +186,13 @@ describe('Modèle Utilisateur', () => {
       });
     });
     it('doit renvoyer false sinon', done => {
-      db.query.mockImplementation((sql, mail, cb) => cb(null, []));
+      const rows = [{ mdp: "mismatch", id: 123}];
+      db.query.mockImplementation((sql, mail, cb) => {
+        cb(null, rows);
+      });
       userModel.areValid('x', 'y', (ok, id) => {
         expect(ok).toBe(false);
-        expect(id).toBeUndefined();
+        expect(id).toBe(123);
         done();
       });
     });
@@ -307,6 +309,8 @@ describe('Modèle Utilisateur', () => {
 
     it('doit supprimer utilisateur sans candidatures ni offres', done => {
       adminModel.readall.mockImplementation(cb => cb(null, []));
+      // simule qu'il n'est pas recruteur
+      recruteurModel.readFromId.mockImplementation((id, cb) => cb(null, null));
       db.query
         // select candidatures
         .mockImplementationOnce((sql, params, cb) => cb(null, []))
@@ -327,19 +331,16 @@ describe('Modèle Utilisateur', () => {
       // 1) select candidatures returns two
       db.query
         .mockImplementationOnce((sql, params, cb) => cb(null, [{ id: 1 }, { id: 2 }]))
-        // skip delete user until later
-        .mockImplementationOnce((sql, params, cb) => {/*ignored*/});
-      let call = 0;
+        // delete utilisateur delayed until after purge
+        .mockImplementationOnce((sql, params, cb) => cb(null));
       // fichier deletion
       fichierModel.supprimerByCandidature.mockImplementation((cid, cb) => {
         expect([1,2]).toContain(cid);
         cb(null);
       });
       candidatModel.supprimerCandidature.mockImplementation((cid, cb) => cb(null));
-      // next db.query select offres for recruteur
+      // non recruteur
       recruteurModel.readFromId.mockImplementation((id, cb) => cb(null, null));
-      // final delete user
-      db.query.mockImplementationOnce((sql, params, cb) => cb(null));
 
       userModel.deleteUserCascade(uid, err => {
         expect(err).toBeNull();

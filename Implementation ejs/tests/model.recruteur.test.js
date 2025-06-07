@@ -26,13 +26,14 @@ describe('Modèle Recruteur', () => {
         done();
       });
     });
-
-    it('doit lever une erreur si db.query échoue', () => {
-      const fakeError = new Error('erreur connexion');
+    it("doit propager l'erreur si db.query échoue", done => {
+      const fakeError = new Error('query failed');
       db.query.mockImplementation((sql, cb) => cb(fakeError));
-      expect(() => {
-        recruteur.readall(() => {});
-      }).toThrow('erreur connexion');
+      recruteur.readall((err, rows) => {
+        expect(err).toBe(fakeError);
+        expect(rows).toBeUndefined();
+        done();
+      });
     });
   });
 
@@ -63,12 +64,14 @@ describe('Modèle Recruteur', () => {
       });
     });
 
-    it('doit lever une erreur si db.query échoue', () => {
-      const fakeError = new Error('query fail');
+    it('doit propager l’erreur si db.query échoue', done => {
+      const fakeError = new Error('query failed');
       db.query.mockImplementation((sql, params, cb) => cb(fakeError));
-      expect(() => {
-        recruteur.readFromId(7, () => {});
-      }).toThrow('query fail');
+      recruteur.readFromId(99, (err, rec) => {
+        expect(err).toBe(fakeError);
+        expect(rec).toBeUndefined();
+        done();
+      });
     });
   });
 

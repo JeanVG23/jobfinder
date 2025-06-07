@@ -1,6 +1,5 @@
 var db = require('./connexion.js');
 
-
 module.exports = {
     readByOffre: function(numeroOffre, callback) {
         const sql = `
@@ -53,68 +52,79 @@ module.exports = {
         });
       },
 
-    insererCandidature: function (data, cb) {
-      // on récupère exactement ce que vous envoyez dans le routeur :
-      const { utilisateur, offre, date } = data;
+      insererCandidature: function (data, cb) {
+        const { utilisateur, offre, date } = data;
 
-      db.query(
-        'INSERT INTO Candidature (utilisateur, offre, date) VALUES (?, ?, ?)',
-        [utilisateur, offre, date],
-        (err, result) => {
-          if (err && err.code === 'ER_DUP_ENTRY') {
-            return cb(new Error('Vous avez déjà candidaté à cette offre.'));
+        db.query(
+          'INSERT INTO Candidature (utilisateur, offre, date) VALUES (?, ?, ?)',
+          [utilisateur, offre, date],
+          (err, result) => {
+            if (err) {
+              if (err.code === 'ER_DUP_ENTRY') {
+                return cb(new Error('Vous avez déjà candidaté à cette offre.'));
+              }
+              return cb(err);
+            }
+            // result.insertId est l’ID auto-increment de la nouvelle ligne
+            cb(null, result.insertId);
           }
-          // result.insertId est l’ID auto-increment de la nouvelle ligne
-          cb(err, result.insertId);
+        );
+      },
+
+    updateStatut : function (candidatureId, statut, cb) {
+      db.query(
+        'UPDATE Candidature SET statut = ? WHERE id = ?',
+        [statut, candidatureId],
+        (err, res) => {
+          if (err) return cb(err);
+          cb(null, res.affectedRows);
         }
       );
     },
 
-  updateStatut : function (candidatureId, statut, cb) {
-    db.query(
-      'UPDATE Candidature SET statut = ? WHERE id = ?',
-      [statut, candidatureId],
-      (err, res) => {
+    readById: function (id, cb) {
+      const sql = `
+        SELECT c.id, c.date,
+               o.numero           AS numero_offre,
+               fp.intitule        AS intitule_poste
+          FROM Candidature c
+          JOIN Offre       o  ON o.numero = c.offre
+          JOIN Fiche_poste fp ON fp.id    = o.fiche_poste
+         WHERE c.id = ?`;
+      db.query(sql, [id], (err, rows) => {
         if (err) return cb(err);
-        cb(null, res.affectedRows);
-      }
-    );
-  },
+        cb(null, rows[0] || null);
+      });
+    },
 
-  readById: function (id, cb) {
-  const sql = `
-    SELECT c.id, c.date,
-           o.numero           AS numero_offre,
-           fp.intitule        AS intitule_poste
-      FROM Candidature c
-      JOIN Offre       o  ON o.numero = c.offre
-      JOIN Fiche_poste fp ON fp.id    = o.fiche_poste
-     WHERE c.id = ?`;
-  db.query(sql, [id], (err, rows) => cb(err, rows[0] || null));
-},
+    readFiles: function(candId, cb) {
+      db.query('SELECT id, nom_fichier FROM Fichier WHERE candidature = ?', [candId], (err, files) => {
+        if (err) return cb(err);
+        cb(null, files);
+      });
+    },
 
-readFiles: function(candId, cb) {
-  db.query('SELECT id, nom_fichier FROM Fichier WHERE candidature = ?', [candId], cb);
-},
+    insererFichier: function ({ candidature, nom_fichier }, cb) {
+      db.query('INSERT INTO Fichier (candidature, nom_fichier) VALUES (?,?)',
+               [candidature, nom_fichier], (err, res) => {
+        if (err) return cb(err);
+        cb(null, res);
+      });
+    },
 
-insererFichier: function ({ candidature, nom_fichier }, cb) {
-  db.query('INSERT INTO Fichier (candidature, nom_fichier) VALUES (?,?)',
-           [candidature, nom_fichier], cb);
-},
+    supprimerCandidature: function(id, cb){
+      db.query('DELETE FROM Candidature WHERE id = ?', [id], 
+        (err, res) => {
+        if (err) return cb(err);
+        cb(null, res);
+      });
+    },
 
-supprimerCandidature: function(id, cb){
-  db.query('DELETE FROM Candidature WHERE id = ?', [id], 
-    (err, res) => {
-    if (err) return cb(err);
-    cb(null, res);
-  });
-},
-
-  getCandidaturesByOffre: function(offreNumero, cb) {
-    const sql = 'SELECT id FROM Candidature WHERE offre = ?';
-    db.query(sql, [offreNumero], (err, rows) => {
-      if (err) return cb(err);
-      cb(null, rows);
-    });
-  },
-} 
+      getCandidaturesByOffre: function(offreNumero, cb) {
+        const sql = 'SELECT id FROM Candidature WHERE offre = ?';
+        db.query(sql, [offreNumero], (err, rows) => {
+          if (err) return cb(err);
+          cb(null, rows);
+        });
+      },
+}

@@ -25,14 +25,14 @@ describe('Modèle Organisation', () => {
       });
     });
 
-    it('doit lever une erreur si db.query échoue', () => {
-      const fakeError = new Error('connexion fail');
-      db.query.mockImplementation((sql, cb) => {
-        cb(fakeError);
+    it("doit propager l'erreur si db.query échoue", done => {
+      const fakeError = new Error('query failed');
+      db.query.mockImplementation((sql, cb) => cb(fakeError));
+      orgModel.readall((err, rows) => {
+        expect(err).toBe(fakeError);
+        expect(rows).toBeUndefined();
+        done();
       });
-      expect(() => {
-        orgModel.readall(() => {});
-      }).toThrow('connexion fail');
     });
   });
 
