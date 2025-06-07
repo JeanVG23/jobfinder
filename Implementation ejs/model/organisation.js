@@ -85,4 +85,19 @@ module.exports = {
       }
     );
   },
+readAllTypes: function (callback) {
+  db.query("SELECT type FROM Type", (err, result) => {
+    if (err) return callback(err);
+    const types = result.map(r => r.type);
+    callback(null, types);
+  });
+},
+  updateOrganisationDetails: function({ siren, nom, siege_social, type }, callback) {
+  const sql = `
+    UPDATE Organisation
+       SET nom = ?, siege_social = ?, type = ?
+     WHERE siren = ?
+  `;
+  db.query(sql, [nom, siege_social, type, siren], callback);
+  },
 };

@@ -308,16 +308,6 @@ router.post("/adminAccueil/modifUtilisateur", function (req, res, next) {
   });
 });
 
-
-router.post("/adminAccueil/supprimerUtilisateur/:id",
-  function (req, res, next) {
-    const id = req.params.id;
-    utilisateurModel.deleteUser(id, function (result) {
-      res.redirect("/admin/adminAccueil");
-    });
-  }
-);
-
 router.post("/adminOrga/descriptifOrga/:siren/validerOrga",
   function (req, res, next) {
     const siren = req.params.siren;
@@ -352,9 +342,7 @@ router.post("/adminRecruteurs/descriptifRecr/:id/refuser", (req, res, next) => {
   });
 });
 
-// POST pour valider une organisation
-router.post(
-  "/adminOrga/descriptifOrga/:siren/validerOrga",
+router.post("/adminOrga/descriptifOrga/:siren/validerOrga",
   function (req, res, next) {
     const siren = req.params.siren;
     organisationModel.acceptOrga(siren, function (result) {
@@ -364,9 +352,7 @@ router.post(
   }
 );
 
-// POST pour refuser une organisation
-router.post(
-  "/adminOrga/descriptifOrga/:siren/refuserOrga",
+router.post("/adminOrga/descriptifOrga/:siren/refuserOrga",
   function (req, res, next) {
     const siren = req.params.siren;
     organisationModel.refusOrga(siren, function (result) {

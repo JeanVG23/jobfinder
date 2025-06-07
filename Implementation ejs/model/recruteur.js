@@ -25,6 +25,8 @@ module.exports = {
       SELECT r.id              AS id,
              r.organisation    AS organisation_siren,
              o.nom             AS organisation_nom,
+             o.siege_social    AS siege_social,
+             o.type            AS organisation_type,
              u.nom             AS nom,
              u.mail            AS mail,
              u.telephone       AS telephone,
@@ -43,7 +45,6 @@ module.exports = {
 
     
   rejoindre: function(userId, siren, cb) {
-    // On insère dans Recruteur + on passe utilisateur.statut = 2
     db.query(
       "INSERT IGNORE INTO Recruteur (id, organisation) VALUES (?, ?)",
       [userId, siren],

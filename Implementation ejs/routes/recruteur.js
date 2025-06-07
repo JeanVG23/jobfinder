@@ -5,6 +5,8 @@ const offreModel      = require('../model/offre.js');
 const candidatModel   = require('../model/candidat.js');
 const fichierModel    = require('../model/fichier.js');
 const utilisateurModel = require('../model/utilisateur.js');
+const organisationModel = require('../model/organisation.js');
+const recruteurModel = require('../model/recruteur.js');
 
 
 router.get('/', function (req, res, next) {
@@ -371,7 +373,7 @@ router.post('/ajoutOffre', (req, res, next) => {
   });
 });
 
-// routes/recruteur.js
+
 router.post('/deciderCandidature', (req, res, next) => {
   const { candidatureId, decision } = req.body;
   // decision doit valoir 'accepte' ou 'refuse'
@@ -385,9 +387,36 @@ router.post('/deciderCandidature', (req, res, next) => {
   });
 });
 
+router.get('/monOrganisation', (req, res, next) => {
+  const id = req.session.userID;
+  if (!id) return res.redirect('/connexion');
 
+  recruteurModel.readFromId(id, (err, rec) => {
+    if (err) return next(err);
+    if (!rec) return res.status(404).send("Recruteur introuvable.");
 
+    organisationModel.readAllTypes((errT, types) => {
+      if (errT) return next(errT);
 
+      res.render('recruteur/monOrganisation', {
+        title:     'Gérer mon organisation',
+        recruteur: rec,
+        types
+      });
+    });
+  });
+});
+
+router.post('/monOrganisation', (req, res, next) => {
+  const { siren, nom, siege_social, type } = req.body;
+  organisationModel.updateOrganisationDetails(
+    { siren, nom, siege_social, type },
+    err => {
+      if (err) return next(err);
+      res.redirect('/recruteur/recrAccueil');
+    }
+  );
+});
 
 
 module.exports = router;

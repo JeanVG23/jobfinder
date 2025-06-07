@@ -316,5 +316,63 @@ router.post("/candidater", upload.array("pieces", 10), (req, res, next) => {
   });
 });
 
+router.get('/monProfil', (req, res, next) => {
+  const userId = req.session.userID;
+  if (!userId) return res.redirect('/connexion');
+
+  // 1) infos de base
+  utilisateurModel.readFromId(userId, (err, user) => {
+    if (err) return next(err);
+    if (!user) return res.status(404).send("Utilisateur introuvable.");
+
+    // 2) voir si c’est un recruteur (pour récupérer l’orga)
+    recruteurModel.readFromId(userId, (err2, recr) => {
+      if (err2) return next(err2);
+
+      // on prépare deux variables pour la vue
+      const isRecruteur        = !!recr;
+      const organisation_siren = recr ? recr.organisation_siren : null;
+      const organisation_nom   = recr ? recr.organisation_nom   : null;
+
+      res.render('utilisateur/monProfil', {
+        title:               'Mon profil',
+        user,
+        isRecruteur,
+        organisation_siren,
+        organisation_nom,
+        recr,
+      });
+    });
+  });
+});
+
+
+router.post('/monProfil', (req, res, next) => {
+  const userId = req.session.userID;
+  if (!userId) return res.redirect('/connexion');
+
+  const { nom, mail, telephone, action } = req.body;
+  // action === 'quit' si on veut quitter l'organisation
+
+  // 1) mise à jour des infos de base
+  utilisateurModel.update(userId, nom, mail, telephone, errU => {
+    if (errU) return next(errU);
+
+    // 2) si on a cliqué sur "Quitter organisation", on supprime le recruteur
+    if (action === 'quit') {
+      return recruteurModel.refuserRecruteur(userId, errR => {
+        if (errR) return next(errR);
+        req.session.isRecruteur = false;
+        res.redirect('/utilisateur/monProfil');
+      });
+    }
+
+    // sinon on ne touche pas à l'organisation
+    res.redirect('/utilisateur/monProfil');
+  });
+});
+
+
+
 
 module.exports = router;

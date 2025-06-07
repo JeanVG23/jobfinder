@@ -14,7 +14,7 @@ module.exports = {
   },
   isRecruteur: function (id, callback) {
     db.query(
-      "SELECT r.id, u.mail FROM Recruteur r JOIN Utilisateur u ON r.id = u.id WHERE r.id = ?",
+      "SELECT r.id, u.mail FROM Recruteur r JOIN Utilisateur u ON r.id = u.id WHERE r.id = ? AND r.status = 'validé'",
       [id],
       function (err, result) {
         if (err) return (err, false);
