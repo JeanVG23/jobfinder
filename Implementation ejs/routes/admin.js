@@ -11,7 +11,6 @@ router.get("/adminAccueil", function (req, res, next) {
     return res.redirect("/connexion");
   }
 
-  // 1) Vérifier que le visiteur est bien un administrateur
   administrateurModel.readall((errAdmins, adminRows) => {
     if (errAdmins) return next(errAdmins);
 
@@ -20,7 +19,6 @@ router.get("/adminAccueil", function (req, res, next) {
       return res.redirect("/connexion");
     }
 
-    // 2) Charger tous les utilisateurs
     utilisateurModel.readall((usersRaw) => {
       const processed = [];
       let countDone = 0;
@@ -34,15 +32,11 @@ router.get("/adminAccueil", function (req, res, next) {
       }
 
       usersRaw.forEach(u => {
-        // 2.1) Tester isAdmin(u.id)
         authentificationModel.isAdmin(u.id, (errA, isAdmin) => {
           if (errA) return next(errA);
-
-          // 2.2) Charger la ligne correspondante dans Recruteur (donne r.status)
           recruteurModel.readFromId(u.id, (errRecr, recr) => {
             if (errRecr) return next(errRecr);
 
-            // 2.3) Déterminer le rôle
             let role = "Utilisateur";
             if (isAdmin) {
               role = "Administrateur";
@@ -50,7 +44,6 @@ router.get("/adminAccueil", function (req, res, next) {
               role = "Recruteur";
             }
 
-            // 2.4) Conserver l’objet enrichi
             processed.push({
               id:     u.id,
               nom:    u.nom,
@@ -61,12 +54,10 @@ router.get("/adminAccueil", function (req, res, next) {
 
             countDone++;
             if (countDone === usersRaw.length) {
-              // 3) Constituons la liste des adminIds pour masquer le bouton Supprimer
               const adminIds = processed
                 .filter(x => x.role === "Administrateur")
                 .map(x => x.id);
 
-              // 4) Renvoyer la vue avec le tableau “processed”
               res.render("admin/adminAccueil", {
                 title:        "Liste des utilisateurs",
                 utilisateurs: processed,
@@ -87,7 +78,6 @@ router.post("/adminAccueil/supprimerUtilisateur/:id", (req, res, next) => {
   }
   utilisateurModel.deleteUserCascade(idUser, (err) => {
     if (err) {
-      // Par exemple : tentative de supprimer un administrateur
       return next(err);
     }
     res.redirect("/admin/adminAccueil");

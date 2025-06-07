@@ -1,58 +1,104 @@
-// test/model.administrateur.test.js
 jest.mock('../model/connexion.js');
 const db = require('../model/connexion.js');
 const adminModel = require('../model/administrateur.js');
 
 describe('administrateur.readall', () => {
-    it('doit appeler db.query avec le bon SQL et renvoyer les résultats', done => {
-      const fakeRows = [{ id: 1 }, { id: 2 }];
-      // on simule un appel db.query(sql, cb) avec no error et nos fakeRows
-      db.query.mockImplementation((sql, cb) => cb(null, fakeRows));
-  
-      adminModel.readall(result => {
-        expect(db.query).toHaveBeenCalledWith(
-          "SELECT * FROM administrateur",
-          expect.any(Function)
-        );
-        expect(result).toEqual(fakeRows);
-        done();
-      });
+  const expectedSql =
+    "SELECT a.id, u.mail FROM Administrateur a JOIN Utilisateur u ON a.id = u.id;";
+
+  it('doit appeler db.query avec le SQL correct et renvoyer les résultats', done => {
+    const fakeRows = [{ id: 1, mail: 'a@x' }, { id: 2, mail: 'b@y' }];
+    db.query.mockImplementation((sql, cb) => {
+      expect(sql).toBe(expectedSql);
+      cb(null, fakeRows);
     });
-  
-    it('doit lever une erreur si db.query renvoie une erreur', () => {
-      const fakeError = new Error('boom');
-      db.query.mockImplementation((sql, cb) => cb(fakeError, null));
-  
-      expect(() => {
-        adminModel.readall(() => {});
-      }).toThrow('boom');
+
+    adminModel.readall((err, result) => {
+      expect(err).toBeNull();
+      expect(result).toEqual(fakeRows);
+      done();
     });
   });
 
-describe('administrateur.insert', () => {
-    it('doit appeler db.query avec le bon SQL et les bons paramètres, puis renvoyer le résultat', done => {
-      const fakeResult = { insertId: 42 };
-      db.query.mockImplementation((sql, params, cb) => {
-        // on vérifie le SQL et les params
-        expect(sql).toBe("INSERT INTO administrateur (id) VALUES (?)");
-        expect(params).toEqual([123]);
-        cb(null, fakeResult);
-      });
-  
-      adminModel.insert(123, result => {
-        expect(result).toBe(fakeResult);
-        done();
-      });
+  it('doit renvoyer l’erreur si db.query échoue', done => {
+    const fakeError = new Error('boom');
+    db.query.mockImplementation((sql, cb) => {
+      expect(sql).toBe(expectedSql);
+      cb(fakeError);
     });
-  
-    it('doit lever une erreur si db.query renvoie une erreur', () => {
-      const fakeError = new Error('insert failed');
-      db.query.mockImplementation((sql, params, cb) => cb(fakeError, null));
-  
-      expect(() => {
-        adminModel.insert(123, () => {});
-      }).toThrow('insert failed');
+
+    adminModel.readall((err, result) => {
+      expect(err).toBe(fakeError);
+      expect(result).toBeUndefined();
+      done();
     });
   });
-  
-  
+});
+
+describe('administrateur.insert', () => {
+  const expectedSql = "INSERT INTO Administrateur (id) VALUES (?)";
+
+  it('doit appeler db.query avec le bon SQL et les bons params, puis renvoyer le résultat', done => {
+    const fakeResult = { insertId: 42 };
+    db.query.mockImplementation((sql, params, cb) => {
+      expect(sql).toBe(expectedSql);
+      expect(params).toEqual([123]);
+      cb(null, fakeResult);
+    });
+
+    adminModel.insert(123, (err, result) => {
+      expect(err).toBeNull();
+      expect(result).toBe(fakeResult);
+      done();
+    });
+  });
+
+  it('doit renvoyer l’erreur si db.query échoue', done => {
+    const fakeError = new Error('insert failed');
+    db.query.mockImplementation((sql, params, cb) => {
+      expect(sql).toBe(expectedSql);
+      expect(params).toEqual([123]);
+      cb(fakeError);
+    });
+
+    adminModel.insert(123, (err, result) => {
+      expect(err).toBe(fakeError);
+      expect(result).toBeUndefined();
+      done();
+    });
+  });
+});
+
+describe('administrateur.supprimerAdministrateur', () => {
+  const expectedSql = "DELETE FROM Administrateur WHERE id = ?";
+
+  it('doit appeler db.query avec le bon SQL et les bons params, puis renvoyer le résultat', done => {
+    const fakeResult = { affectedRows: 1 };
+    db.query.mockImplementation((sql, params, cb) => {
+      expect(sql).toBe(expectedSql);
+      expect(params).toEqual([456]);
+      cb(null, fakeResult);
+    });
+
+    adminModel.supprimerAdministrateur(456, (err, result) => {
+      expect(err).toBeNull();
+      expect(result).toEqual(fakeResult);
+      done();
+    });
+  });
+
+  it('doit renvoyer l’erreur si db.query échoue', done => {
+    const fakeError = new Error('delete failed');
+    db.query.mockImplementation((sql, params, cb) => {
+      expect(sql).toBe(expectedSql);
+      expect(params).toEqual([456]);
+      cb(fakeError);
+    });
+
+    adminModel.supprimerAdministrateur(456, (err, result) => {
+      expect(err).toBe(fakeError);
+      expect(result).toBeUndefined();
+      done();
+    });
+  });
+});

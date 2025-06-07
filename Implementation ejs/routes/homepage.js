@@ -1,4 +1,3 @@
-// routes/homepage.js
 const express   = require('express');
 const router    = express.Router();
 const userModel = require('../model/utilisateur');

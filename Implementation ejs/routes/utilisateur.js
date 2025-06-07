@@ -20,13 +20,14 @@ router.get("/", function (req, res, next) {
 
 router.get("/userAccueil", function (req, res, next) {
   if (!req.session.userID) {
-    res.redirect("/connexion");
+    return res.redirect("/connexion");
   }
   result = utilisateurModel.readoffer(function (result) {
     offres = utilisateurModel.verificationCandidature(
       req.session.userID,
       function (err, offres) {
-        res.render("utilisateur/userAccueil", {
+        if (err) return next(err);
+        return res.render("utilisateur/userAccueil", {
           title: "Liste des offres",
           offers: result,
           offres_avec_candidature: offres,

@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">16.66% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>2/12</span>
+                <span class='fraction'>12/12</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/4</span>
+                <span class='fraction'>4/4</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">0% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>0/4</span>
+                <span class='fraction'>4/4</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">20% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>2/10</span>
+                <span class='fraction'>10/10</span>
             </div>
         
             
@@ -61,7 +61,7 @@
             </div>
         </template>
     </div>
-    <div class='status-line low'></div>
+    <div class='status-line high'></div>
     <pre><table class="coverage">
 <tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
 <a name='L2'></a><a href='#L2'>2</a>
@@ -89,28 +89,28 @@
 <a name='L24'></a><a href='#L24'>24</a>
 <a name='L25'></a><a href='#L25'>25</a>
 <a name='L26'></a><a href='#L26'>26</a>
-<a name='L27'></a><a href='#L27'>27</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">5x</span>
+<a name='L27'></a><a href='#L27'>27</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -118,25 +118,25 @@
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">var db = require("./connexion.js");
 &nbsp;
 module.exports = {
-  isAdmin: <span class="fstat-no" title="function not covered" >fu</span>nction (id, callback) {
-<span class="cstat-no" title="statement not covered" >    db.query(</span>
+  isAdmin: function (id, callback) {
+    db.query(
       "SELECT a.id, u.mail FROM Administrateur a JOIN Utilisateur u ON a.id = u.id WHERE a.id = ?",
       [id],
-<span class="fstat-no" title="function not covered" >      fu</span>nction (err, result) {
-<span class="cstat-no" title="statement not covered" >        if (err) <span class="cstat-no" title="statement not covered" >return callback(err, false);</span></span>
-        const isAdmin = <span class="cstat-no" title="statement not covered" >result.length &gt; 0;</span>
-<span class="cstat-no" title="statement not covered" >        callback(null, isAdmin);</span>
+      function (err, result) {
+        if (err) return callback(err, false);
+        const isAdmin = result.length &gt; 0;
+        callback(null, isAdmin);
       }
     );
   },
-  isRecruteur: <span class="fstat-no" title="function not covered" >fu</span>nction (id, callback) {
-<span class="cstat-no" title="statement not covered" >    db.query(</span>
-      "SELECT r.id, u.mail FROM Recruteur r JOIN Utilisateur u ON r.id = u.id WHERE r.id = ?",
+  isRecruteur: function (id, callback) {
+    db.query(
+      "SELECT r.id, u.mail FROM Recruteur r JOIN Utilisateur u ON r.id = u.id WHERE r.id = ? AND r.status = 'validé'",
       [id],
-<span class="fstat-no" title="function not covered" >      fu</span>nction (err, result) {
-<span class="cstat-no" title="statement not covered" >        if (err) <span class="cstat-no" title="statement not covered" >return (err, false);</span></span>
-        const isRecruteur = <span class="cstat-no" title="statement not covered" >result.length &gt; 0;</span>
-<span class="cstat-no" title="statement not covered" >        callback(null, isRecruteur);</span>
+      function (err, result) {
+        if (err) return (err, false);
+        const isRecruteur = result.length &gt; 0;
+        callback(null, isRecruteur);
       }
     );
   },
@@ -148,7 +148,7 @@ module.exports = {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-06-06T15:18:28.541Z
+                at 2025-06-07T13:23:11.197Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
