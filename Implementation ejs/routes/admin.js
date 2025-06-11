@@ -94,29 +94,22 @@ router.get("/adminAccueil/modifUtilisateur/:id", function (req, res, next) {
     return res.status(400).send("ID utilisateur invalide.");
   }
 
-  // 1. Récupérer les infos de base de l’utilisateur (nom, mail, téléphone, etc.)
   utilisateurModel.readFromId(id, (errUser, user) => {
     if (errUser) return next(errUser);
     if (!user) return res.status(404).send("Utilisateur non trouvé.");
 
-    // 2. Vérifier s’il existe dans Recruteur pour en extraire org.siren
     recruteurModel.readFromId(id, (errRecr, recr) => {
       if (errRecr) return next(errRecr);
-
-      // Si l’utilisateur est recruteur, on récupère son organisation ; sinon on laisse vide.
       const organisation_siren = recr ? recr.organisation : "";
 
-      // 3. Vérifier s’il est déjà administrateur (lecture de tous les admins, puis test)
       administrateurModel.readall((errAdmins, adminRows) => {
         if (errAdmins) return next(errAdmins);
         const adminIds = adminRows.map(a => a.id);
         const isAdmin = adminIds.includes(id);
 
-        // 4. Récupérer la liste complète des organisations pour le <select>
         organisationModel.readall((errOrga, organisations) => {
           if (errOrga) return next(errOrga);
 
-          // 5. Construire l’objet utilisateur que la vue peut consommer
           const utilisateur = {
             id:                 user.id,
             nom:                user.nom,
@@ -126,7 +119,6 @@ router.get("/adminAccueil/modifUtilisateur/:id", function (req, res, next) {
             isAdmin                       // true/false
           };
 
-          // 6. Rendre la vue avec « utilisateur » et la liste « organisations »
           res.render("admin/modifUtilisateur", {
             title:         "Modification d'un utilisateur",
             utilisateur,
@@ -166,7 +158,6 @@ router.get("/adminOrga/descriptifOrga/:siren", function (req, res, next) {
 router.get("/adminRecruteurs", (req, res, next) => {
   if (!req.session.userID) return res.redirect("/connexion");
 
-  // Vérifier que l’utilisateur est admin
   administrateurModel.readall((errAdmins, adminRows) => {
     if (errAdmins) return next(errAdmins);
     const emailsAdmins = adminRows.map(a => a.mail);
@@ -174,7 +165,6 @@ router.get("/adminRecruteurs", (req, res, next) => {
       return res.redirect("/connexion");
     }
 
-    // Lire tous les recruteurs enrichis
     recruteurModel.readall((err, recruteurs) => {
       if (err) return next(err);
       // recruteurs = [{ id, organisation_siren, organisation_nom, nom, mail, status }, …]
@@ -203,7 +193,6 @@ router.get("/adminRecruteurs/descriptifRecr/:id", (req, res, next) => {
       if (errRecr) return next(errRecr);
       if (!recr) return res.status(404).send("Recruteur introuvable.");
 
-      // On doit également passer la liste des organisations pour info si besoin
       res.render("admin/descriptifRecr", {
         title:     "Descriptif d’un recruteur",
         recruteur: recr
@@ -217,9 +206,8 @@ router.post("/adminAccueil/modifUtilisateur", function (req, res, next) {
   const name      = req.body.name;
   const mail      = req.body.mail;
   const telephone = req.body.telephone;
-  // newSiren = "" si on choisit “Aucune organisation”
+
   const newSiren  = req.body.organisation || "";
-  // wantAdmin = true si la checkbox était cochée, false sinon
   const wantAdmin = !!req.body.adminRole;
 
   // 1) Mettre à jour Utilisateur (nom, mail, téléphone)
@@ -247,7 +235,6 @@ router.post("/adminAccueil/modifUtilisateur", function (req, res, next) {
                 return res.redirect("/admin/adminAccueil");
               });
             } else {
-              // déjà admin → on redirige directement
               return res.redirect("/admin/adminAccueil");
             }
           } else {
@@ -258,14 +245,12 @@ router.post("/adminAccueil/modifUtilisateur", function (req, res, next) {
                 return res.redirect("/admin/adminAccueil");
               });
             } else {
-              // n’était pas admin → on redirige directement
               return res.redirect("/admin/adminAccueil");
             }
           }
         });
       }
 
-      // A) Si newSiren === "" (=> Aucune organisation sélectionnée)
       if (!newSiren) {
         if (isRecr) {
           // si l’utilisateur était recruteur, on le supprime de Recruteur
@@ -274,11 +259,9 @@ router.post("/adminAccueil/modifUtilisateur", function (req, res, next) {
             return suiteAdmin();
           });
         } else {
-          // n’était pas recruteur → on passe directement à la partie Admin
           return suiteAdmin();
         }
       }
-      // B) Si newSiren ≠ "" (=> une organisation est sélectionnée)
       else {
         if (isRecr) {
           // déjà recruteur → on met juste à jour sa colonne organisation
@@ -287,7 +270,6 @@ router.post("/adminAccueil/modifUtilisateur", function (req, res, next) {
             return suiteAdmin();
           });
         } else {
-          // n’était pas recruteur → on crée un enregistrement Recruteur
           recruteurModel.rejoindre(id, newSiren, (errAddRecr) => {
             if (errAddRecr) return next(errAddRecr);
             return suiteAdmin();
@@ -336,7 +318,6 @@ router.post("/adminOrga/descriptifOrga/:siren/validerOrga",
   function (req, res, next) {
     const siren = req.params.siren;
     organisationModel.acceptOrga(siren, function (result) {
-      // Après validation, on revient à la liste
       res.redirect("/admin/adminOrga");
     });
   }
@@ -346,7 +327,6 @@ router.post("/adminOrga/descriptifOrga/:siren/refuserOrga",
   function (req, res, next) {
     const siren = req.params.siren;
     organisationModel.refusOrga(siren, function (result) {
-      // Après refus, on revient à la liste
       res.redirect("/admin/adminOrga");
     });
   }

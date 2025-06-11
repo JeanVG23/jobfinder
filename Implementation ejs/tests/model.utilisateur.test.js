@@ -331,9 +331,8 @@ describe('Modèle Utilisateur', () => {
       // 1) select candidatures returns two
       db.query
         .mockImplementationOnce((sql, params, cb) => cb(null, [{ id: 1 }, { id: 2 }]))
-        // delete utilisateur delayed until after purge
         .mockImplementationOnce((sql, params, cb) => cb(null));
-      // fichier deletion
+      // fichier delete
       fichierModel.supprimerByCandidature.mockImplementation((cid, cb) => {
         expect([1,2]).toContain(cid);
         cb(null);

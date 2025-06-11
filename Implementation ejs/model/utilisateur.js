@@ -84,7 +84,7 @@ module.exports = {
       function (err, result) {
         if (err) throw err;
         callback(result);
-      } // signature (err, results)
+      }
     );
   },
 
@@ -282,10 +282,10 @@ module.exports = {
         recruteurModel.readFromId(userId, (errRecr, recrRow) => {
           if (errRecr) return callback(errRecr);
           if (!recrRow) {
-            // Pas recruteur → passer directement à la suppression de l’utilisateur
+            // Pas recruteur  => passer directement à la suppression de l’utilisateur
             return étapeSupprimerUtilisateur();
           }
-          // C’est un recruteur → supprimer toutes ses offres (en cascade)
+          // C’est un recruteur => supprimer toutes ses offres (en cascade)
           offreModel.supprimerOffresParRecruteur(userId, (errOff) => {
             if (errOff) return callback(errOff);
             // Puis supprimer la ligne dans Recruteur

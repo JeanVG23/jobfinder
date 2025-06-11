@@ -95,7 +95,6 @@ module.exports = {
             },
 
             modifierOffre: function (data, cb) {
-              // On s’attend à recevoir un objet { numero, date_validite, nombre_pieces_demandees, etat, fiche_poste }
               const { numero, date_validite, nombre_pieces_demandees, etat, fiche_poste } = data;
 
               const sql = `
@@ -130,7 +129,6 @@ module.exports = {
       if (err) return cb(err);
       const numeros = offreRows.map((r) => r.numero);
       if (numeros.length === 0) {
-        // Pas d’offres → on termine
         return cb(null);
       }
 

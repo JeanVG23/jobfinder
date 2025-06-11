@@ -1,4 +1,3 @@
-// tests/organisation.test.js
 jest.mock('../model/connexion.js');
 const db = require('../model/connexion.js');
 const orgModel = require('../model/organisation.js');

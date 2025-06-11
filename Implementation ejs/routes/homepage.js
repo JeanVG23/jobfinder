@@ -21,9 +21,8 @@ router.post('/inscription', (req, res, next) => {
   userModel.insererUtilisateur(nom, mail, password, telephone, (err) => {
     if (err) {
       console.error('Erreur lors de l\'inscription :', err);
-      return next(err); // Passer l'erreur au middleware d'erreur
+      return next(err);
     }
-    // Rediriger vers la page de connexion après une inscription réussie
     return res.redirect('/connexion');
   });
 }),
@@ -47,7 +46,7 @@ router.post('/connexion', (req, res, next) => {
     req.session.isAdmin = false;
     req.session.isRecruteur = false;
 
-    // 2) D'abord : est-ce un admin ?
+    // 2) Admin ?
     authModel.isAdmin(userID, (err, isAdmin) => {
       if (err) return next(err);
 
@@ -56,7 +55,7 @@ router.post('/connexion', (req, res, next) => {
         return res.redirect('/admin/adminAccueil');
       }
 
-      // 3) Sinon : est-ce un recruteur ?
+      // 3) Recruteur ?
       authModel.isRecruteur(userID, (err2, isRec) => {
         if (err2) return next(err2);
 
@@ -65,7 +64,7 @@ router.post('/connexion', (req, res, next) => {
           return res.redirect('/recruteur/recrAccueil');
         }
 
-        // 4) Sinon : simple utilisateur
+        // 4) Utilisateur
         return res.redirect('/utilisateur/userAccueil');
       });
     });
@@ -76,7 +75,7 @@ router.get('/deconnexion', (req, res) => {
   req.session.destroy((err) => {
     if (err) {
       console.log(err);
-      return res.redirect('/'); // on redirige même en cas d’erreur
+      return res.redirect('/');
     }
     res.redirect('/');
   });

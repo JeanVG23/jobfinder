@@ -56,16 +56,13 @@ router.get('/detailOffreExistant/:numero', (req, res, next) => {
     }
     const numero = req.params.numero;
   
-    // 1) Lire l'offre (avec ses données de fiche)
     offreModel.readFromNumero_FdP(numero, (err, offre) => {
       if (err) return next(err);
       if (!offre) return res.status(404).send('Offre non trouvée');
   
-      // 2) Charger toutes les fiches pour le <select>
       fichePosteModel.readAll((err, fiches) => {
         if (err) return next(err);
   
-        // 3) Rendre la vue avec l'offre ET la liste des fiches
         res.render('recruteur/detailOffreExistant', {
           title: 'Modifier une offre',
           offre,   // contient date_validite, nombre_pieces, et champs de la fiche
@@ -80,23 +77,17 @@ router.post('/modifierOffre/:numero', (req, res, next) => {
   if (isNaN(numeroOffre)) {
     return res.status(400).send('Numéro d’offre invalide.');
   }
-
-  // Récupérer d’abord l’offre actuelle pour connaître l’ancienne fiche_poste
   offreModel.readFromNumero_FdP(numeroOffre, (err, offreExistant) => {
     if (err) return next(err);
     if (!offreExistant) return res.status(404).send('Offre non trouvée');
 
-    // Si le formulaire ne contient pas de nouvelle fiche, on garde l’ancienne
     const ficheChoisie = req.body.nouvelle_fiche_poste;
-    // soit un ID valide, soit undefined / "" si l’utilisateur n’a rien changé
     const fiche_poste_final = ficheChoisie
       ? Number(ficheChoisie)
-      : offreExistant.id_fiche_poste;  // on récupère id_fiche_poste depuis le SELECT
+      : offreExistant.id_fiche_poste;
 
-    // Extraire les autres champs du formulaire
     const { date_validite, nombre_pieces_demandees, etat } = req.body;
 
-    // Lance la mise à jour
     offreModel.modifierOffre(
       {
         numero: numeroOffre,
@@ -120,7 +111,7 @@ router.post('/supprimerOffre/:numero', (req, res, next) => {
   }
 
   // 1) Récupérer d’abord tous les IDs de candidature liés à cette offre
-  offreModel.getOffresByFiche /*(non utilisé ici)*/; // (juste pour qu’on se souvienne qu’il existe ce genre d’appel)
+  offreModel.getOffresByFiche /*(non utilisé ici)*/; // (juste pour que je me souvienne qu’il existe ce genre d’appel)
   candidatModel.getCandidaturesByOffre(numeroOffre, (errC1, candRows) => {
     if (errC1) return next(errC1);
 
@@ -315,8 +306,6 @@ router.get('/detailCandidat/:numero/:utilisateurId', (req, res, next) => {
   });
 });
 
-
-/* Recherches */
 router.get('/gestionFdP', (req, res, next) => {
     if (!req.session.userID) {
       return res.redirect("/connexion");
@@ -376,7 +365,6 @@ router.post('/ajoutOffre', (req, res, next) => {
 
 router.post('/deciderCandidature', (req, res, next) => {
   const { candidatureId, decision } = req.body;
-  // decision doit valoir 'accepte' ou 'refuse'
   if (!['accepte','refuse'].includes(decision)) {
     return res.status(400).send('Décision invalide');
   }

@@ -277,7 +277,6 @@ router.post("/candidater", upload.array("pieces", 10), (req, res, next) => {
     if (mode === "update") {
       return cb(null, Number(candId));
     }
-    // Ici, on envoie bien { utilisateur, offre, date }
     candidatureModel.insererCandidature(
       { utilisateur: userid, offre: Number(offre), date: new Date() },
       (err, insertId) => {
@@ -330,7 +329,6 @@ router.get('/monProfil', (req, res, next) => {
     recruteurModel.readFromId(userId, (err2, recr) => {
       if (err2) return next(err2);
 
-      // on prépare deux variables pour la vue
       const isRecruteur        = !!recr;
       const organisation_siren = recr ? recr.organisation_siren : null;
       const organisation_nom   = recr ? recr.organisation_nom   : null;
@@ -353,7 +351,6 @@ router.post('/monProfil', (req, res, next) => {
   if (!userId) return res.redirect('/connexion');
 
   const { nom, mail, telephone, action } = req.body;
-  // action === 'quit' si on veut quitter l'organisation
 
   // 1) mise à jour des infos de base
   utilisateurModel.update(userId, nom, mail, telephone, errU => {
@@ -367,8 +364,6 @@ router.post('/monProfil', (req, res, next) => {
         res.redirect('/utilisateur/monProfil');
       });
     }
-
-    // sinon on ne touche pas à l'organisation
     res.redirect('/utilisateur/monProfil');
   });
 });

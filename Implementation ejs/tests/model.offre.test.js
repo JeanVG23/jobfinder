@@ -1,4 +1,3 @@
-// tests/offre.test.js
 jest.mock('../model/connexion.js');
 jest.mock('../model/candidat.js');
 jest.mock('../model/fichier.js');

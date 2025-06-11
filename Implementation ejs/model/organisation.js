@@ -36,11 +36,9 @@ module.exports = {
   insererOrga: function (data, cb) {
     const { siren, nom, siege_social, type } = data;
 
-    /* 1) s’assurer que le type existe (ou l’ignorer s’il existe déjà) */
     db.query("INSERT IGNORE INTO Type (type) VALUES (?)", [type], (err) => {
       if (err) return cb(err);
 
-      /* 2) insérer l’organisation */
       db.query(
         `INSERT INTO Organisation
              (siren, nom, siege_social, type, verification)

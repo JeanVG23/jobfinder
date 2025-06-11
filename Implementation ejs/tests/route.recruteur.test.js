@@ -2,10 +2,8 @@ const request = require('supertest');
 const express = require('express');
 const bodyParser = require('body-parser');
 
-// on monte le router recruteur
-const router = require('../routes/recruteur'); // ajustez si nécessaire
+const router = require('../routes/recruteur');
 
-// Mock des modèles
 jest.mock('../model/offre');
 jest.mock('../model/fichePoste');
 jest.mock('../model/candidat');
@@ -35,7 +33,6 @@ describe('Routes recruteur', () => {
     // stub render
     app.use((req, res, next) => {
       res.render = (view, locals) => {
-        // si titre fourni, renvoyer titre, sinon renvoyer view
         res.send(locals && locals.title ? locals.title : view);
       };
       next();
@@ -536,13 +533,6 @@ describe('POST /recruteur/supprimerOffre/:numero', () => {
 });
 
 describe('Routes complémentaires recruteur', () => {
-  const utilisateurModel  = require('../model/utilisateur');
-  const candidatModel     = require('../model/candidat');
-  const fichierModel      = require('../model/fichier');
-  const fichePosteModel   = require('../model/fichePoste');
-  const offreModel        = require('../model/offre');
-  const organisationModel = require('../model/organisation');
-  const recruteurModel    = require('../model/recruteur');
 
   beforeEach(() => {
     jest.clearAllMocks();

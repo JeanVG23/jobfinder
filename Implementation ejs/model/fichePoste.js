@@ -58,7 +58,6 @@ module.exports = {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?);
     `;
 
-    /* paramètres dans l’ordre des ? du SQL */
     const params = [
       statut_poste,      // 1er INSERT IGNORE
       type_metier,       // 2e
@@ -74,8 +73,8 @@ module.exports = {
     ];
 
     db.query(sql, params, (err, res) => {
-      if (err) return cb(err);   // autre erreur SQL (duplicat d’intitulé, etc.)
-      cb(null, res[3]);          // res[3] = résultat du 4e statement (la fiche)
+      if (err) return cb(err); 
+      cb(null, res[3]);        
     });
   },
   supprimerFiche: function(idFdp, cb) {

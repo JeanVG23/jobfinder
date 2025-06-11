@@ -9,6 +9,7 @@ jest.mock('../model/fichier');
 jest.mock('../model/organisation');
 jest.mock('../model/recruteur');
 jest.mock('../model/utilisateur');
+
 const candidatureModel   = require('../model/candidat');
 const fichierModel       = require('../model/fichier');
 const organisationModel  = require('../model/organisation');
@@ -53,7 +54,6 @@ describe('Routes Utilisateur', () => {
     });
 
     it('500 si verificationCandidature KO', async () => {
-      // readoffer appelle callback synchrone avant verification
       utilisateurModel.readoffer.mockImplementation(cb => cb([]));
       utilisateurModel.verificationCandidature.mockImplementation((uid, cb) => cb(new Error('e1')));
       const app = buildApp({ userID: 1 });
@@ -153,7 +153,6 @@ describe('Routes Utilisateur', () => {
   });
 
   describe('Routes Utilisateur suite', () => {
-  // on réutilise buildApp et les mocks déjà déclarés
 
   describe('GET /utilisateur/gestionCandidature', () => {
     it('redirige vers /connexion si non authentifié', async () => {

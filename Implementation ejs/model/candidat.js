@@ -65,7 +65,6 @@ module.exports = {
               }
               return cb(err);
             }
-            // result.insertId est l’ID auto-increment de la nouvelle ligne
             cb(null, result.insertId);
           }
         );

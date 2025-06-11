@@ -1,12 +1,9 @@
-// tests/route.homepage.test.js
 const request = require('supertest');
 const express = require('express');
 const bodyParser = require('body-parser');
 
-// Votre router qui contient '/', '/inscription' et '/connexion'
-const router = require('../routes/homepage'); // ajustez le chemin si besoin
+const router = require('../routes/homepage');
 
-// Mocks des modèles
 jest.mock('../model/utilisateur');
 jest.mock('../model/authentification');
 
@@ -175,8 +172,7 @@ describe('Routes Homepage / Inscription / Connexion', () => {
 });
 
 describe('Routes Déconnexion et Profil', () => {
-  // (on ne réutilise plus buildApp ici)
-
+  
   describe('GET /deconnexion', () => {
     it('détruit la session puis redirige vers /', async () => {
       const app = express();

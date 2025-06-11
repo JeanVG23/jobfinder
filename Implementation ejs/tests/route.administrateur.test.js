@@ -1,10 +1,8 @@
-// tests/route.administrateur.test.js
 const request = require('supertest');
 const express = require('express');
 const router = require('../routes/admin');
 const bodyParser = require('body-parser');
 
-// Mocks des modèles
 jest.mock('../model/administrateur');
 jest.mock('../model/utilisateur');
 jest.mock('../model/recruteur');
@@ -607,7 +605,7 @@ describe('POST /admin/adminAccueil/modifUtilisateur', () => {
     expect(res.headers.location).toBe('/admin/adminAccueil');
   });
 
-  // enfin, cas d’erreur interne Admin.insert / Admin.supprimerAdministrateur…
+
   it('500 si erreur à l’insertion admin', async () => {
     utilisateurModel.update.mockImplementation((...args) => args.pop()(null));
     recruteurModel.readFromId.mockImplementation((id,cb) => cb(null, null));
