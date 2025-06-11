@@ -45,41 +45,41 @@
       </div>
 
       <div class="items-container">
-        <% utilisateurs.forEach((u) => { 
-             // On transforme le rôle en classe CSS : 
-             // "Administrateur" → "role-administrateur", etc.
-             const cssRole = "role-" + u.role.toLowerCase().replace(/ /g, "-");
-        %>
-          <div class="item <%= cssRole %>"
-               data-nom="<%= u.nom.toLowerCase() %>"
-               data-email="<%= u.mail.toLowerCase() %>"
-               data-role="<%= u.role %>"
-          >
-            <div class="item-details">
-              <span><strong>Nom :</strong> <%= u.nom %></span>
-              <span><strong>Email :</strong> <%= u.mail %></span>
-              <span><strong>Statut :</strong> <%= u.statut %></span>
-              <span><strong>Rôle :</strong> <%= u.role %></span>
-            </div>
-            <div class="item-actions">
-              <button class="btn-edit"
-                      onclick="location.href='/admin/adminAccueil/modifUtilisateur/<%= u.id %>';">
-                Modifier
-              </button>
-              <% if (!adminIds.includes(u.id)) { %>
-                <form
-                  action="/admin/adminAccueil/supprimerUtilisateur/<%= u.id %>"
-                  method="POST"
-                  style="display:inline;"
-                  onsubmit="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?');"
-                >
-                  <button class="btn-delete" type="submit">Supprimer</button>
-                </form>
-              <% } else { %>
-                <span class="admin-badge">Administrateur</span>
-              <% } %>
-            </div>
+        <% utilisateurs.forEach((u) => { const cssRole = "role-" +
+        u.role.toLowerCase().replace(/ /g, "-"); %>
+        <div
+          class="item <%= cssRole %>"
+          data-nom="<%= u.nom.toLowerCase() %>"
+          data-email="<%= u.mail.toLowerCase() %>"
+          data-role="<%= u.role %>"
+        >
+          <div class="item-details">
+            <span><strong>Nom :</strong> <%= u.nom %></span>
+            <span><strong>Email :</strong> <%= u.mail %></span>
+            <span><strong>Statut :</strong> <%= u.statut %></span>
+            <span><strong>Rôle :</strong> <%= u.role %></span>
           </div>
+          <div class="item-actions">
+            <button
+              class="btn-edit"
+              onclick="location.href='/admin/adminAccueil/modifUtilisateur/<%= u.id %>';"
+            >
+              Modifier
+            </button>
+            <% if (!adminIds.includes(u.id)) { %>
+            <form
+              action="/admin/adminAccueil/supprimerUtilisateur/<%= u.id %>"
+              method="POST"
+              style="display: inline"
+              onsubmit="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?');"
+            >
+              <button class="btn-delete" type="submit">Supprimer</button>
+            </form>
+            <% } else { %>
+            <span class="admin-badge">Administrateur</span>
+            <% } %>
+          </div>
+        </div>
         <% }) %>
       </div>
     </main>

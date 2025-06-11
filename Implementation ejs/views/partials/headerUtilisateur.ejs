@@ -9,9 +9,11 @@
     <a href="/utilisateur/monProfil">Mon profil</a>
 
     <% if (isRecruteur) { %>
-      <a href="/recruteur/recrAccueil">Espace recruteur</a>
+    <a href="/recruteur/recrAccueil">Espace Recruteur</a>
     <% } else { %>
-      <a href="/utilisateur/devenirRecr">Devenir recruteur</a>
+    <a href="/utilisateur/devenirRecr">Devenir recruteur</a>
+    <% } %> <% if (isAdmin) { %>
+    <a href="/admin/adminAccueil">Espace Administrateur</a>
     <% } %>
   </div>
 

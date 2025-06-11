@@ -15,21 +15,18 @@
         <h2>Devenir recruteur</h2>
       </div>
 
-        <% if (query && query.created) { %>
-          <p class="info success">
-             Votre demande a bien été enregistrée ! Un administrateur la validera prochainement.
-          </p>
-        <% } %>
-
-        <% if (typeof error !== 'undefined') { %>
-          <p class="info error"><%= error %></p>
-        <% } %>
-
-        <% if (query && query.join_ok) { %>
-          <p class="info success">
-            Votre demande de rattachement a été enregistrée !
-          </p>
-        <% } %>
+      <% if (query && query.created) { %>
+      <p class="info success">
+        Votre demande a bien été enregistrée ! Un administrateur la validera
+        prochainement.
+      </p>
+      <% } %> <% if (typeof error !== 'undefined') { %>
+      <p class="info error"><%= error %></p>
+      <% } %> <% if (query && query.join_ok) { %>
+      <p class="info success">
+        Votre demande de rattachement a été enregistrée !
+      </p>
+      <% } %>
 
       <!-- Double choix pour rejoindre ou créer une organisation -->
       <div class="dual-choice-container">
@@ -37,12 +34,13 @@
         <div class="dual-choice-section">
           <h3>Rejoindre une organisation existante</h3>
           <form action="/utilisateur/rejoindreOrga" method="post">
-
             <label>Organisation :</label>
             <select name="organisation_siren" required>
               <option value="">--Choisissez--</option>
               <% orgs.forEach(o => { %>
-                <option value="<%= o.siren %>"><%= o.nom %> (<%= o.siren %>)</option>
+              <option value="<%= o.siren %>">
+                <%= o.nom %> (<%= o.siren %>)
+              </option>
               <% }) %>
             </select>
 
@@ -75,9 +73,10 @@
       </div>
 
       <div class="dual-action-buttons">
-        <button class="btn btn-cancel" onclick="window.history.back()">Annuler</button>
+        <button class="btn btn-cancel" onclick="window.history.back()">
+          Annuler
+        </button>
       </div>
-
     </main>
 
     <%- include('../partials/footer') %>

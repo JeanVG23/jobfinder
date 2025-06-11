@@ -1,10 +1,10 @@
 var db = require("./connexion.js");
 
 const administrateurModel = require("./administrateur.js");
-const candidatModel       = require("./candidat.js");
-const fichierModel        = require("./fichier.js");
-const recruteurModel      = require("./recruteur.js");
-const offreModel          = require("./offre.js");
+const candidatModel = require("./candidat.js");
+const fichierModel = require("./fichier.js");
+const recruteurModel = require("./recruteur.js");
+const offreModel = require("./offre.js");
 
 module.exports = {
   readfromname: function (name, callback) {
@@ -178,9 +178,9 @@ module.exports = {
            WHERE mail = ?
         `;
     db.query(sql, mail, function (err, rows) {
-      if (err) throw err;
+      if (err) callback(err, null);
       const ok = rows.length === 1 && rows[0].mdp === password;
-      callback(ok, rows[0].id);
+      callback(ok, rows.length > 0 ? rows[0].id : false);
     });
   },
 
@@ -196,20 +196,20 @@ module.exports = {
     );
   },
 
-    update: function (id, nom, mail, telephone, callback) {
-      db.query(
-        `
+  update: function (id, nom, mail, telephone, callback) {
+    db.query(
+      `
         UPDATE Utilisateur
           SET nom = ?, mail = ?, telephone = ?
         WHERE id = ?
         `,
-        [nom, mail, telephone, id],
-        function (err, result) {
-          if (err) return callback(err);
-          callback(null, result);
-        }
-      );
-    },
+      [nom, mail, telephone, id],
+      function (err, result) {
+        if (err) return callback(err);
+        callback(null, result);
+      }
+    );
+  },
 
   ajoutCandidature: function (userID, offerID, callback) {
     db.query(
@@ -242,21 +242,22 @@ module.exports = {
     );
   },
 
-
-  deleteUserCascade: function(userId, callback) {
+  deleteUserCascade: function (userId, callback) {
     // 1) Vérifier si userId est un administrateur
     administrateurModel.readall((errAdmins, adminRows) => {
       if (errAdmins) return callback(errAdmins);
-      const adminIds = adminRows.map(r => r.id);
+      const adminIds = adminRows.map((r) => r.id);
       if (adminIds.includes(userId)) {
-        return callback(new Error("Impossible de supprimer un administrateur."));
+        return callback(
+          new Error("Impossible de supprimer un administrateur.")
+        );
       }
 
       // 2) Supprimer toutes les candidatures (et leurs fichiers) de cet utilisateur
       const sqlCands = "SELECT id FROM Candidature WHERE utilisateur = ?";
       db.query(sqlCands, [userId], (errC1, candRows) => {
         if (errC1) return callback(errC1);
-        const candIds = candRows.map(r => r.id);
+        const candIds = candRows.map((r) => r.id);
 
         let idxCand = 0;
         const purgeUneCandidature = () => {
@@ -305,5 +306,5 @@ module.exports = {
         });
       }
     });
-  }
+  },
 };

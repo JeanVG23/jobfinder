@@ -56,17 +56,15 @@
 
         <div class="action-buttons">
           <% if (alreadyCandidate) { %>
-            <button class="btn btn-disabled" disabled>
-              Déjà candidat
-            </button>
+          <button class="btn btn-disabled" disabled>Déjà candidat</button>
           <% } else { %>
-            <!-- Sinon, on propose le lien vers le formulaire de candidature -->
-            <a
-              class="btn btn-accept"
-              href="/utilisateur/userAccueil/formCandidature/<%= offer.numero_offre %>"
-            >
-              Candidater
-            </a>
+          <!-- Sinon, on propose le lien vers le formulaire de candidature -->
+          <a
+            class="btn btn-accept"
+            href="/utilisateur/userAccueil/formCandidature/<%= offer.numero_offre %>"
+          >
+            Candidater
+          </a>
           <% } %>
 
           <button class="btn btn-cancel" onclick="history.back()">

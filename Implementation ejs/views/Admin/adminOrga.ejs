@@ -48,19 +48,24 @@
         <div class="status-section">
           <label>Statut :</label>
           <label class="radio-inline">
-            <input type="radio" name="filterStatus" value="all">
+            <input type="radio" name="filterStatus" value="all" />
             Tous
           </label>
           <label class="radio-inline">
-            <input type="radio" name="filterStatus" value="en_attente_de_validation" checked>
+            <input
+              type="radio"
+              name="filterStatus"
+              value="en_attente_de_validation"
+              checked
+            />
             En attente
           </label>
           <label class="radio-inline">
-            <input type="radio" name="filterStatus" value="validé">
+            <input type="radio" name="filterStatus" value="validé" />
             Validés
           </label>
           <label class="radio-inline">
-            <input type="radio" name="filterStatus" value="non_validé">
+            <input type="radio" name="filterStatus" value="non_validé" />
             Refusés
           </label>
         </div>
@@ -68,70 +73,60 @@
 
       <div class="items-container">
         <% organisations.forEach(org => { %>
-          <div
-            class="item <%= org.verification %>"
-            data-nom="<%= org.nom.toLowerCase() %>"
-            data-status="<%= org.verification %>"
-          >
-            <div class="item-details">
-              <span><strong>Nom :</strong> <%= org.nom %></span>
-              <span><strong>SIREN :</strong> <%= org.siren %></span>
-              <span><strong>Status :</strong> <%= org.verification %></span>
-            </div>
-
-            <div class="item-actions">
-
-              <!-- Si en attente, afficher Accept/Refuse -->
-              <% if (org.verification === 'en_attente_de_validation') { %>
-                <form
-                  action="/admin/adminOrga/descriptifOrga/<%= org.siren %>/validerOrga"
-                  method="post"
-                  style="display:inline"
-                >
-                  <button class="btn btn-accept" type="submit">
-                    Validée
-                  </button>
-                </form>
-                <form
-                  action="/admin/adminOrga/descriptifOrga/<%= org.siren %>/refuserOrga"
-                  method="post"
-                  style="display:inline"
-                >
-                  <button class="btn btn-refuse" type="submit">
-                    Refusée
-                  </button>
-                </form>
-              <% } else if (org.verification === 'non_validé') { %>
-                <form
-                  action="/admin/adminOrga/descriptifOrga/<%= org.siren %>/validerOrga"
-                  method="post"
-                  style="display:inline"
-                >
-                <button class="btn btn-accept" type="submit">
-                  Validée
-                </button>
-                </form>
-              <% } else if (org.verification === 'validé') { %>
-                <form
-                  action="/admin/adminOrga/descriptifOrga/<%= org.siren %>/refuserOrga"
-                  method="post"
-                  style="display:inline"
-                >
-                <button class="btn btn-refuse" type="submit">
-                  Refusée
-                </button>
-                </form>
-              <% } %>
-
-              <button
-                class="btn btn-details"
-                onclick="location.href='/admin/adminOrga/descriptifOrga/<%= org.siren %>'"
-              >
-                Détails
-              </button>
-
-            </div>
+        <div
+          class="item <%= org.verification %>"
+          data-nom="<%= org.nom.toLowerCase() %>"
+          data-status="<%= org.verification %>"
+        >
+          <div class="item-details">
+            <span><strong>Nom :</strong> <%= org.nom %></span>
+            <span><strong>SIREN :</strong> <%= org.siren %></span>
+            <span><strong>Status :</strong> <%= org.verification %></span>
           </div>
+
+          <div class="item-actions">
+            <!-- Si en attente, afficher Accept/Refuse -->
+            <% if (org.verification === 'en_attente_de_validation') { %>
+            <form
+              action="/admin/adminOrga/descriptifOrga/<%= org.siren %>/validerOrga"
+              method="post"
+              style="display: inline"
+            >
+              <button class="btn btn-accept" type="submit">Validée</button>
+            </form>
+            <form
+              action="/admin/adminOrga/descriptifOrga/<%= org.siren %>/refuserOrga"
+              method="post"
+              style="display: inline"
+            >
+              <button class="btn btn-refuse" type="submit">Refusée</button>
+            </form>
+            <% } else if (org.verification === 'non_validé') { %>
+            <form
+              action="/admin/adminOrga/descriptifOrga/<%= org.siren %>/validerOrga"
+              method="post"
+              style="display: inline"
+            >
+              <button class="btn btn-accept" type="submit">Validée</button>
+            </form>
+            <% } else if (org.verification === 'validé') { %>
+            <form
+              action="/admin/adminOrga/descriptifOrga/<%= org.siren %>/refuserOrga"
+              method="post"
+              style="display: inline"
+            >
+              <button class="btn btn-refuse" type="submit">Refusée</button>
+            </form>
+            <% } %>
+
+            <button
+              class="btn btn-details"
+              onclick="location.href='/admin/adminOrga/descriptifOrga/<%= org.siren %>'"
+            >
+              Détails
+            </button>
+          </div>
+        </div>
         <% }) %>
       </div>
     </main>

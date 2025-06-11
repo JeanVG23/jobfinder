@@ -1,18 +1,19 @@
-    <header>
-      <div class="logo">
-        <h1>JobFinder Recruteur</h1>
-      </div>
+<header>
+  <div class="logo">
+    <h1>JobFinder Recruteur</h1>
+  </div>
 
-      <div class="header-buttons">
-        <a href="/recruteur/recrAccueil">Gestion des offres et candidats</a>
-        <a href="/recruteur/gestionFdP">Gestion des fiches de postes</a>
-        <a href="/recruteur/monOrganisation">Mon organisation</a>
-        <a href="/utilisateur/userAccueil">Espace Utilisateur</a>
-      </div>
+  <div class="header-buttons">
+    <a href="/recruteur/recrAccueil">Gestion des offres et candidats</a>
+    <a href="/recruteur/gestionFdP">Gestion des fiches de postes</a>
+    <a href="/recruteur/monOrganisation">Mon organisation</a>
+    <a href="/utilisateur/userAccueil">Espace Utilisateur</a>
+    <% if (isAdmin) { %>
+    <a href="/admin/adminAccueil">Espace Administrateur</a>
+    <% } %>
+  </div>
 
-      <button
-        class="logout-btn"
-        onclick="window.location.href = '/deconnexion';">
-        Déconnexion
-      </button>
-    </header>
+  <button class="logout-btn" onclick="window.location.href = '/deconnexion';">
+    Déconnexion
+  </button>
+</header>

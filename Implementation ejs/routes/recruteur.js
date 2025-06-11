@@ -1,85 +1,97 @@
-var express = require('express');
+var express = require("express");
 var router = express.Router();
-const fichePosteModel = require('../model/fichePoste.js');
-const offreModel      = require('../model/offre.js');
-const candidatModel   = require('../model/candidat.js');
-const fichierModel    = require('../model/fichier.js');
-const utilisateurModel = require('../model/utilisateur.js');
-const organisationModel = require('../model/organisation.js');
-const recruteurModel = require('../model/recruteur.js');
+const fichePosteModel = require("../model/fichePoste.js");
+const offreModel = require("../model/offre.js");
+const candidatModel = require("../model/candidat.js");
+const fichierModel = require("../model/fichier.js");
+const utilisateurModel = require("../model/utilisateur.js");
+const organisationModel = require("../model/organisation.js");
+const recruteurModel = require("../model/recruteur.js");
 
-
-router.get('/', function (req, res, next) {
-  res.send('respond with a resource');
+router.use((req, res, next) => {
+  if (!req.session || !req.session.isRecruteur) {
+    return res.redirect("/connexion");
+  }
+  next();
 });
 
-router.get('/recrAccueil', (req, res, next) => {
+router.get("/", function (req, res, next) {
+  res.send("respond with a resource");
+});
+
+router.get("/recrAccueil", (req, res, next) => {
   const recruteurId = req.session.userID;
   if (!recruteurId) {
     return res.render("connexion");
   }
+
   offreModel.readItems(recruteurId, (err, offres) => {
     if (err) return next(err);
-    res.render('recruteur/recrAccueil', {
-      title: 'Accueil Recruteur',
-      offres
+    res.render("recruteur/recrAccueil", {
+      title: "Accueil Recruteur",
+      offres,
+      isAdmin: req.session.isAdmin,
     });
   });
 });
 
-router.get('/ajoutFdP', function (req, res, next) {
+router.get("/ajoutFdP", function (req, res, next) {
   if (!req.session.userID) {
     return res.redirect("/connexion");
   }
 
-  res.render('recruteur/ajoutFdP', { title: 'Ajouter une fiche de poste' });
-});
-
-router.post('/ajoutFdP', (req, res, next) => {
-  fichePosteModel.insererFdP(req.body, (err, result) => {
-    if (err){
-      if (err.code === 'ER_DUP_ENTRY') {
-        return res.status(400).render("recruteur/ajoutFdP", {
-          title: "Ajouter une fiche de poste",
-          error: "Cette fiche de poste existe déjà."
-        });
-      }
-    return next(err);
-  }
-  res.redirect('/recruteur/gestionFdP');
+  res.render("recruteur/ajoutFdP", {
+    title: "Ajouter une fiche de poste",
+    isAdmin: req.session.isAdmin,
   });
 });
 
-router.get('/detailOffreExistant/:numero', (req, res, next) => {
-    if (!req.session.userID) {
-      return res.redirect("/connexion");
-    }
-    const numero = req.params.numero;
-  
-    offreModel.readFromNumero_FdP(numero, (err, offre) => {
-      if (err) return next(err);
-      if (!offre) return res.status(404).send('Offre non trouvée');
-  
-      fichePosteModel.readAll((err, fiches) => {
-        if (err) return next(err);
-  
-        res.render('recruteur/detailOffreExistant', {
-          title: 'Modifier une offre',
-          offre,   // contient date_validite, nombre_pieces, et champs de la fiche
-          fiches   // tableau de toutes les fiches (intitule + reste)
+router.post("/ajoutFdP", (req, res, next) => {
+  fichePosteModel.insererFdP(req.body, (err, result) => {
+    if (err) {
+      if (err.code === "ER_DUP_ENTRY") {
+        return res.status(400).render("recruteur/ajoutFdP", {
+          title: "Ajouter une fiche de poste",
+          error: "Cette fiche de poste existe déjà.",
         });
+      }
+      return next(err);
+    }
+    res.redirect("/recruteur/gestionFdP");
+  });
+});
+
+router.get("/detailOffreExistant/:numero", (req, res, next) => {
+  if (!req.session.userID) {
+    return res.redirect("/connexion");
+  }
+  const numero = req.params.numero;
+
+  offreModel.readFromNumero_FdP(numero, (err, offre) => {
+    if (err) return next(err);
+    if (!offre) return res.status(404).send("Offre non trouvée");
+
+    fichePosteModel.readAll((err, fiches) => {
+      if (err) return next(err);
+
+      res.render("recruteur/detailOffreExistant", {
+        title: "Modifier une offre",
+        offre, // contient date_validite, nombre_pieces, et champs de la fiche
+        fiches, // tableau de toutes les fiches (intitule + reste)
+        isAdmin: req.session.isAdmin,
       });
     });
   });
+});
 
-router.post('/modifierOffre/:numero', (req, res, next) => {
+router.post("/modifierOffre/:numero", (req, res, next) => {
   const numeroOffre = parseInt(req.params.numero, 10);
   if (isNaN(numeroOffre)) {
-    return res.status(400).send('Numéro d’offre invalide.');
+    return res.status(400).send("Numéro d’offre invalide.");
   }
   offreModel.readFromNumero_FdP(numeroOffre, (err, offreExistant) => {
     if (err) return next(err);
-    if (!offreExistant) return res.status(404).send('Offre non trouvée');
+    if (!offreExistant) return res.status(404).send("Offre non trouvée");
 
     const ficheChoisie = req.body.nouvelle_fiche_poste;
     const fiche_poste_final = ficheChoisie
@@ -94,20 +106,20 @@ router.post('/modifierOffre/:numero', (req, res, next) => {
         date_validite,
         nombre_pieces_demandees,
         etat,
-        fiche_poste: fiche_poste_final
+        fiche_poste: fiche_poste_final,
       },
       (err2) => {
         if (err2) return next(err2);
-        return res.redirect('/recruteur/recrAccueil');
+        return res.redirect("/recruteur/recrAccueil");
       }
     );
   });
 });
 
-router.post('/supprimerOffre/:numero', (req, res, next) => {
+router.post("/supprimerOffre/:numero", (req, res, next) => {
   const numeroOffre = parseInt(req.params.numero, 10);
   if (isNaN(numeroOffre)) {
-    return res.status(400).send('Numéro d’offre invalide.');
+    return res.status(400).send("Numéro d’offre invalide.");
   }
 
   // 1) Récupérer d’abord tous les IDs de candidature liés à cette offre
@@ -116,7 +128,7 @@ router.post('/supprimerOffre/:numero', (req, res, next) => {
     if (errC1) return next(errC1);
 
     // candRows est un tableau d’objets { id: … } ou vide si aucune candidature
-    const candIds = candRows.map(r => r.id);
+    const candIds = candRows.map((r) => r.id);
 
     // On va supprimer chacune des candidatures et leurs fichiers en cascade,
     // puis, une fois que toutes sont traitées, supprimer l’offre.
@@ -128,7 +140,7 @@ router.post('/supprimerOffre/:numero', (req, res, next) => {
         return offreModel.supprimerOffre(numeroOffre, (errOff) => {
           if (errOff) return next(errOff);
           // Redirection vers l’accueil recruteur
-          return res.redirect('/recruteur/recrAccueil');
+          return res.redirect("/recruteur/recrAccueil");
         });
       }
 
@@ -150,26 +162,26 @@ router.post('/supprimerOffre/:numero', (req, res, next) => {
   });
 });
 
-
-router.get('/detailFdP/:intitule', (req, res, next) => {
-    if (!req.session.userID) {
-      return res.redirect("/connexion");
-    }
-    const intitul = req.params.intitule;
-    fichePosteModel.readByIntitule(intitul, (err, fiche) => {
-      if (err) return next(err);
-      if (!fiche) return res.status(404).send('Fiche non trouvée');
-      res.render('recruteur/detailFdP', {
-        title: 'Modifier une fiche de poste',
-        fiche
-      });
+router.get("/detailFdP/:intitule", (req, res, next) => {
+  if (!req.session.userID) {
+    return res.redirect("/connexion");
+  }
+  const intitul = req.params.intitule;
+  fichePosteModel.readByIntitule(intitul, (err, fiche) => {
+    if (err) return next(err);
+    if (!fiche) return res.status(404).send("Fiche non trouvée");
+    res.render("recruteur/detailFdP", {
+      title: "Modifier une fiche de poste",
+      fiche,
+      isAdmin: req.session.isAdmin,
     });
   });
+});
 
-router.post('/supprimerFdP/:id', (req, res, next) => {
+router.post("/supprimerFdP/:id", (req, res, next) => {
   const idFdp = parseInt(req.params.id, 10);
   if (isNaN(idFdp)) {
-    return res.status(400).send('ID de fiche invalide.');
+    return res.status(400).send("ID de fiche invalide.");
   }
 
   // 1) Récupérer tous les numéros d’offres de cette fiche
@@ -180,13 +192,13 @@ router.post('/supprimerFdP/:id', (req, res, next) => {
     if (offreRows.length === 0) {
       return fichePosteModel.supprimerFiche(idFdp, (errFdp) => {
         if (errFdp) return next(errFdp);
-        return res.redirect('/recruteur/gestionFdP');
+        return res.redirect("/recruteur/gestionFdP");
       });
     }
 
     // 2) Pour chaque offre, on va supprimer d'abord tous les fichiers et candidatures,
     //    puis supprimer l’offre elle-même.
-    const numerosOffres = offreRows.map(r => r.numero);
+    const numerosOffres = offreRows.map((r) => r.numero);
 
     // Fonction récursive pour traiter l’offre index i
     function traiterOffre(i) {
@@ -194,52 +206,55 @@ router.post('/supprimerFdP/:id', (req, res, next) => {
         // Toutes les offres ont été traitées → supprimer la fiche
         return fichePosteModel.supprimerFiche(idFdp, (errFdp) => {
           if (errFdp) return next(errFdp);
-          return res.redirect('/recruteur/gestionFdP');
+          return res.redirect("/recruteur/gestionFdP");
         });
       }
 
       const numeroCourant = numerosOffres[i];
 
       // 2.1) Récupérer toutes les candidatures pour cette offre
-      candidatModel.getCandidaturesByOffre(numeroCourant, (errCands, candRows) => {
-        if (errCands) return next(errCands);
+      candidatModel.getCandidaturesByOffre(
+        numeroCourant,
+        (errCands, candRows) => {
+          if (errCands) return next(errCands);
 
-        // Si pas de candidatures, on passe directement à la suppression de l’offre
-        if (candRows.length === 0) {
-          return offreModel.supprimerOffre(numeroCourant, (errOff) => {
-            if (errOff) return next(errOff);
-            return traiterOffre(i + 1);
-          });
-        }
-
-        // Sinon, pour chaque candidature, on supprime d’abord ses fichiers, puis la candidature
-        const candIds = candRows.map(r => r.id);
-        let j = 0;
-
-        function traiterCandidature() {
-          if (j >= candIds.length) {
-            // Toutes les candidatures de cette offre traitées → supprimer l’offre
-            return offreModel.supprimerOffre(numeroCourant, (errOff2) => {
-              if (errOff2) return next(errOff2);
-              return traiterOffre(i + 1); 
+          // Si pas de candidatures, on passe directement à la suppression de l’offre
+          if (candRows.length === 0) {
+            return offreModel.supprimerOffre(numeroCourant, (errOff) => {
+              if (errOff) return next(errOff);
+              return traiterOffre(i + 1);
             });
           }
 
-          const candIdCourante = candIds[j++];
-          // a) Supprimer les fichiers de cette candidature
-          fichierModel.supprimerByCandidature(candIdCourante, (errF) => {
-            if (errF) return next(errF);
+          // Sinon, pour chaque candidature, on supprime d’abord ses fichiers, puis la candidature
+          const candIds = candRows.map((r) => r.id);
+          let j = 0;
 
-            // b) Supprimer la candidature elle-même
-            candidatModel.supprimerCandidature(candIdCourante, (errC) => {
-              if (errC) return next(errC);
-              // Passer à la candidature suivante
-              traiterCandidature();
+          function traiterCandidature() {
+            if (j >= candIds.length) {
+              // Toutes les candidatures de cette offre traitées → supprimer l’offre
+              return offreModel.supprimerOffre(numeroCourant, (errOff2) => {
+                if (errOff2) return next(errOff2);
+                return traiterOffre(i + 1);
+              });
+            }
+
+            const candIdCourante = candIds[j++];
+            // a) Supprimer les fichiers de cette candidature
+            fichierModel.supprimerByCandidature(candIdCourante, (errF) => {
+              if (errF) return next(errF);
+
+              // b) Supprimer la candidature elle-même
+              candidatModel.supprimerCandidature(candIdCourante, (errC) => {
+                if (errC) return next(errC);
+                // Passer à la candidature suivante
+                traiterCandidature();
+              });
             });
-          });
+          }
+          traiterCandidature();
         }
-        traiterCandidature();
-      });
+      );
     }
 
     // Lancer la boucle sur la première offre
@@ -247,7 +262,7 @@ router.post('/supprimerFdP/:id', (req, res, next) => {
   });
 });
 
-router.get('/visuCandidats/:numero', (req, res, next) => {
+router.get("/visuCandidats/:numero", (req, res, next) => {
   if (!req.session.userID) {
     return res.redirect("/connexion");
   }
@@ -257,23 +272,24 @@ router.get('/visuCandidats/:numero', (req, res, next) => {
   // 1) Charger les détails de l'offre (avec fiche de poste jointe)
   offreModel.readFromNumero_FdP(numero, (err, fiche) => {
     if (err) return next(err);
-    if (!fiche) return res.status(404).send('Offre non trouvée');
+    if (!fiche) return res.status(404).send("Offre non trouvée");
 
     // 2) Charger les candidats liés
     candidatModel.readByOffre(numero, (err, candidats) => {
       if (err) return next(err);
 
       // 3) Rendre la vue
-      res.render('recruteur/visuCandidats', {
-        title:   'Visualisation des candidats',
-        fiche,   // contient intitule, description, etc.
-        candidats
+      res.render("recruteur/visuCandidats", {
+        title: "Visualisation des candidats",
+        fiche, // contient intitule, description, etc.
+        candidats,
+        isAdmin: req.session.isAdmin,
       });
     });
   });
 });
 
-router.get('/detailCandidat/:numero/:utilisateurId', (req, res, next) => {
+router.get("/detailCandidat/:numero/:utilisateurId", (req, res, next) => {
   if (!req.session.userID) {
     return res.redirect("/connexion");
   }
@@ -283,101 +299,110 @@ router.get('/detailCandidat/:numero/:utilisateurId', (req, res, next) => {
   // 1) Charger les infos du candidat
   utilisateurModel.readFromId(utilisateurId, (err, candidat) => {
     if (err) return next(err);
-    if (!candidat) return res.status(404).send('Candidat non trouvé');
+    if (!candidat) return res.status(404).send("Candidat non trouvé");
 
     // 2) Trouver la candidature correspondante
     candidatModel.readByUserOffre(utilisateurId, numero, (err, candidature) => {
       if (err) return next(err);
-      if (!candidature) return res.status(404).send('Candidature non trouvée');
+      if (!candidature) return res.status(404).send("Candidature non trouvée");
 
       // 3) Charger les fichiers liés
       fichierModel.readByCandidature(candidature.id, (err, fichiers) => {
         if (err) return next(err);
 
         // 4) Rendre la vue
-        res.render('recruteur/detailCandidat', {
-          title:     'Détail du candidat',
-          candidat,                // nom, mail, telephone, ...
-          candidature,             // id, date_candidature
-          fichiers                 // liste de { id, nom_fichier }
+        res.render("recruteur/detailCandidat", {
+          title: "Détail du candidat",
+          candidat, // nom, mail, telephone, ...
+          candidature, // id, date_candidature
+          fichiers, // liste de { id, nom_fichier }
+          isAdmin: req.session.isAdmin,
         });
       });
     });
   });
 });
 
-router.get('/gestionFdP', (req, res, next) => {
-    if (!req.session.userID) {
-      return res.redirect("/connexion");
-    }
-    fichePosteModel.readAll((err, fiches) => {
-      if (err) return next(err);
-      res.render('recruteur/gestionFdP', {
-        title: 'Gestion des fiches de postes',
-        fiches
-      });
+router.get("/gestionFdP", (req, res, next) => {
+  if (!req.session.userID) {
+    return res.redirect("/connexion");
+  }
+  fichePosteModel.readAll((err, fiches) => {
+    if (err) return next(err);
+    res.render("recruteur/gestionFdP", {
+      title: "Gestion des fiches de postes",
+      fiches,
+      isAdmin: req.session.isAdmin,
     });
   });
+});
 
-
-router.get('/ajoutOffre', (req, res, next) => {
+router.get("/ajoutOffre", (req, res, next) => {
   if (!req.session.userID) {
     return res.redirect("/connexion");
   }
 
   fichePosteModel.readAll((err, fiches) => {
     if (err) return next(err);
-    res.render('recruteur/ajoutOffre', {
-      title : 'Ajouter une offre',
-      fiches
+    res.render("recruteur/ajoutOffre", {
+      title: "Ajouter une offre",
+      fiches,
+      isAdmin: req.session.isAdmin,
     });
   });
 });
 
-router.post('/ajoutOffre', (req, res, next) => {
+router.post("/ajoutOffre", (req, res, next) => {
   const {
     date_validite,
     pieces_demandees,
     nombre_pieces_demandees,
-    fiche_poste
+    fiche_poste,
   } = req.body;
 
   user_id = req.session.userID;
 
-  if (!user_id || !date_validite || !pieces_demandees ||
-      !nombre_pieces_demandees || !fiche_poste) {
-    return res.status(400).send('Champs manquants.');
+  if (
+    !user_id ||
+    !date_validite ||
+    !pieces_demandees ||
+    !nombre_pieces_demandees ||
+    !fiche_poste
+  ) {
+    return res.status(400).send("Champs manquants.");
   }
 
-  offreModel.insererOffre({
-    etat: 'publié',
-    date_validite,
-    pieces_demandees,
-    nombre_pieces_demandees,
-    fiche_poste,
-    recruteur: user_id
-  }, (err) => {
-    if (err) return next(err);
-    res.redirect('/recruteur/recrAccueil');
-  });
+  offreModel.insererOffre(
+    {
+      etat: "publié",
+      date_validite,
+      pieces_demandees,
+      nombre_pieces_demandees,
+      fiche_poste,
+      recruteur: user_id,
+    },
+    (err) => {
+      if (err) return next(err);
+      res.redirect("/recruteur/recrAccueil");
+    }
+  );
 });
 
-
-router.post('/deciderCandidature', (req, res, next) => {
+router.post("/deciderCandidature", (req, res, next) => {
   const { candidatureId, decision } = req.body;
-  if (!['accepte','refuse'].includes(decision)) {
-    return res.status(400).send('Décision invalide');
+  if (!["accepte", "refuse"].includes(decision)) {
+    return res.status(400).send("Décision invalide");
   }
-  candidatModel.updateStatut(candidatureId, decision, err => {
+  candidatModel.updateStatut(candidatureId, decision, (err) => {
     if (err) return next(err);
     // redirige vers la même page de visualisation
-    res.redirect('back');
+    res.redirect("back");
   });
 });
 
-router.get('/monOrganisation', (req, res, next) => {
+router.get("/monOrganisation", (req, res, next) => {
   const id = req.session.userID;
-  if (!id) return res.redirect('/connexion');
+  if (!id) return res.redirect("/connexion");
 
   recruteurModel.readFromId(id, (err, rec) => {
     if (err) return next(err);
@@ -386,25 +411,25 @@ router.get('/monOrganisation', (req, res, next) => {
     organisationModel.readAllTypes((errT, types) => {
       if (errT) return next(errT);
 
-      res.render('recruteur/monOrganisation', {
-        title:     'Gérer mon organisation',
+      res.render("recruteur/monOrganisation", {
+        title: "Gérer mon organisation",
         recruteur: rec,
-        types
+        types,
+        isAdmin: req.session.isAdmin,
       });
     });
   });
 });
 
-router.post('/monOrganisation', (req, res, next) => {
+router.post("/monOrganisation", (req, res, next) => {
   const { siren, nom, siege_social, type } = req.body;
   organisationModel.updateOrganisationDetails(
     { siren, nom, siege_social, type },
-    err => {
+    (err) => {
       if (err) return next(err);
-      res.redirect('/recruteur/recrAccueil');
+      res.redirect("/recruteur/recrAccueil");
     }
   );
 });
-
 
 module.exports = router;

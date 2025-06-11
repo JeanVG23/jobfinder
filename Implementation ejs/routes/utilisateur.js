@@ -9,10 +9,14 @@ const fichierModel = require("../model/fichier.js");
 const path = require("path");
 const fs = require("fs");
 
-const {
-  upload,
-  supprimerDossierCandidature
-} = require("../upload");
+const { upload, supprimerDossierCandidature } = require("../upload");
+
+router.use((req, res, next) => {
+  if (!req.session) {
+    return res.redirect("/connexion");
+  }
+  next();
+});
 
 router.get("/", function (req, res, next) {
   res.send("respond with a resource");
@@ -32,6 +36,7 @@ router.get("/userAccueil", function (req, res, next) {
           offers: result,
           offres_avec_candidature: offres,
           isRecruteur: req.session.isRecruteur,
+          isAdmin: req.session.isAdmin,
         });
       }
     );
@@ -90,17 +95,17 @@ router.get("/userAccueil/descriptifOffre/:numero", function (req, res, next) {
         title: "Descriptif de l'offre",
         offer,
         isRecruteur: req.session.isRecruteur,
-        alreadyCandidate,    // true si déjà postulé
+        alreadyCandidate,
+        isAdmin: req.session.isAdmin,
       });
     });
   });
 });
 
-
 router.get("/gestionCandidature", (req, res, next) => {
   const userId = req.session.userID;
   if (!userId) {
-    return res.redirect('/connexion');
+    return res.redirect("/connexion");
   }
   candidatureModel.readByUser(userId, (err, liste) => {
     if (err) return next(err);
@@ -108,15 +113,16 @@ router.get("/gestionCandidature", (req, res, next) => {
       title: "Gestion de mes candidatures",
       cands: liste,
       isRecruteur: req.session.isRecruteur,
+      isAdmin: req.session.isAdmin,
     });
   });
 });
 
-router.post('/gestionCandidature/:id/delete', (req, res, next) => {
+router.post("/gestionCandidature/:id/delete", (req, res, next) => {
   const candId = Number(req.params.id);
   const userId = req.session?.userID;
   if (!userId) {
-    return res.redirect('/connexion');
+    return res.redirect("/connexion");
   }
 
   // 1) Supprimer les lignes Fichier en BDD
@@ -127,13 +133,13 @@ router.post('/gestionCandidature/:id/delete', (req, res, next) => {
     candidatureModel.supprimerCandidature(candId, (err2) => {
       if (err2) return next(err2);
       supprimerDossierCandidature(candId);
-      return res.redirect('/utilisateur/gestionCandidature');
+      return res.redirect("/utilisateur/gestionCandidature");
     });
   });
 });
 
 router.get("/devenirRecr", (req, res, next) => {
-    if (!req.session.userID) {
+  if (!req.session.userID) {
     return res.redirect("/connexion");
   }
   organisationModel.readall((err, orgs) => {
@@ -144,26 +150,27 @@ router.get("/devenirRecr", (req, res, next) => {
       orgs,
       query: req.query,
       isRecruteur: req.session.isRecruteur,
+      isAdmin: req.session.isAdmin,
     });
   });
 });
 
-router.post('/rejoindreOrga', (req, res, next) => {
-  const siren  = req.body.organisation_siren;
+router.post("/rejoindreOrga", (req, res, next) => {
+  const siren = req.body.organisation_siren;
   const userId = req.session.userID;
   if (!userId) {
-    return res.redirect('/connexion');
+    return res.redirect("/connexion");
   }
 
   if (!siren || !userId) {
-    return res.status(400).send('Données manquantes.');
+    return res.status(400).send("Données manquantes.");
   }
 
   recruteurModel.rejoindre(userId, siren, (err) => {
     if (err) return next(err);
 
-    req.session.role = 'recruteur';           
-    res.redirect('/recruteur/recrAccueil');  
+    req.session.role = "recruteur";
+    res.redirect("/utilisateur/userAccueil");
   });
 });
 
@@ -210,6 +217,7 @@ router.get("/userAccueil/formCandidature/:numero", (req, res, next) => {
       cand: null,
       files: [],
       isRecruteur: req.session.isRecruteur,
+      isAdmin: req.session.isAdmin,
     });
   });
 });
@@ -220,7 +228,6 @@ router.get("/modifCandidature/:id", (req, res, next) => {
   if (!req.session.userID) {
     return res.redirect("/connexion");
   }
-
 
   // 1) on récupère d’abord la candidature
   candidatureModel.readById(candId, (err, cand) => {
@@ -252,6 +259,7 @@ router.get("/modifCandidature/:id", (req, res, next) => {
           cand, // candidature={id, date,…, numero_offre}
           files, // [{ id, nom_fichier }, …]
           isRecruteur: req.session.isRecruteur,
+          isAdmin: req.session.isAdmin,
         });
       });
     });
@@ -300,14 +308,12 @@ router.post("/candidater", upload.array("pieces", 10), (req, res, next) => {
 
     const ops = files.map((f) => {
       const newPath = path.join(destDir, f.filename);
-      return fs.promises
-        .rename(f.path, newPath)
-        .then(() =>
-          fichierModel.insererFichier({
-            candidature: idCand,
-            nom_fichier: f.filename,
-          })
-        );
+      return fs.promises.rename(f.path, newPath).then(() =>
+        fichierModel.insererFichier({
+          candidature: idCand,
+          nom_fichier: f.filename,
+        })
+      );
     });
 
     Promise.all(ops)
@@ -316,9 +322,9 @@ router.post("/candidater", upload.array("pieces", 10), (req, res, next) => {
   });
 });
 
-router.get('/monProfil', (req, res, next) => {
+router.get("/monProfil", (req, res, next) => {
   const userId = req.session.userID;
-  if (!userId) return res.redirect('/connexion');
+  if (!userId) return res.redirect("/connexion");
 
   // 1) infos de base
   utilisateurModel.readFromId(userId, (err, user) => {
@@ -329,42 +335,42 @@ router.get('/monProfil', (req, res, next) => {
     recruteurModel.readFromId(userId, (err2, recr) => {
       if (err2) return next(err2);
 
-      const isRecruteur        = !!recr;
+      const isRecruteur = !!recr;
       const organisation_siren = recr ? recr.organisation_siren : null;
-      const organisation_nom   = recr ? recr.organisation_nom   : null;
+      const organisation_nom = recr ? recr.organisation_nom : null;
 
-      res.render('utilisateur/monProfil', {
-        title:               'Mon profil',
+      res.render("utilisateur/monProfil", {
+        title: "Mon profil",
         user,
         isRecruteur,
         organisation_siren,
         organisation_nom,
         recr,
+        isAdmin: req.session.isAdmin,
       });
     });
   });
 });
 
-
-router.post('/monProfil', (req, res, next) => {
+router.post("/monProfil", (req, res, next) => {
   const userId = req.session.userID;
-  if (!userId) return res.redirect('/connexion');
+  if (!userId) return res.redirect("/connexion");
 
   const { nom, mail, telephone, action } = req.body;
 
   // 1) mise à jour des infos de base
-  utilisateurModel.update(userId, nom, mail, telephone, errU => {
+  utilisateurModel.update(userId, nom, mail, telephone, (errU) => {
     if (errU) return next(errU);
 
     // 2) si on a cliqué sur "Quitter organisation", on supprime le recruteur
-    if (action === 'quit') {
-      return recruteurModel.refuserRecruteur(userId, errR => {
+    if (action === "quit") {
+      return recruteurModel.refuserRecruteur(userId, (errR) => {
         if (errR) return next(errR);
         req.session.isRecruteur = false;
-        res.redirect('/utilisateur/monProfil');
+        res.redirect("/utilisateur/monProfil");
       });
     }
-    res.redirect('/utilisateur/monProfil');
+    res.redirect("/utilisateur/monProfil");
   });
 });
 

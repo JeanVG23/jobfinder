@@ -1,77 +1,108 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8"/>
-  <title><%= title %></title>
-  <link rel="stylesheet" href="/stylesheets/layout.css"/>
-  <link rel="stylesheet" href="/stylesheets/style.css"/>
-</head>
-<body>
-  <%- include('../partials/headerUtilisateur') %>
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/layout.css" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <%- include('../partials/headerUtilisateur') %>
 
-  <main>
-    <form id="form-profil" action="/utilisateur/monProfil" method="post">
+    <main>
+      <form id="form-profil" action="/utilisateur/monProfil" method="post">
         <div class="description-container">
-            <h2><%= title %></h2>
+          <h2><%= title %></h2>
 
-      <!-- Nom, mail, téléphone -->
-      <div class="form-group">
-        <label for="nom">Nom :</label>
-        <input id="nom" name="nom" type="text" value="<%= user.nom %>" required>
-      </div>
+          <!-- Nom, mail, téléphone -->
+          <div class="form-group">
+            <label for="nom">Nom :</label>
+            <input
+              id="nom"
+              name="nom"
+              type="text"
+              value="<%= user.nom %>"
+              required
+            />
+          </div>
 
-      <div class="form-group">
-        <label for="mail">Email :</label>
-        <input id="mail" name="mail" type="email" value="<%= user.mail %>" required>
-      </div>
+          <div class="form-group">
+            <label for="mail">Email :</label>
+            <input
+              id="mail"
+              name="mail"
+              type="email"
+              value="<%= user.mail %>"
+              required
+            />
+          </div>
 
-      <div class="form-group">
-        <label for="telephone">Téléphone :</label>
-        <input id="telephone" name="telephone" type="tel" value="<%= user.telephone %>">
-      </div>
+          <div class="form-group">
+            <label for="telephone">Téléphone :</label>
+            <input
+              id="telephone"
+              name="telephone"
+              type="tel"
+              value="<%= user.telephone %>"
+            />
+          </div>
 
-      <!-- Section Organisation (si recruteur) -->
-      <% if (isRecruteur && recr.status === "validé") { %>
-        <!-- Container à deux colonnes : infos à gauche, bouton à droite -->
-        <div class="dual-info-container">
+          <!-- Section Organisation (si recruteur) -->
+          <% if (isRecruteur && recr.status === "validé") { %>
+          <!-- Container à deux colonnes : infos à gauche, bouton à droite -->
+          <div class="dual-info-container">
             <!-- Colonne de gauche : affichage des infos -->
             <div class="dual-info-section">
-            <div class="info-line">
+              <div class="info-line">
                 <strong>SIREN :</strong>
                 <span><%= organisation_siren %></span>
-            </div>
-            <div class="info-line">
+              </div>
+              <div class="info-line">
                 <strong>Nom :</strong>
                 <span><%= organisation_nom %></span>
-            </div>
+              </div>
             </div>
 
             <!-- Colonne de droite : bouton quitter -->
-            <div class="dual-info-section" style="display: flex; align-items: center; justify-content: center;">
-            <form action="/utilisateur/monProfil" method="post" 
-                    onsubmit="return confirm('Êtes-vous sûr de vouloir quitter votre organisation ?');">
-                <input type="hidden" name="action" value="quit">
+            <div
+              class="dual-info-section"
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <form
+                action="/utilisateur/monProfil"
+                method="post"
+                onsubmit="return confirm('Êtes-vous sûr de vouloir quitter votre organisation ?');"
+              >
+                <input type="hidden" name="action" value="quit" />
                 <button type="submit" class="btn btn-refuse">
-                Quitter l’organisation
+                  Quitter l’organisation
                 </button>
-            </form>
+              </form>
             </div>
+          </div>
+          <% } %>
+
+          <!-- Enregistrer & Annuler -->
+          <div class="action-buttons">
+            <button type="submit" class="btn btn-accept">
+              Enregistrer mes infos
+            </button>
+            <button
+              type="button"
+              class="btn btn-cancel"
+              onclick="window.location.href='/utilisateur/userAccueil';"
+            >
+              Annuler
+            </button>
+          </div>
         </div>
-        <% } %>
+      </form>
+    </main>
 
-
-      <!-- Enregistrer & Annuler -->
-      <div class="action-buttons">
-        <button type="submit" class="btn btn-accept">Enregistrer mes infos</button>
-        <button type="button" class="btn btn-cancel"
-                onclick="window.location.href='/utilisateur/userAccueil';">
-          Annuler
-        </button>
-      </div>
-    </div>
-    </form>
-  </main>
-
-  <%- include('../partials/footer') %>
-</body>
+    <%- include('../partials/footer') %>
+  </body>
 </html>
