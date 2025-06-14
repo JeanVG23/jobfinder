@@ -178,7 +178,7 @@ module.exports = {
            WHERE mail = ?
         `;
     db.query(sql, mail, function (err, rows) {
-      if (err) callback(err, null);
+      if(err) throw err;
       const ok = rows.length === 1 && rows[0].mdp === password;
       callback(ok, rows.length > 0 ? rows[0].id : false);
     });

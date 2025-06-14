@@ -24,6 +24,8 @@ describe('Admin routes', () => {
       if (userEmail) {
         req.session.userID = 1;
         req.session.user   = userEmail;
+        // passer le guard isAdmin
+        req.session.isAdmin = true;
       }
       next();
     });
@@ -500,7 +502,7 @@ describe('POST /admin/adminAccueil/modifUtilisateur', () => {
     app.use(bodyParser.urlencoded({ extended: false }));
     // stub session as “logged in”
     app.use((req, res, next) => {
-      req.session = { userID: 1, user: 'admin@example.com' };
+      req.session = { userID: 1, user: 'admin@example.com', isAdmin: true };
       next();
     });
     // mount router

@@ -273,7 +273,7 @@ describe('Routes Utilisateur', () => {
       const app = buildApp({ userID: 9, isRecruteur: false, session: {} });
       const res = await request(app).post('/utilisateur/rejoindreOrga').send('organisation_siren=999');
       expect(res.status).toBe(302);
-      expect(res.headers.location).toBe('/recruteur/recrAccueil');
+      expect(res.headers.location).toBe('/utilisateur/userAccueil');
     });
   });
 

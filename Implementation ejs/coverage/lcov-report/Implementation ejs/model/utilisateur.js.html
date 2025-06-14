@@ -30,9 +30,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">86% </span>
+                <span class="strong">84.61% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>43/50</span>
+                <span class='fraction'>44/52</span>
             </div>
         
             
@@ -371,7 +371,9 @@
 <a name='L306'></a><a href='#L306'>306</a>
 <a name='L307'></a><a href='#L307'>307</a>
 <a name='L308'></a><a href='#L308'>308</a>
-<a name='L309'></a><a href='#L309'>309</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">5x</span>
+<a name='L309'></a><a href='#L309'>309</a>
+<a name='L310'></a><a href='#L310'>310</a>
+<a name='L311'></a><a href='#L311'>311</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-yes">5x</span>
@@ -617,12 +619,13 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -675,6 +678,7 @@
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -682,10 +686,10 @@
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">var db = require("./connexion.js");
 &nbsp;
 const administrateurModel = require("./administrateur.js");
-const candidatModel       = require("./candidat.js");
-const fichierModel        = require("./fichier.js");
-const recruteurModel      = require("./recruteur.js");
-const offreModel          = require("./offre.js");
+const candidatModel = require("./candidat.js");
+const fichierModel = require("./fichier.js");
+const recruteurModel = require("./recruteur.js");
+const offreModel = require("./offre.js");
 &nbsp;
 module.exports = {
   readfromname: function (name, callback) {
@@ -765,7 +769,7 @@ module.exports = {
       function (err, result) {
         if (err) throw err;
         callback(result);
-      } // signature (err, results)
+      }
     );
   },
 &nbsp;
@@ -859,9 +863,9 @@ module.exports = {
            WHERE mail = ?
         `;
     db.query(sql, mail, function (err, rows) {
-      if (err) throw err;
+      if(err) throw err;
       const ok = rows.length === 1 &amp;&amp; rows[0].mdp === password;
-      callback(ok, rows[0].id);
+      callback(ok, rows.length &gt; 0 ? rows[0].id : <span class="branch-1 cbranch-no" title="branch not covered" >false)</span>;
     });
   },
 &nbsp;
@@ -877,20 +881,20 @@ module.exports = {
     );
   },
 &nbsp;
-    update: function (id, nom, mail, telephone, callback) {
-      db.query(
-        `
+  update: function (id, nom, mail, telephone, callback) {
+    db.query(
+      `
         UPDATE Utilisateur
           SET nom = ?, mail = ?, telephone = ?
         WHERE id = ?
         `,
-        [nom, mail, telephone, id],
-        function (err, result) {
-          if (err) return callback(err);
-          callback(null, result);
-        }
-      );
-    },
+      [nom, mail, telephone, id],
+      function (err, result) {
+        if (err) return callback(err);
+        callback(null, result);
+      }
+    );
+  },
 &nbsp;
   ajoutCandidature: function (userID, offerID, callback) {
     db.query(
@@ -923,21 +927,22 @@ module.exports = {
     );
   },
 &nbsp;
-&nbsp;
-  deleteUserCascade: function(userId, callback) {
+  deleteUserCascade: function (userId, callback) {
     // 1) Vérifier si userId est un administrateur
     administrateurModel.readall((errAdmins, adminRows) =&gt; {
       <span class="missing-if-branch" title="if path not taken" >I</span>if (errAdmins) <span class="cstat-no" title="statement not covered" >return callback(errAdmins);</span>
-      const adminIds = adminRows.map(r =&gt; r.id);
+      const adminIds = adminRows.map((r) =&gt; r.id);
       if (adminIds.includes(userId)) {
-        return callback(new Error("Impossible de supprimer un administrateur."));
+        return callback(
+          new Error("Impossible de supprimer un administrateur.")
+        );
       }
 &nbsp;
       // 2) Supprimer toutes les candidatures (et leurs fichiers) de cet utilisateur
       const sqlCands = "SELECT id FROM Candidature WHERE utilisateur = ?";
       db.query(sqlCands, [userId], (errC1, candRows) =&gt; {
         if (errC1) return callback(errC1);
-        const candIds = candRows.map(r =&gt; r.id);
+        const candIds = candRows.map((r) =&gt; r.id);
 &nbsp;
         let idxCand = 0;
         const purgeUneCandidature = () =&gt; {
@@ -963,10 +968,10 @@ module.exports = {
         recruteurModel.readFromId(userId, (errRecr, recrRow) =&gt; {
           <span class="missing-if-branch" title="if path not taken" >I</span>if (errRecr) <span class="cstat-no" title="statement not covered" >return callback(errRecr);</span>
           if (!recrRow) {
-            // Pas recruteur → passer directement à la suppression de l’utilisateur
+            // Pas recruteur  =&gt; passer directement à la suppression de l’utilisateur
             return étapeSupprimerUtilisateur();
           }
-          // C’est un recruteur → supprimer toutes ses offres (en cascade)
+          // C’est un recruteur =&gt; supprimer toutes ses offres (en cascade)
           offreModel.supprimerOffresParRecruteur(userId, (errOff) =&gt; {
             <span class="missing-if-branch" title="if path not taken" >I</span>if (errOff) <span class="cstat-no" title="statement not covered" >return callback(errOff);</span>
             // Puis supprimer la ligne dans Recruteur
@@ -986,15 +991,16 @@ module.exports = {
         });
       }
     });
-  }
-};</pre></td></tr></table></pre>
+  },
+};
+&nbsp;</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-06-11T09:45:55.096Z
+                at 2025-06-14T15:56:27.127Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

@@ -49,6 +49,7 @@ router.post("/connexion", (req, res, next) => {
 
       if (isAdmin) {
         req.session.isAdmin = true;
+        return res.redirect("/admin/adminAccueil");
       }
 
       authModel.isRecruteur(userID, (err2, isRec) => {
@@ -56,11 +57,6 @@ router.post("/connexion", (req, res, next) => {
 
         if (isRec) {
           req.session.isRecruteur = true;
-        }
-        if (req.session.isAdmin) {
-          return res.redirect("/admin/adminAccueil");
-        }
-        if (req.session.isRecruteur) {
           return res.redirect("/recruteur/recrAccueil");
         }
         return res.redirect("/utilisateur/userAccueil");

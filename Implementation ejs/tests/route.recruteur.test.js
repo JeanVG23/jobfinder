@@ -28,6 +28,9 @@ describe('Routes recruteur', () => {
     // stub session
     app.use((req, res, next) => {
       req.session = { ...sessionData };
+      if (req.session.userID) {
+        req.session.isRecruteur = true; // simule un recruteur authentifié
+      }
       next();
     });
     // stub render
@@ -47,7 +50,7 @@ describe('Routes recruteur', () => {
 
   describe('GET /recruteur/', () => {
     it('répond avec "respond with a resource"', async () => {
-      const app = buildApp();
+      const app = buildApp({ userID: 1 });
       const res = await request(app).get('/recruteur/');
       expect(res.status).toBe(200);
       expect(res.text).toBe('respond with a resource');
@@ -58,8 +61,8 @@ describe('Routes recruteur', () => {
     it('redirige vers connexion si pas authentifié', async () => {
       const app = buildApp(); // session vide
       const res = await request(app).get('/recruteur/recrAccueil');
-      expect(res.status).toBe(200);
-      expect(res.text).toBe('connexion');
+      expect(res.status).toBe(302);
+      expect(res.headers.location).toBe('/connexion');
     });
 
     it('500 si readItems renvoie une erreur', async () => {

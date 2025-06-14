@@ -169,7 +169,7 @@ router.post("/rejoindreOrga", (req, res, next) => {
   recruteurModel.rejoindre(userId, siren, (err) => {
     if (err) return next(err);
 
-    req.session.role = "recruteur";
+    req.session.isRecruteur = true;
     res.redirect("/utilisateur/userAccueil");
   });
 });
