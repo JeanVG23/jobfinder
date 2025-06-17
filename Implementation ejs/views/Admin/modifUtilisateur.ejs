@@ -64,7 +64,7 @@
               <% organisations.forEach(function(org) { %>
                 <option
                   value="<%= org.siren %>"
-                  <% if (utilisateur.organisation_siren === org.siren) { %> selected <% } %>
+                  <%= org.siren === utilisateur.organisation_siren ? 'selected' : '' %>
                 >
                   <%= org.siren %> – <%= org.nom %>
                 </option>
@@ -72,17 +72,19 @@
             </select>
           </div>
 
-          <div class="form-group">
-            <div class="checkbox-group">
-              <input
-                type="checkbox"
-                id="adminRole"
-                name="adminRole"
-                <% if (utilisateur.isAdmin) { %> checked <% } %>
-              />
-              <label for="adminRole">Attribuer rôle administrateur</label>
+          <% if (!utilisateur.isAdmin || utilisateur.id === currentAdminId) { %>
+            <div class="form-group">
+              <div class="checkbox-group">
+                <input
+                  type="checkbox"
+                  id="adminRole"
+                  name="adminRole"
+                  <%= utilisateur.isAdmin ? "checked" : "" %>
+                />
+                <label for="adminRole">Attribuer rôle administrateur</label>
+              </div>
             </div>
-          </div>
+          <% } %>
 
           <div class="action-buttons">
             <button type="submit" class="btn btn-accept">Valider</button>

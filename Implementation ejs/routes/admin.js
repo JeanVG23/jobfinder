@@ -5,6 +5,7 @@ const organisationModel = require("../model/organisation.js");
 const recruteurModel = require("../model/recruteur.js");
 const administrateurModel = require("../model/administrateur.js");
 const authentificationModel = require("../model/authentification.js");
+const offreModel = require("../model/offre.js")
 
 router.use((req, res, next) => {
   if (!req.session || !req.session.isAdmin) {
@@ -93,7 +94,7 @@ router.post("/adminAccueil/supprimerUtilisateur/:id", (req, res, next) => {
   });
 });
 
-router.get("/adminAccueil/modifUtilisateur/:id", function (req, res, next) {
+router.get("/adminAccueil/modifUtilisateur/:id", (req, res, next) => {
   if (!req.session.userID) {
     return res.redirect("/connexion");
   }
@@ -105,40 +106,44 @@ router.get("/adminAccueil/modifUtilisateur/:id", function (req, res, next) {
 
   utilisateurModel.readFromId(id, (errUser, user) => {
     if (errUser) return next(errUser);
-    if (!user) return res.status(404).send("Utilisateur non trouvé.");
+    if (!user)    return res.status(404).send("Utilisateur non trouvé.");
 
     recruteurModel.readFromId(id, (errRecr, recr) => {
       if (errRecr) return next(errRecr);
-      const organisation_siren = recr ? recr.organisation : "";
+
+      const organisation_siren = recr ? recr.organisation_siren : "";
 
       administrateurModel.readall((errAdmins, adminRows) => {
         if (errAdmins) return next(errAdmins);
-        const adminIds = adminRows.map((a) => a.id);
-        const isAdmin = adminIds.includes(id);
+        const adminIds = adminRows.map(a => a.id);
+        const isAdmin  = adminIds.includes(id);
 
         organisationModel.readall((errOrga, organisations) => {
           if (errOrga) return next(errOrga);
 
           const utilisateur = {
-            id: user.id,
-            nom: user.nom,
-            mail: user.mail,
+            id,
+            nom:       user.nom,
+            mail:      user.mail,
             telephone: user.telephone,
-            organisation_siren, // "" ou le siren actuel
-            isAdmin, // true/false
+            organisation_siren,
+            isAdmin
           };
 
           res.render("admin/modifUtilisateur", {
-            title: "Modification d'un utilisateur",
+            title:           "Modification d'un utilisateur",
             utilisateur,
             organisations,
-            isRecruteur: req.session.isRecruteur || false,
+            isRecruteur:     req.session.isRecruteur || false,
+            currentAdminId:  req.session.userID   
           });
         });
       });
     });
   });
 });
+
+
 
 router.get("/adminOrga", function (req, res, next) {
   if (!req.session.userID) {
@@ -215,79 +220,81 @@ router.get("/adminRecruteurs/descriptifRecr/:id", (req, res, next) => {
   });
 });
 
-router.post("/adminAccueil/modifUtilisateur", function (req, res, next) {
-  const id = parseInt(req.body.id, 10);
-  const name = req.body.name;
-  const mail = req.body.mail;
-  const telephone = req.body.telephone;
+router.post("/adminAccueil/modifUtilisateur", (req, res, next) => {
+  const currentAdminId = req.session.userID;
+  const id             = parseInt(req.body.id, 10);
+  const name           = req.body.name;
+  const mail           = req.body.mail;
+  const telephone      = req.body.telephone;
+  const newSiren       = req.body.organisation || "";
+  const wantAdmin      = !!req.body.adminRole;
 
-  const newSiren = req.body.organisation || "";
-  const wantAdmin = !!req.body.adminRole;
+  
+  utilisateurModel.update(id, name, mail, telephone, (err) => {
+    if (err) return next(err);
 
-  // 1) Mettre à jour Utilisateur (nom, mail, téléphone)
-  utilisateurModel.update(id, name, mail, telephone, function (errUpdateUser) {
-    if (errUpdateUser) return next(errUpdateUser);
-
-    // 2) Gérer la partie “Recruteur” selon l’organisation sélectionnée
-    recruteurModel.readFromId(id, function (errRecr, existingRecr) {
+    recruteurModel.readFromId(id, (errRecr, existingRecr) => {
       if (errRecr) return next(errRecr);
-
-      const isRecr = !!existingRecr; // true si l’utilisateur existait déjà comme recruteur
+      const isRecr = !!existingRecr;
 
       function suiteAdmin() {
-        // 3) Gérer la partie “Administrateur” (ajout ou suppression)
         administrateurModel.readall((errAdmins, adminRows) => {
           if (errAdmins) return next(errAdmins);
-          const adminIds = adminRows.map((a) => a.id);
+          const adminIds       = adminRows.map(a => a.id);
           const isAlreadyAdmin = adminIds.includes(id);
 
-          if (wantAdmin) {
-            // si on coche “Admin” et que l’utilisateur n’est pas déjà admin, on insère
-            if (!isAlreadyAdmin) {
-              administrateurModel.insert(id, (errInsertAdmin) => {
-                if (errInsertAdmin) return next(errInsertAdmin);
-                return res.redirect("/admin/adminAccueil");
-              });
-            } else {
-              return res.redirect("/admin/adminAccueil");
-            }
-          } else {
-            // si on décoche “Admin” et que l’utilisateur est dans la table Admin, on supprime
-            if (isAlreadyAdmin) {
-              administrateurModel.supprimerAdministrateur(id, (errDelAdmin) => {
-                if (errDelAdmin) return next(errDelAdmin);
-                return res.redirect("/admin/adminAccueil");
+          if (wantAdmin && !isAlreadyAdmin) {
+            return administrateurModel.insert(id, (errIns) => {
+              if (errIns) return next(errIns);
+              res.redirect("/admin/adminAccueil");
+            });
+          }
+
+          if (!wantAdmin && isAlreadyAdmin) {
+            if (id === currentAdminId) {
+              return administrateurModel.supprimerAdministrateur(id, (errDel) => {
+                if (errDel) return next(errDel);
+                res.redirect("/admin/adminAccueil");
               });
             } else {
               return res.redirect("/admin/adminAccueil");
             }
           }
+
+          res.redirect("/admin/adminAccueil");
         });
       }
 
       if (!newSiren) {
         if (isRecr) {
-          // si l’utilisateur était recruteur, on le supprime de Recruteur
-          recruteurModel.supprimerRecruteur(id, (errDelRecr) => {
-            if (errDelRecr) return next(errDelRecr);
-            return suiteAdmin();
+          return offreModel.supprimerOffresParRecruteur(id, (errOff) => {
+            if (errOff) return next(errOff);
+            recruteurModel.supprimerRecruteur(id, (errDelRecr) => {
+              if (errDelRecr) return next(errDelRecr);
+              suiteAdmin();
+            });
           });
-        } else {
-          return suiteAdmin();
         }
+        return suiteAdmin();
       } else {
+
         if (isRecr) {
-          // déjà recruteur → on met juste à jour sa colonne organisation
-          recruteurModel.updateOrganisation(id, newSiren, (errUpdRecr) => {
-            if (errUpdRecr) return next(errUpdRecr);
-            return suiteAdmin();
-          });
-        } else {
-          recruteurModel.rejoindre(id, newSiren, (errAddRecr) => {
-            if (errAddRecr) return next(errAddRecr);
-            return suiteAdmin();
+          return recruteurModel.updateOrganisation(id, newSiren, (errUpd) => {
+            if (errUpd) return next(errUpd);
+            return recruteurModel.validerRecruteur(id, (errVal) => {
+              if (errVal) return next(errVal);
+              suiteAdmin();
+            });
           });
         }
+
+        return recruteurModel.rejoindre(id, newSiren, (errAdd) => {
+          if (errAdd) return next(errAdd);
+          recruteurModel.validerRecruteur(id, (errVal) => {
+            if (errVal) return next(errVal);
+            suiteAdmin();
+          });
+        });
       }
     });
   });
