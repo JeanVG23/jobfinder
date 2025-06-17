@@ -266,61 +266,93 @@ router.get("/modifCandidature/:id", (req, res, next) => {
   });
 });
 
-router.post("/candidater", upload.array("pieces", 10), (req, res, next) => {
-  const { mode, offre, candId } = req.body;
-  const files = req.files || [];
-  const userid = req.session.userID;
-  if (!userid) {
-    return res.status(401).send("Utilisateur non connecté.");
-  }
+router.post("/candidater",
+  // Appel "manuel" de Multer pour capter l’erreur
+  (req, res, next) => {
+    upload.array("pieces", 10)(req, res, (err) => {
+      if (err) {
+        const { mode, offre: offreId, candId } = req.body;
 
-  if (mode === "create" && (!offre || files.length === 0)) {
-    return res.status(400).send("Champs manquants (offre ou fichiers).");
-  }
-  if (mode === "update" && !candId && files.length === 0) {
-    return res.status(400).send("Rien à mettre à jour.");
-  }
+        // 1.a) on recharge l’objet "offre" depuis la BDD
+        utilisateurModel.readofferfromnumero(offreId, (offre) => {
+          // 1.b) si on est en update, on récupère les fichiers existants
+          const fetchFiles = mode === "update"
+            ? (cb) => candidatureModel.readFiles(candId, (e, files) => cb(files))
+            : (cb) => cb([]);
 
-  function ensureCandidature(cb) {
-    if (mode === "update") {
-      return cb(null, Number(candId));
-    }
-    candidatureModel.insererCandidature(
-      { utilisateur: userid, offre: Number(offre), date: new Date() },
-      (err, insertId) => {
-        if (err) return cb(err);
-        cb(null, insertId);
+          fetchFiles((files) => {
+            return res.status(400).render("utilisateur/formCandidature", {
+              title: mode === "create" ? "Candidater" : "Compléter ma candidature",
+              mode,
+              offre,
+              cand: candId ? { id: candId } : null,
+              files,
+              error: err.message,                // le message d’erreur Multer
+              isRecruteur: req.session.isRecruteur,
+              isAdmin: req.session.isAdmin,
+            });
+          });
+        });
+
+        return;
       }
-    );
-  }
-
-  ensureCandidature((err, idCand) => {
-    if (err) return next(err);
-
-    const destDir = path.join(
-      __dirname,
-      "..",
-      "uploads",
-      "candidatures",
-      String(idCand)
-    );
-    fs.mkdirSync(destDir, { recursive: true });
-
-    const ops = files.map((f) => {
-      const newPath = path.join(destDir, f.filename);
-      return fs.promises.rename(f.path, newPath).then(() =>
-        fichierModel.insererFichier({
-          candidature: idCand,
-          nom_fichier: f.filename,
-        })
-      );
+      // Pas d’erreur Multer => on continue vers le handler principal
+      next();
     });
+  },
 
-    Promise.all(ops)
-      .then(() => res.redirect("/utilisateur/gestionCandidature"))
-      .catch(next);
-  });
-});
+  (req, res, next) => {
+    const { mode, offre, candId } = req.body;
+    const files = req.files || [];
+    const userid = req.session.userID;
+    if (!userid) return res.status(401).send("Utilisateur non connecté.");
+
+    if (mode === "create" && (!offre || files.length === 0)) {
+      return res.status(400).send("Champs manquants (offre ou fichiers).");
+    }
+    if (mode === "update" && !candId && files.length === 0) {
+      return res.status(400).send("Rien à mettre à jour.");
+    }
+
+    function ensureCandidature(cb) {
+      if (mode === "update") return cb(null, Number(candId));
+      candidatureModel.insererCandidature(
+        { utilisateur: userid, offre: Number(offre), date: new Date() },
+        (err, insertId) => {
+          if (err) return cb(err);
+          cb(null, insertId);
+        }
+      );
+    }
+
+    ensureCandidature((err, idCand) => {
+      if (err) return next(err);
+
+      const destDir = path.join(
+        __dirname,
+        "..",
+        "uploads",
+        "candidatures",
+        String(idCand)
+      );
+      fs.mkdirSync(destDir, { recursive: true });
+
+      const ops = files.map((f) => {
+        const newPath = path.join(destDir, f.filename);
+        return fs.promises.rename(f.path, newPath).then(() =>
+          fichierModel.insererFichier({
+            candidature: idCand,
+            nom_fichier: f.filename,
+          })
+        );
+      });
+
+      Promise.all(ops)
+        .then(() => res.redirect("/utilisateur/gestionCandidature"))
+        .catch(next);
+    });
+  }
+);
 
 router.get("/monProfil", (req, res, next) => {
   const userId = req.session.userID;

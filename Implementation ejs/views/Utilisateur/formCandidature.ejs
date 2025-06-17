@@ -6,69 +6,71 @@
     <link rel="stylesheet" href="/stylesheets/layout.css" />
     <link rel="stylesheet" href="/stylesheets/style.css" />
   </head>
-
   <body>
     <%- include('../partials/headerUtilisateur') %>
-
     <main>
-      <!-- En-tête de page -->
       <div class="page-header">
         <h2>
-          <%= mode === 'create' ? `Candidater à : ${offre.intitule_poste}` :
-          `Compléter ma candidature pour : ${offre.intitule_poste}` %>
+          <%= mode === 'create'
+                ? `Candidater à : ${offre.intitule_poste}`
+                : `Compléter ma candidature pour : ${offre.intitule_poste}` %>
         </h2>
       </div>
 
-      <!-- Formulaire de dépôt de candidature -->
       <div class="form-container">
         <form
           action="/utilisateur/candidater"
           method="post"
           enctype="multipart/form-data"
         >
-          <!-- mode & candId pour le POST -->
           <input type="hidden" name="mode" value="<%= mode %>" />
           <% if (mode === 'update') { %>
-          <input type="hidden" name="candId" value="<%= cand.id %>" />
+            <input type="hidden" name="candId" value="<%= cand.id %>" />
           <% } else { %>
-          <input type="hidden" name="offre" value="<%= offre.numero_offre%>" />
+            <input type="hidden" name="offre" value="<%= offre.numero_offre %>" />
           <% } %>
 
-          <!-- zone fichiers déjà déposés -->
           <% if (mode === 'update' && files.length) { %>
-          <h4>Pièces déjà déposées</h4>
-          <ul class="file-list">
-            <% files.forEach(f => { %>
-            <li>
-              <a
-                href="/uploads/candidatures/<%= cand.id %>/<%= f.nom_fichier %>"
-                target="_blank"
-              >
-                <%= f.nom_fichier %>
-              </a>
-              <!-- bouton supprimer fichier -->
-              <form
-                action="/utilisateur/file/<%= f.id %>/delete"
-                method="post"
-                style="display: inline"
-              >
-                <button class="btn-delete" type="submit">Supprimer</button>
-              </form>
-            </li>
-            <% }) %>
-          </ul>
+            <h4>Pièces déjà déposées</h4>
+            <ul class="file-list">
+              <% files.forEach(f => { %>
+                <li>
+                  <a
+                    href="/uploads/candidatures/<%= cand.id %>/<%= f.nom_fichier %>"
+                    target="_blank"
+                  ><%= f.nom_fichier %></a>
+                  <form
+                    action="/utilisateur/file/<%= f.id %>/delete"
+                    method="post"
+                    style="display:inline"
+                  >
+                    <button type="submit" class="btn-delete">Supprimer</button>
+                  </form>
+                </li>
+              <% }) %>
+            </ul>
           <% } %>
 
-          <!-- Ajout de nouvelles pièces -->
           <div class="form-group">
             <label>
-              <%= mode === 'create' ? 'Pièces jointes (max ' +
-              offre.nombre_pieces_demandees + ') :' : 'Ajouter des pièces
-              complémentaires :' %>
+              <%= mode === 'create'
+                    ? `Pièces jointes (max ${offre.nombre_pieces_demandees}) :`
+                    : 'Ajouter des pièces complémentaires :' %>
             </label>
-            <input type="file" name="pieces" multiple <%= mode === 'create' ?
-            'required' : '' %> > <% if (mode === 'create') { %>
-            <small>Formats PDF/DOCX – 5 Mo max chacun</small>
+
+            <!-- Affichage de l’erreur Multer, si présente -->
+            <% if (typeof error !== 'undefined') { %>
+              <small class="error"><%= error %></small>
+            <% } %>
+
+            <input
+              type="file"
+              name="pieces"
+              multiple
+              <%= mode === 'create' ? 'required' : '' %>
+            />
+            <% if (mode === 'create') { %>
+              <small>Formats PDF/DOCX – 5 Mo max chacun</small>
             <% } %>
           </div>
 
@@ -78,9 +80,7 @@
               class="btn btn-cancel"
               type="button"
               onclick="history.back()"
-            >
-              Annuler
-            </button>
+            >Annuler</button>
           </div>
         </form>
       </div>

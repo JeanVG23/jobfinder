@@ -16,6 +16,16 @@ const storage = multer.diskStorage({
   }
 });
 
+const ALLOWED_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.gif', '.pdf', '.doc', '.docx'];
+
+function fileFilter (req, file, cb){
+  const ext = path.extname(file.originalname).toLowerCase();
+  if (!ALLOWED_EXTENSIONS.includes(ext)){
+    return cb(new Error(`Type de fichier non autorisé : ${ext}`), false);
+  }
+  cb(null, true);
+}
+
 function supprimerDossierCandidature(idCandidature) {
   const dossier = path.join(__dirname, 'uploads', 'candidatures', String(idCandidature));
   if (fs.existsSync(dossier)) {
@@ -38,7 +48,8 @@ function supprimerDossierCandidature(idCandidature) {
 
 const uploadMiddleware = multer({
   storage,
-  limits: { fileSize: 5 * 1024 * 1024 }   // 5 Mo max
+  limits: { fileSize: 5 * 1024 * 1024 },  // 5 Mo max
+  fileFilter
 });
 
 module.exports = {
