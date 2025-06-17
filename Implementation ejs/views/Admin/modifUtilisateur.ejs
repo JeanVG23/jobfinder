@@ -29,6 +29,7 @@
               id="name"
               name="name"
               value="<%= utilisateur.nom %>"
+              maxlength="100"
               required
             />
           </div>
@@ -40,6 +41,7 @@
               id="mail"
               name="mail"
               value="<%= utilisateur.mail %>"
+              pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
               required
             />
           </div>
@@ -51,6 +53,7 @@
               id="telephone"
               name="telephone"
               value="<%= utilisateur.telephone %>"
+              pattern="[0-9]{10}"
             />
           </div>
 
