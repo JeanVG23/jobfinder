@@ -1,53 +1,69 @@
 <!DOCTYPE html>
 <html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Inscription</title>
+    <link rel="stylesheet" href="/stylesheets/layout.css" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <title>Inscription</title>
-  <link rel="stylesheet" href="/stylesheets/layout.css" />
-  <link rel="stylesheet" href="/stylesheets/style.css" />
-</head>
+  <body>
+    <%- include('partials/headerAccueil') %>
 
-<body>
-  <%- include('partials/headerAccueil') %>
+    <main>
+      <div class="form-container">
+        <h2 class="form-title">S'inscrire</h2>
 
-  <main>
-    <div class="form-container">
-      <h2 class="form-title">S'inscrire</h2>
+        <form action="/inscription" method="POST">
+          <!-- Nom d'utilisateur -->
+          <div class="form-group">
+            <label for="nom">Nom d'utilisateur</label>
+            <input type="nom" id="nom" name="nom" maxlength="100" required />
+          </div>
 
-      <form action="/inscription" method="POST">
-        <!-- Nom d'utilisateur -->
-        <div class="form-group">
-          <label for="nom">Nom d'utilisateur</label>
-          <input type="nom" id="nom" name="nom" required />
-        </div>
+          <!-- Email -->
+          <div class="form-group">
+            <label for="mail">Adresse e-mail</label>
+            <input
+              type="email"
+              id="mail"
+              name="mail"
+              maxlength="200"
+              pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+              required
+            />
+          </div>
 
-        <!-- Email -->
-        <div class="form-group">
-          <label for="mail">Adresse e-mail</label>
-          <input type="mail" id="mail" name="mail" required />
-        </div>
+          <!-- Mot de passe -->
+          <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              minlength="8"
+              maxlength="50"
+              required
+            />
+          </div>
 
-        <!-- Mot de passe -->
-        <div class="form-group">
-          <label for="password">Mot de passe</label>
-          <input type="password" id="password" name="password" required />
-        </div>
+          <!-- Téléphone -->
+          <div class="form-group">
+            <label for="telephone">Téléphone</label>
+            <input
+              type="telephone"
+              id="telephone"
+              name="telephone"
+              pattern="[0-9]{10}"
+            />
+          </div>
 
-        <!-- Téléphone -->
-        <div class="form-group">
-          <label for="telephone">Téléphone</label>
-          <input type="telephone" id="telephone" name="telephone" />
-        </div>
-
-        <!-- Bouton d'inscription -->
-        <button type="submit" class="btn">S'inscrire</button>
-      </form>
-    </div>
-  </main>
+          <!-- Bouton d'inscription -->
+          <button type="submit" class="btn">S'inscrire</button>
+        </form>
+      </div>
+    </main>
 
     <%- include('partials/footer') %>
-
-</body>
-
+  </body>
 </html>
