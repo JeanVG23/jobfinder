@@ -178,7 +178,7 @@ module.exports = {
            WHERE mail = ?
         `;
     db.query(sql, mail, function (err, rows) {
-      if(err) throw err;
+      if (err) throw err;
       const ok = rows.length === 1 && rows[0].mdp === password;
       callback(ok, rows.length > 0 ? rows[0].id : false);
     });
@@ -306,5 +306,15 @@ module.exports = {
         });
       }
     });
+  },
+  readFromMail: function (mail, callback) {
+    db.query(
+      "SELECT u.id as id, u.mail as mail FROM Utilisateur u WHERE mail = ?;",
+      [mail],
+      function (err, result) {
+        if (err) throw err;
+        callback(null, result[0] || null);
+      }
+    );
   },
 };

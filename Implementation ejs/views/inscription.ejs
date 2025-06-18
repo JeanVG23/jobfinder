@@ -32,6 +32,9 @@
               pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
               required
             />
+            <% if (locals.error) { %>
+            <div class="alert alert-danger"><%= error %></div>
+            <% } %>
           </div>
 
           <!-- Mot de passe -->

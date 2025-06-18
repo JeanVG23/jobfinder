@@ -17,13 +17,25 @@ router.post("/inscription", (req, res, next) => {
   if (!nom || !mail || !password) {
     return res.status(400).send("Champs manquants.");
   }
-
-  userModel.insererUtilisateur(nom, mail, password, telephone, (err) => {
+  userModel.readFromMail(mail, (err, user) => {
     if (err) {
-      console.error("Erreur lors de l'inscription :", err);
+      console.error("Erreur lors de la vérification de l'email :", err);
       return next(err);
     }
-    return res.redirect("/connexion");
+    if (user) {
+      return res.render("inscription", {
+        title: "Inscription",
+        error: "Cette adresse email est déjà utilisée.",
+        formData: { nom, telephone },
+      });
+    }
+    userModel.insererUtilisateur(nom, mail, password, telephone, (err) => {
+      if (err) {
+        console.error("Erreur lors de l'inscription :", err);
+        return next(err);
+      }
+      return res.redirect("/connexion");
+    });
   });
 }),
   router.get("/connexion", (req, res) => {
