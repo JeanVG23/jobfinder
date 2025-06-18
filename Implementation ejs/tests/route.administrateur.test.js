@@ -8,12 +8,14 @@ jest.mock('../model/utilisateur');
 jest.mock('../model/recruteur');
 jest.mock('../model/authentification');
 jest.mock('../model/organisation');
+jest.mock('../model/offre')
 
 const administrateurModel    = require('../model/administrateur');
 const utilisateurModel       = require('../model/utilisateur');
 const recruteurModel         = require('../model/recruteur');
 const authentificationModel  = require('../model/authentification');
 const organisationModel      = require('../model/organisation');
+const offreModel             = require('../model/offre')
 
 describe('Admin routes', () => {
   function buildApp(userEmail) {
@@ -570,11 +572,13 @@ describe('POST /admin/adminAccueil/modifUtilisateur', () => {
     recruteurModel.readFromId.mockImplementation((id,cb) => cb(null, { organisation:'123' }));
     recruteurModel.supprimerRecruteur.mockImplementation((id,cb) => cb(null));
     administrateurModel.readall.mockImplementation(cb => cb(null, [{ id:1 }]));
+    offreModel.supprimerOffresParRecruteur.mockImplementation((id, cb) => cb(null));
+
     const app = buildApp();
     const res = await request(app)
       .post('/admin/adminAccueil/modifUtilisateur')
       .send('id=2&name=A&mail=a@a&telephone=123'); // newSiren=""
-    expect(recruteurModel.supprimerRecruteur).toHaveBeenCalledWith(2, expect.any(Function));
+    expect(offreModel.supprimerOffresParRecruteur).toHaveBeenCalledWith(2, expect.any(Function));
     expect(res.status).toBe(302);
     expect(res.headers.location).toBe('/admin/adminAccueil');
   });
