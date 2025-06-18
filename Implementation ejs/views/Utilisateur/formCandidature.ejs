@@ -8,28 +8,19 @@
   </head>
   <body>
     <%- include('../partials/headerUtilisateur') %>
-    <main>
-      <div class="page-header">
-        <h2>
-          <%= mode === 'create'
-                ? `Candidater à : ${offre.intitule_poste}`
-                : `Compléter ma candidature pour : ${offre.intitule_poste}` %>
-        </h2>
-      </div>
 
-      <div class="form-container">
-        <form
-          action="/utilisateur/candidater"
-          method="post"
-          enctype="multipart/form-data"
-        >
-          <input type="hidden" name="mode" value="<%= mode %>" />
-          <% if (mode === 'update') { %>
-            <input type="hidden" name="candId" value="<%= cand.id %>" />
-          <% } else { %>
-            <input type="hidden" name="offre" value="<%= offre.numero_offre %>" />
-          <% } %>
+      <main>
+        <div class="page-header">
+          <h2>
+            <%= mode === 'create'
+                  ? `Candidater à : ${offre.intitule_poste}`
+                  : `Compléter ma candidature pour : ${offre.intitule_poste}` %>
+          </h2>
+        </div>
 
+        <div class="form-container">
+
+          <% /* 1) Affichage des fichiers déjà déposés (hors du form parent) */ %>
           <% if (mode === 'update' && files.length) { %>
             <h4>Pièces déjà déposées</h4>
             <ul class="file-list">
@@ -37,54 +28,69 @@
                 <li>
                   <a
                     href="/uploads/candidatures/<%= cand.id %>/<%= f.nom_fichier %>"
-                    target="_blank"
-                  ><%= f.nom_fichier %></a>
+                    target="_blank">
+                    <%= f.nom_fichier %>
+                  </a>
                   <form
                     action="/utilisateur/file/<%= f.id %>/delete"
                     method="post"
                     style="display:inline"
                   >
-                    <button type="submit" class="btn-delete">Supprimer</button>
+                    <button class="btn-delete" type="submit">Supprimer</button>
                   </form>
                 </li>
               <% }) %>
             </ul>
           <% } %>
 
-          <div class="form-group">
-            <label>
-              <%= mode === 'create'
-                    ? `Pièces jointes (max ${offre.nombre_pieces_demandees}) :`
-                    : 'Ajouter des pièces complémentaires :' %>
-            </label>
-
-            <!-- Affichage de l’erreur Multer, si présente -->
-            <% if (typeof error !== 'undefined') { %>
-              <small class="error"><%= error %></small>
+          <% /* 2) Formulaire principal de dépôt / mise à jour */ %>
+          <form
+            action="/utilisateur/candidater"
+            method="post"
+            enctype="multipart/form-data"
+          >
+            <input type="hidden" name="mode" value="<%= mode %>" />
+            <% if (mode === 'update') { %>
+              <input type="hidden" name="candId" value="<%= cand.id %>" />
+            <% } else { %>
+              <input type="hidden" name="offre" value="<%= offre.numero_offre %>" />
             <% } %>
 
-            <input
-              type="file"
-              name="pieces"
-              multiple
-              <%= mode === 'create' ? 'required' : '' %>
-            />
-            <% if (mode === 'create') { %>
-              <small>Formats PDF/DOCX – 5 Mo max chacun</small>
-            <% } %>
-          </div>
+            <div class="form-group">
+              <label>
+                <%= mode === 'create'
+                      ? `Pièces jointes (max ${offre.nombre_pieces_demandees}) :`
+                      : 'Ajouter des pièces complémentaires :' %>
+              </label>
 
-          <div class="action-buttons">
-            <button class="btn btn-accept" type="submit">Enregistrer</button>
-            <button
-              class="btn btn-cancel"
-              type="button"
-              onclick="history.back()"
-            >Annuler</button>
-          </div>
-        </form>
-      </div>
-    </main>
-    <%- include('../partials/footer') %>
+              <% if (typeof error !== 'undefined') { %>
+                <small class="error"><%= error %></small>
+              <% } %>
+
+              <input
+                type="file"
+                name="pieces"
+                multiple
+                <%= mode === 'create' ? 'required' : '' %>
+              />
+              <% if (mode === 'create') { %>
+                <small>Formats PDF/DOCX – 5 Mo max chacun</small>
+              <% } %>
+            </div>
+
+            <div class="action-buttons">
+              <button class="btn btn-accept" type="submit">Enregistrer</button>
+              <button
+                class="btn btn-cancel"
+                type="button"
+                onclick="history.back()"
+              >Annuler</button>
+            </div>
+          </form>
+        </div>
+      </main>
+
+      <%- include('../partials/footer') %>
+
   </body>
 </html>

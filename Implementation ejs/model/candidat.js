@@ -119,7 +119,7 @@ module.exports = {
       });
     },
 
-      getCandidaturesByOffre: function(offreNumero, cb) {
+    getCandidaturesByOffre: function(offreNumero, cb) {
         const sql = 'SELECT id FROM Candidature WHERE offre = ?';
         db.query(sql, [offreNumero], (err, rows) => {
           if (err) return cb(err);
