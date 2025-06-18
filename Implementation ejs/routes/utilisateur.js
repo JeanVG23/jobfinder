@@ -1,5 +1,6 @@
 var express = require("express");
 var router = express.Router();
+const db = require('../model/connexion.js');
 const utilisateurModel = require("../model/utilisateur.js");
 const candidatureModel = require("../model/candidat.js");
 const organisationModel = require("../model/organisation.js");
@@ -144,10 +145,10 @@ router.get("/devenirRecr", (req, res, next) => {
   }
   organisationModel.readall((err, orgs) => {
     if (err) return next(err);
-
+    const validOrgs = orgs.filter(o => o.verification === 'validé');
     res.render("utilisateur/devenirRecr", {
       title: "Devenir Recruteur",
-      orgs,
+      orgs: validOrgs,
       query: req.query,
       isRecruteur: req.session.isRecruteur,
       isAdmin: req.session.isAdmin,
@@ -155,22 +156,46 @@ router.get("/devenirRecr", (req, res, next) => {
   });
 });
 
+
 router.post("/rejoindreOrga", (req, res, next) => {
-  const siren = req.body.organisation_siren;
+  const siren  = req.body.organisation_siren;
   const userId = req.session.userID;
+
   if (!userId) {
     return res.redirect("/connexion");
   }
-
-  if (!siren || !userId) {
+  if (!siren) {
     return res.status(400).send("Données manquantes.");
   }
 
-  recruteurModel.rejoindre(userId, siren, (err) => {
-    if (err) return next(err);
+  recruteurModel.readFromId(userId, (errRead, existingRecr) => {
+    if (errRead) return next(errRead);
 
-    req.session.isRecruteur = true;
-    res.redirect("/utilisateur/userAccueil");
+    if (existingRecr) {
+      recruteurModel.updateOrganisation(userId, siren, (errUpd) => {
+        if (errUpd) return next(errUpd);
+
+        const sql = `
+          UPDATE Recruteur
+             SET organisation = ?, status = 'en_attente'
+           WHERE id = ?
+        `;
+        db.query(sql, [siren, userId], (errStat) => {
+          if (errStat) return next(errStat);
+
+          req.session.isRecruteur = false;
+          res.redirect("/utilisateur/userAccueil");
+        });
+      });
+
+    } else {
+      recruteurModel.rejoindre(userId, siren, (errJoin) => {
+        if (errJoin) return next(errJoin);
+
+        req.session.isRecruteur = false;
+        res.redirect("/utilisateur/userAccueil");
+      });
+    }
   });
 });
 
@@ -403,6 +428,27 @@ router.post("/monProfil", (req, res, next) => {
       });
     }
     res.redirect("/utilisateur/monProfil");
+  });
+});
+
+router.post('/file/:fileId/delete', (req, res, next) => {
+  console.log("blabla")
+  const fileId = Number(req.params.fileId);
+  if (isNaN(fileId)) {
+    return res.status(400).send('ID de fichier invalide.');
+  }
+  fichierModel.readOne(fileId, (err, file) => {
+    if (err) return next(err);
+    if (!file) return res.status(404).send('Fichier introuvable.');
+
+    const dir      = path.join(__dirname, '..', 'uploads', 'candidatures', String(file.candidature));
+    const filePath = path.join(dir, file.nom_fichier);
+    fs.unlink(filePath, unlinkErr => {
+      fichierModel.supprimerById(fileId, dbErr => {
+        if (dbErr) return next(dbErr);
+        res.redirect('back');
+      });
+    });
   });
 });
 

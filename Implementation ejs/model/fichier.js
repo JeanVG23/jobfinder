@@ -29,5 +29,22 @@ supprimerByCandidature: function(idCandidature, cb) {
         cb(null, result);
       }
     );
-  }
+  },
+  supprimerById: function (fileId, cb) {
+    db.query(
+      'DELETE FROM Fichier WHERE id = ?',
+      [fileId],
+      cb
+    );
+  },
+  readOne: function (fileId, cb) {
+    db.query(
+      'SELECT id, candidature, nom_fichier FROM Fichier WHERE id = ?',
+      [fileId],
+      (err, rows) => {
+        if (err) return cb(err);
+        cb(null, rows[0] || null);
+      }
+    );
+  },
 };
