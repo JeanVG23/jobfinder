@@ -70,8 +70,8 @@
               <select id="sortUsers" name="sortUsers">
                 <option value="nomAsc">Intitulé (A-Z)</option>
                 <option value="nomDesc">Intitulé (Z-A)</option>
-                <option value="OrgaAsc">Organisation (A-Z)</option>
-                <option value="OrgaDesc">Organisation (Z-A)</option>
+                <option value="orgaAsc">Organisation (A-Z)</option>
+                <option value="orgaDesc">Organisation (Z-A)</option>
               </select>
             </div>
           </div>
@@ -86,6 +86,8 @@
               id="postuler"
               action="/utilisateur/userAccueil/"
               method="post"
+              data-nom="<%= offer.intitule_poste.toLowerCase() %>"
+              data-orga="<%= offer.nom_organisation.toLowerCase() %>"
             >
               <input
                 type="hidden"
@@ -94,9 +96,7 @@
               />
 
               <div
-                class="item"
-                data-nom="<%= offer.intitule_poste.toLowerCase() %>"
-                data-orga="<%= offer.nom_organisation.toLowerCase() %>"
+                class="item" 
                 data-jobtype="<%= jobType %>"
                 data-salaire="<%= salaire %>"
                 data-rythme="<%= rythme %>"
