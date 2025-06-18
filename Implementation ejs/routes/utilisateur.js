@@ -1,6 +1,6 @@
 var express = require("express");
 var router = express.Router();
-const db = require('../model/connexion.js');
+const db = require("../model/connexion.js");
 const utilisateurModel = require("../model/utilisateur.js");
 const candidatureModel = require("../model/candidat.js");
 const organisationModel = require("../model/organisation.js");
@@ -145,7 +145,7 @@ router.get("/devenirRecr", (req, res, next) => {
   }
   organisationModel.readall((err, orgs) => {
     if (err) return next(err);
-    const validOrgs = orgs.filter(o => o.verification === 'validé');
+    const validOrgs = orgs.filter((o) => o.verification === "validé");
     res.render("utilisateur/devenirRecr", {
       title: "Devenir Recruteur",
       orgs: validOrgs,
@@ -156,9 +156,8 @@ router.get("/devenirRecr", (req, res, next) => {
   });
 });
 
-
 router.post("/rejoindreOrga", (req, res, next) => {
-  const siren  = req.body.organisation_siren;
+  const siren = req.body.organisation_siren;
   const userId = req.session.userID;
 
   if (!userId) {
@@ -187,7 +186,6 @@ router.post("/rejoindreOrga", (req, res, next) => {
           res.redirect("/utilisateur/userAccueil");
         });
       });
-
     } else {
       recruteurModel.rejoindre(userId, siren, (errJoin) => {
         if (errJoin) return next(errJoin);
@@ -291,7 +289,8 @@ router.get("/modifCandidature/:id", (req, res, next) => {
   });
 });
 
-router.post("/candidater",
+router.post(
+  "/candidater",
   // Appel "manuel" de Multer pour capter l’erreur
   (req, res, next) => {
     upload.array("pieces", 10)(req, res, (err) => {
@@ -301,18 +300,21 @@ router.post("/candidater",
         // 1.a) on recharge l’objet "offre" depuis la BDD
         utilisateurModel.readofferfromnumero(offreId, (offre) => {
           // 1.b) si on est en update, on récupère les fichiers existants
-          const fetchFiles = mode === "update"
-            ? (cb) => candidatureModel.readFiles(candId, (e, files) => cb(files))
-            : (cb) => cb([]);
+          const fetchFiles =
+            mode === "update"
+              ? (cb) =>
+                  candidatureModel.readFiles(candId, (e, files) => cb(files))
+              : (cb) => cb([]);
 
           fetchFiles((files) => {
             return res.status(400).render("utilisateur/formCandidature", {
-              title: mode === "create" ? "Candidater" : "Compléter ma candidature",
+              title:
+                mode === "create" ? "Candidater" : "Compléter ma candidature",
               mode,
               offre,
               cand: candId ? { id: candId } : null,
               files,
-              error: err.message,                // le message d’erreur Multer
+              error: err.message, // le message d’erreur Multer
               isRecruteur: req.session.isRecruteur,
               isAdmin: req.session.isAdmin,
             });
@@ -431,22 +433,28 @@ router.post("/monProfil", (req, res, next) => {
   });
 });
 
-router.post('/file/:fileId/delete', (req, res, next) => {
-  console.log("blabla")
+router.post("/file/:fileId/delete", (req, res, next) => {
+  console.log("blabla");
   const fileId = Number(req.params.fileId);
   if (isNaN(fileId)) {
-    return res.status(400).send('ID de fichier invalide.');
+    return res.status(400).send("ID de fichier invalide.");
   }
   fichierModel.readOne(fileId, (err, file) => {
     if (err) return next(err);
-    if (!file) return res.status(404).send('Fichier introuvable.');
+    if (!file) return res.status(404).send("Fichier introuvable.");
 
-    const dir      = path.join(__dirname, '..', 'uploads', 'candidatures', String(file.candidature));
+    const dir = path.join(
+      __dirname,
+      "..",
+      "uploads",
+      "candidatures",
+      String(file.candidature)
+    );
     const filePath = path.join(dir, file.nom_fichier);
-    fs.unlink(filePath, unlinkErr => {
-      fichierModel.supprimerById(fileId, dbErr => {
+    fs.unlink(filePath, (unlinkErr) => {
+      fichierModel.supprimerById(fileId, (dbErr) => {
         if (dbErr) return next(dbErr);
-        res.redirect('back');
+        res.redirect("back");
       });
     });
   });

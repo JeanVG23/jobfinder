@@ -106,9 +106,10 @@ module.exports = {
             fdp.rythme as rythme,
             fdp.salaire as salaire,
             fdp.description as description,
-            org.nom as nom_organisation
+            org.nom as nom_organisation,
+            u.nom as nom_recruteur
             FROM Offre o JOIN Fiche_poste fdp ON o.fiche_poste = fdp.id 
-            JOIN Recruteur r ON o.recruteur = r.id JOIN Organisation org ON org.siren = r.organisation
+            JOIN Recruteur r ON o.recruteur = r.id JOIN Organisation org ON org.siren = r.organisation JOIN Utilisateur u ON u.id = o.recruteur
             WHERE o.numero = ?`,
       [numero],
       function (err, result) {
