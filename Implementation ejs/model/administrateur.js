@@ -14,7 +14,8 @@ module.exports = {
   insert: function (id, callback) {
     db.query("INSERT INTO Administrateur (id) VALUES (?)", [id], callback);
   },
-  
+
+  // Suppression d'un administrateur
   supprimerAdministrateur: function (id, cb) {
     db.query("DELETE FROM Administrateur WHERE id = ?", [id], cb);
   },
