@@ -56,16 +56,16 @@
           <h3>Enregistrer une nouvelle organisation</h3>
           <form action="/utilisateur/creerOrga" method="post">
             <label>Nom :</label>
-            <input type="text" name="nom" required />
+            <input type="text" name="nom" maxlength="100" required />
 
             <label>SIREN :</label>
-            <input type="text" name="siren" required />
+            <input type="text" name="siren" pattern="[0-9]{9}" required />
 
             <label>Siège social :</label>
-            <input type="text" name="siege_social" required />
+            <input type="text" name="siege_social" maxlength="100" required />
 
             <label>Type :</label>
-            <input type="text" name="type" required />
+            <input type="text" name="type" maxlength="100" required />
 
             <button class="btn btn-accept" type="submit">Créer</button>
           </form>

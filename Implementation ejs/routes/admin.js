@@ -5,7 +5,7 @@ const organisationModel = require("../model/organisation.js");
 const recruteurModel = require("../model/recruteur.js");
 const administrateurModel = require("../model/administrateur.js");
 const authentificationModel = require("../model/authentification.js");
-const offreModel = require("../model/offre.js")
+const offreModel = require("../model/offre.js");
 
 router.use((req, res, next) => {
   if (!req.session || !req.session.isAdmin) {
@@ -106,7 +106,7 @@ router.get("/adminAccueil/modifUtilisateur/:id", (req, res, next) => {
 
   utilisateurModel.readFromId(id, (errUser, user) => {
     if (errUser) return next(errUser);
-    if (!user)    return res.status(404).send("Utilisateur non trouvé.");
+    if (!user) return res.status(404).send("Utilisateur non trouvé.");
 
     recruteurModel.readFromId(id, (errRecr, recr) => {
       if (errRecr) return next(errRecr);
@@ -115,35 +115,33 @@ router.get("/adminAccueil/modifUtilisateur/:id", (req, res, next) => {
 
       administrateurModel.readall((errAdmins, adminRows) => {
         if (errAdmins) return next(errAdmins);
-        const adminIds = adminRows.map(a => a.id);
-        const isAdmin  = adminIds.includes(id);
+        const adminIds = adminRows.map((a) => a.id);
+        const isAdmin = adminIds.includes(id);
 
         organisationModel.readall((errOrga, organisations) => {
           if (errOrga) return next(errOrga);
 
           const utilisateur = {
             id,
-            nom:       user.nom,
-            mail:      user.mail,
+            nom: user.nom,
+            mail: user.mail,
             telephone: user.telephone,
             organisation_siren,
-            isAdmin
+            isAdmin,
           };
 
           res.render("admin/modifUtilisateur", {
-            title:           "Modification d'un utilisateur",
+            title: "Modification d'un utilisateur",
             utilisateur,
             organisations,
-            isRecruteur:     req.session.isRecruteur || false,
-            currentAdminId:  req.session.userID   
+            isRecruteur: req.session.isRecruteur || false,
+            currentAdminId: req.session.userID,
           });
         });
       });
     });
   });
 });
-
-
 
 router.get("/adminOrga", function (req, res, next) {
   if (!req.session.userID) {
@@ -222,14 +220,13 @@ router.get("/adminRecruteurs/descriptifRecr/:id", (req, res, next) => {
 
 router.post("/adminAccueil/modifUtilisateur", (req, res, next) => {
   const currentAdminId = req.session.userID;
-  const id             = parseInt(req.body.id, 10);
-  const name           = req.body.name;
-  const mail           = req.body.mail;
-  const telephone      = req.body.telephone;
-  const newSiren       = req.body.organisation || "";
-  const wantAdmin      = !!req.body.adminRole;
+  const id = parseInt(req.body.id, 10);
+  const name = req.body.name;
+  const mail = req.body.mail;
+  const telephone = req.body.telephone;
+  const newSiren = req.body.organisation || "";
+  const wantAdmin = !!req.body.adminRole;
 
-  
   utilisateurModel.update(id, name, mail, telephone, (err) => {
     if (err) return next(err);
 
@@ -240,7 +237,7 @@ router.post("/adminAccueil/modifUtilisateur", (req, res, next) => {
       function suiteAdmin() {
         administrateurModel.readall((errAdmins, adminRows) => {
           if (errAdmins) return next(errAdmins);
-          const adminIds       = adminRows.map(a => a.id);
+          const adminIds = adminRows.map((a) => a.id);
           const isAlreadyAdmin = adminIds.includes(id);
 
           if (wantAdmin && !isAlreadyAdmin) {
@@ -252,10 +249,13 @@ router.post("/adminAccueil/modifUtilisateur", (req, res, next) => {
 
           if (!wantAdmin && isAlreadyAdmin) {
             if (id === currentAdminId) {
-              return administrateurModel.supprimerAdministrateur(id, (errDel) => {
-                if (errDel) return next(errDel);
-                res.redirect("/admin/adminAccueil");
-              });
+              return administrateurModel.supprimerAdministrateur(
+                id,
+                (errDel) => {
+                  if (errDel) return next(errDel);
+                  res.redirect("/admin/adminAccueil");
+                }
+              );
             } else {
               return res.redirect("/admin/adminAccueil");
             }
@@ -277,7 +277,6 @@ router.post("/adminAccueil/modifUtilisateur", (req, res, next) => {
         }
         return suiteAdmin();
       } else {
-
         if (isRecr) {
           return recruteurModel.updateOrganisation(id, newSiren, (errUpd) => {
             if (errUpd) return next(errUpd);

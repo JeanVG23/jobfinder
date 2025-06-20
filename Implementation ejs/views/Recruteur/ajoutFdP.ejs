@@ -9,7 +9,7 @@
 
   <body>
     <%- include('../partials/headerRecruteur') %>
-    
+
     <main>
       <div class="page-header">
         <h2>Ajouter une Fiche de Poste</h2>
@@ -21,7 +21,13 @@
         <form action="/recruteur/ajoutFdP" method="post">
           <div class="form-group">
             <label for="intitule">Intitulé :</label>
-            <input type="text" id="intitule" name="intitule" required />
+            <input
+              type="text"
+              id="intitule"
+              name="intitule"
+              maxlength="100"
+              required
+            />
           </div>
 
           <div class="form-group">
@@ -30,6 +36,7 @@
               type="text"
               id="statut_poste"
               name="statut_poste"
+              maxlength="100"
               required
             />
           </div>
@@ -40,6 +47,7 @@
               type="text"
               id="responsable"
               name="responsable"
+              maxlength="100"
               required
             />
           </div>
@@ -50,23 +58,37 @@
               type="text"
               id="type_metier"
               name="type_metier"
+              maxlength="100"
               required
             />
           </div>
 
           <div class="form-group">
             <label for="lieu">Lieu :</label>
-            <input type="text" id="lieu" name="lieu" required />
+            <input type="text" id="lieu" name="lieu" maxlength="200" required />
           </div>
 
           <div class="form-group">
             <label for="rythme">Rythme :</label>
-            <input type="rythme" id="rythme" name="rythme" required />
+            <input
+              type="rythme"
+              id="rythme"
+              name="rythme"
+              maxlength="100"
+              required
+            />
           </div>
 
           <div class="form-group">
             <label for="salaire">Salaire :</label>
-            <input type="text" id="salaire" name="salaire" required />
+            <input
+              type="number"
+              id="salaire"
+              name="salaire"
+              step="0.01"
+              min="0"
+              required
+            />
           </div>
 
           <div class="form-group">
@@ -75,16 +97,13 @@
               type="text"
               id="description"
               name="description"
+              maxlength="255"
               required
             />
           </div>
 
           <div class="action-buttons">
-            <button
-              type="submit"
-              class="btn btn-accept">
-              Valider
-            </button>
+            <button type="submit" class="btn btn-accept">Valider</button>
             <button
               type="button"
               class="btn btn-cancel"

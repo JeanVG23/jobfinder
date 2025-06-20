@@ -15,18 +15,29 @@
 
       <form action="/recruteur/ajoutOffre" method="post">
         <div class="dual-choice-container">
-
           <div class="dual-choice-section">
             <h3>Informations de l'offre</h3>
 
             <label>Date de validité :</label>
-            <input type="date" name="date_validite" required>
+            <input type="date" name="date_validite" required />
 
-            <label>Pièces demandées (ex : « CV, lettre de motivation ») :</label>
-            <input type="text" name="pieces_demandees" required>
+            <label
+              >Pièces demandées (ex : « CV, lettre de motivation ») :</label
+            >
+            <input
+              type="text"
+              name="pieces_demandees"
+              maxlength="255"
+              required
+            />
 
             <label>Nombre de pièces :</label>
-            <input type="number" name="nombre_pieces_demandees" min="0" required>
+            <input
+              type="number"
+              name="nombre_pieces_demandees"
+              min="0"
+              required
+            />
           </div>
 
           <!-- Droite : sélection de la fiche -->
@@ -37,7 +48,7 @@
             <select name="fiche_poste" id="fiche-poste" required>
               <option value="">-- Sélectionnez --</option>
               <% fiches.forEach(f => { %>
-                <option value="<%= f.id %>"><%= f.intitule %></option>
+              <option value="<%= f.id %>"><%= f.intitule %></option>
               <% }) %>
             </select>
 
@@ -49,15 +60,15 @@
 
         <div class="dual-action-buttons">
           <button class="btn btn-accept" type="submit">Confirmer</button>
-          <button class="btn btn-cancel" type="button" onclick="history.back()">Annuler</button>
+          <button class="btn btn-cancel" type="button" onclick="history.back()">
+            Annuler
+          </button>
         </div>
       </form>
-
     </main>
 
     <%- include('../partials/footer') %>
 
-    
     <script id="fiches-data" type="application/json">
       <%- JSON.stringify(
             fiches.reduce((o,f)=>{ o[f.id]=f.description; return o;}, {})
@@ -66,17 +77,17 @@
 
     <script>
       const fiches = JSON.parse(
-        document.getElementById('fiches-data').textContent
+        document.getElementById("fiches-data").textContent
       );
 
-      const select = document.getElementById('fiche-poste');
-      const desc   = document.getElementById('desc');
+      const select = document.getElementById("fiche-poste");
+      const desc = document.getElementById("desc");
 
-      function updateDesc() { desc.value = fiches[select.value] || ''; }
-      select.addEventListener('change', updateDesc);
+      function updateDesc() {
+        desc.value = fiches[select.value] || "";
+      }
+      select.addEventListener("change", updateDesc);
       updateDesc();
     </script>
-
-
   </body>
 </html>
